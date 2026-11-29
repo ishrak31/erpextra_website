@@ -31,7 +31,7 @@ onBeforeUnmount(() => {
   <section id="erpIndustryBlueprint" class="erp-bp-section">
     <div class="erp-bp-container">
       <UiSectionHeader
-        :eyebrow="v.section_tag || 'Blueprint Configurator'"
+        :eyebrow="v.section_tag || 'Quotation Builder'"
         :title="v.title || 'Estimate your sector rollout in three steps'"
         :description="
           v.description ||

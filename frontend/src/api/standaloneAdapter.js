@@ -289,6 +289,11 @@ function getIndustry(args = {}) {
   }
 
   const group = industryGroupsSeed.find((g) => g.name === doc.industry_group) || {}
+  const firstVideoStep = (doc.flow_steps || []).find((r) => String(r.video_url || '').trim())
+  const flowVideoUrl =
+    String(doc.flow_video_url || '').trim() || String(firstVideoStep?.video_url || '').trim()
+  const flowVideoDuration =
+    String(doc.flow_video_duration || '').trim() || String(firstVideoStep?.video_duration || '').trim()
 
   return {
     industry: {
@@ -298,6 +303,8 @@ function getIndustry(args = {}) {
       summary: doc.summary || '',
       coverage: doc.coverage,
       has_page: PAGE_COVERAGE.has(doc.coverage),
+      flow_video_url: flowVideoUrl,
+      flow_video_duration: flowVideoDuration,
       meta_title: doc.meta_title || `${doc.title} ERP | ERPExtra`,
       meta_description: doc.meta_description || doc.tagline || '',
       group: {

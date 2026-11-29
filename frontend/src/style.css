@@ -152,6 +152,17 @@
   --ind-tone-amber: #8a5208;
   --ind-tone-slate: #3b4b59;
   --ind-tone-olive: #475e1c;
+
+  /* Sector Page Contrast Surfaces */
+  --erp-forest-panel: #07230d;
+  --erp-forest-panel-border: rgba(0, 229, 160, 0.24);
+  --erp-forest-panel-cell: rgba(255, 255, 255, 0.04);
+  --erp-forest-panel-rule: rgba(255, 255, 255, 0.12);
+  --erp-forest-panel-ink: #f4f7f5;
+  --erp-forest-panel-soft: #bdd2c4;
+  --erp-forest-panel-accent: #00e5a0;
+  --erp-friction-bg: #faf6f2;
+  --erp-friction-ink: #9a3f26;
 }
 
 /* Optional Dark Theme */
@@ -222,6 +233,17 @@
   --ind-tone-amber: #fbbf24;
   --ind-tone-slate: #94a3b8;
   --ind-tone-olive: #a3e635;
+
+  /* Sector Page Contrast Surfaces */
+  --erp-forest-panel: #0d1f14;
+  --erp-forest-panel-border: rgba(0, 229, 160, 0.28);
+  --erp-forest-panel-cell: rgba(0, 229, 160, 0.04);
+  --erp-forest-panel-rule: rgba(255, 255, 255, 0.1);
+  --erp-forest-panel-ink: #f4f7f5;
+  --erp-forest-panel-soft: #a7b5ac;
+  --erp-forest-panel-accent: #00e5a0;
+  --erp-friction-bg: #171412;
+  --erp-friction-ink: #fb923c;
 }
 
 @media (max-width: 768px) {

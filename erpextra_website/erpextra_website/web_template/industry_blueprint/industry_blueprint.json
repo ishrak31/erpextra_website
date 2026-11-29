@@ -4,7 +4,7 @@
  "doctype": "Web Template",
  "fields": [
   {
-   "default": "Blueprint Configurator",
+   "default": "Quotation Builder",
    "fieldname": "section_tag",
    "fieldtype": "Data",
    "label": "Section Tag",

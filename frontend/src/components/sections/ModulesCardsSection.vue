@@ -1007,8 +1007,8 @@ onBeforeUnmount(() => {
                           <small>{{ sector.relevance }}</small>
                         </RouterLink>
                       </div>
-                      <RouterLink to="/industries#erpIndustryMatrix" class="erp-mod-sector-all">
-                        View full Industry × Module matrix →
+                      <RouterLink to="/industries#erpIndustryHub" class="erp-mod-sector-all">
+                        Explore all industries in directory →
                       </RouterLink>
                     </div>
                   </div>

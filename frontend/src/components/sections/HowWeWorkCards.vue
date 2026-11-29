@@ -1,25 +1,19 @@
 <script setup>
 import { computed, ref } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import { ArrowDown, CheckCircle2, Layers, PackageCheck } from 'lucide-vue-next'
+import { normalizeTrackId } from '@/utils/journeyProcess.js'
 
 const props = defineProps({
   values: { type: Object, default: () => ({}) },
 })
 
-const svg = (paths) =>
-  `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${paths}</svg>`
-
-const ICONS = {
-  'square-check-regular.png': svg('<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>'),
-  'pen-solid.png': svg('<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>'),
-  'bolt-solid.png': svg('<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>'),
-  'bullseye-solid.png': svg('<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>'),
-}
-
-const FALLBACK = svg('<path d="M12 3l7 4v5c0 4.2-2.8 7.7-7 9-4.2-1.3-7-4.8-7-9V7z"/>')
+const route = useRoute()
+const router = useRouter()
 
 const DEFAULT_CARDS = [
   {
-    card_icon: '✓',
+    card_icon: '',
     card_title: 'Ready Modules',
     card_desc:
       "For implementations using ERPEXTRA's pre-built module library, we conduct a GAP Analysis to understand how your current processes map to the standard system and identify what configuration is needed.",
@@ -27,7 +21,7 @@ const DEFAULT_CARDS = [
     highlight_icon: '',
   },
   {
-    card_icon: '✎',
+    card_icon: '',
     card_title: 'Custom Modules',
     card_desc:
       'For unique business processes that require purpose-built functionality, we produce a full Business Requirements Document (BRD) that captures every requirement, data model, and workflow before development begins.',
@@ -42,7 +36,15 @@ const cards = computed(() => {
   return Array.isArray(list) && list.length ? list : DEFAULT_CARDS
 })
 
+const activeTrack = computed(() => normalizeTrackId(route?.query?.track))
 const failedIcons = ref(new Set())
+
+function cardTrackId(item, idx) {
+  const title = String(item?.card_title || '').toLowerCase()
+  if (title.includes('custom')) return 'custom'
+  if (title.includes('ready')) return 'ready'
+  return idx === 1 ? 'custom' : 'ready'
+}
 
 function useImage(icon) {
   return icon && String(icon).startsWith('/') && !failedIcons.value.has(icon)
@@ -55,40 +57,69 @@ function markFailed(src) {
   failedIcons.value = next
 }
 
-function fallbackIcon(icon) {
-  const name = String(icon || '').split('/').pop()
-  return ICONS[name] || FALLBACK
-}
-
 function cleanText(value) {
   return String(value || '').replace(/\s+/g, ' ').trim()
+}
+
+function openTrackInJourney(trackId) {
+  if (router && route) {
+    router.replace({ query: { ...route.query, track: trackId } }).catch(() => {})
+  }
+  const target = document.getElementById('erpEndToEndProcess')
+  if (target) {
+    const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    target.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' })
+  }
 }
 </script>
 
 <template>
-  <section class="erp-hwwc-section" id="erpHowWeWorkCards">
+  <section id="erpHowWeWorkCards" class="erp-hwwc-section">
     <div class="erp-hwwc-container">
       <div class="erp-hwwc-grid">
-        <article v-for="(item, idx) in cards" :key="idx" class="erp-hwwc-card">
+        <article
+          v-for="(item, idx) in cards"
+          :key="idx"
+          class="erp-hwwc-card"
+          :class="[
+            `erp-hwwc-card--${cardTrackId(item, idx)}`,
+            { 'is-selected': activeTrack === cardTrackId(item, idx) },
+          ]"
+        >
           <div class="erp-hwwc-top">
             <span class="erp-hwwc-path">PATH 0{{ idx + 1 }}</span>
-            <div class="erp-hwwc-icon">
+            <div class="erp-hwwc-icon" aria-hidden="true">
               <img
                 v-if="useImage(item.card_icon)"
                 :src="item.card_icon"
                 alt=""
                 @error="markFailed(item.card_icon)"
               />
-              <span v-else v-html="fallbackIcon(item.card_icon)"></span>
+              <Layers v-else-if="cardTrackId(item, idx) === 'custom'" :size="20" />
+              <PackageCheck v-else :size="20" />
             </div>
           </div>
 
-          <h3 class="erp-hwwc-title">{{ item.card_title || 'Implementation Step' }}</h3>
-          <p class="erp-hwwc-desc">{{ cleanText(item.card_desc) || 'Add a concise explanation for this delivery step.' }}</p>
+          <h3 class="erp-hwwc-title">{{ item.card_title || 'Implementation Track' }}</h3>
+          <p class="erp-hwwc-desc">
+            {{ cleanText(item.card_desc) || 'Structured implementation track tailored to your scope.' }}
+          </p>
 
           <div v-if="cleanText(item.special_highlight)" class="erp-hwwc-highlight">
-            <span class="erp-hwwc-highlight-dot" aria-hidden="true"></span>
+            <CheckCircle2 :size="15" class="erp-hwwc-highlight-icon" aria-hidden="true" />
             <span>{{ cleanText(item.special_highlight) }}</span>
+          </div>
+
+          <div class="erp-hwwc-footer">
+            <button
+              type="button"
+              class="erp-hwwc-cta"
+              :aria-pressed="activeTrack === cardTrackId(item, idx) ? 'true' : 'false'"
+              @click="openTrackInJourney(cardTrackId(item, idx))"
+            >
+              <span>See {{ item.card_title || 'Track' }} Go-Live Steps</span>
+              <ArrowDown :size="15" aria-hidden="true" />
+            </button>
           </div>
         </article>
       </div>
@@ -98,116 +129,175 @@ function cleanText(value) {
 
 <style scoped>
 .erp-hwwc-section {
-  background: var(--erp-bg) !important;
-  padding: clamp(56px, 7vw, 96px) 0 !important;
+  background: var(--erp-bg);
+  padding-block: clamp(3.5rem, 6.5vw, 5.5rem);
 }
 
 .erp-hwwc-container {
-  max-width: var(--erp-container-max);
-  margin: 0 auto;
-  padding: 0 clamp(20px, 3.5vw, 48px);
+  max-inline-size: var(--erp-container-max);
+  margin-inline: auto;
+  padding-inline: var(--erp-container-pad-x);
 }
 
 .erp-hwwc-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  gap: 1px !important;
-  border: 1px solid var(--erp-border);
-  border-radius: var(--erp-radius-lg);
-  overflow: hidden;
-  background: var(--erp-border);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
 }
 
 .erp-hwwc-card {
+  --hwwc-accent: var(--erp-accent);
+  --hwwc-accent-ink: var(--erp-accent-2);
+  --hwwc-tint: var(--erp-tag-bg);
+  --hwwc-border: var(--erp-tag-border);
+
   display: flex;
   flex-direction: column;
-  padding: clamp(28px, 3.5vw, 48px) !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  background: var(--erp-bg-alt) !important;
-  box-shadow: none !important;
-  transition: background 0.22s ease !important;
+  padding: clamp(1.75rem, 3.2vw, 2.75rem);
+  border: 1px solid var(--erp-border);
+  border-radius: var(--erp-radius-lg);
+  background: var(--erp-bg-alt);
+  transition:
+    border-color var(--erp-dur-base) var(--erp-ease-out),
+    background-color var(--erp-dur-base) var(--erp-ease-out);
+}
+
+.erp-hwwc-card--custom {
+  --hwwc-accent: var(--ind-tone-ocean);
+  --hwwc-accent-ink: var(--ind-tone-ocean);
+  --hwwc-tint: color-mix(in srgb, var(--ind-tone-ocean) 9%, var(--erp-surface));
+  --hwwc-border: color-mix(in srgb, var(--ind-tone-ocean) 28%, var(--erp-border));
 }
 
 .erp-hwwc-card:hover {
-  background: var(--erp-surface) !important;
-  transform: none !important;
+  background: var(--erp-surface);
+  border-color: var(--erp-border-2);
+}
+
+.erp-hwwc-card.is-selected {
+  background: var(--erp-surface);
+  border-color: var(--hwwc-border);
 }
 
 .erp-hwwc-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 24px;
+  margin-block-end: var(--space-5);
 }
 
 .erp-hwwc-path {
-  color: var(--erp-accent);
+  padding: 2px var(--space-2);
+  border: 1px solid var(--hwwc-border);
+  border-radius: var(--erp-radius-sm);
+  background: var(--hwwc-tint);
+  color: var(--hwwc-accent-ink);
   font-family: var(--erp-font-mono);
   font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
 }
 
 .erp-hwwc-icon {
   display: grid;
-  width: 42px;
-  height: 42px;
+  inline-size: 42px;
+  block-size: 42px;
   place-items: center;
   border: 1px solid var(--erp-border-2);
   border-radius: var(--erp-radius-md);
   background: var(--erp-surface);
-  color: var(--erp-accent);
+  color: var(--hwwc-accent-ink);
 }
 
 .erp-hwwc-icon img {
-  max-width: 20px;
-  max-height: 20px;
+  display: block;
+  max-inline-size: 20px;
+  max-block-size: 20px;
 }
 
 .erp-hwwc-title {
-  margin: 0 0 14px !important;
-  font-family: var(--erp-font-display) !important;
-  font-size: clamp(1.5rem, 2.5vw, 2rem) !important;
-  font-weight: 700 !important;
-  letter-spacing: -0.03em;
-  color: var(--erp-text) !important;
+  margin: 0 0 var(--space-3);
+  font-family: var(--erp-font-display);
+  font-size: clamp(1.45rem, 2.3vw, 1.85rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: var(--erp-text);
 }
 
 .erp-hwwc-desc {
-  margin: 0 0 28px !important;
+  margin: 0 0 var(--space-6);
   flex: 1;
-  color: var(--erp-text-soft) !important;
-  font-size: 0.96rem !important;
-  line-height: 1.72 !important;
+  color: var(--erp-text-soft);
+  font-size: var(--text-base);
+  line-height: 1.68;
 }
 
 .erp-hwwc-highlight {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 12px 14px;
-  border: 1px solid var(--erp-border);
-  border-left: 2px solid var(--erp-accent);
-  border-radius: var(--erp-radius-sm);
-  background: var(--erp-tag-bg);
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--hwwc-border);
+  border-radius: var(--erp-radius-md);
+  background: var(--hwwc-tint);
   color: var(--erp-text);
-  font-family: var(--erp-font-mono);
-  font-size: 0.74rem;
+  font-size: var(--text-xs);
   font-weight: 600;
+  line-height: 1.4;
 }
 
-.erp-hwwc-highlight-dot {
-  width: 6px;
-  height: 6px;
+.erp-hwwc-highlight-icon {
   flex: none;
-  border-radius: 50%;
-  background: var(--erp-accent);
+  color: var(--hwwc-accent-ink);
+}
+
+.erp-hwwc-footer {
+  margin-block-start: var(--space-5);
+  padding-block-start: var(--space-4);
+  border-block-start: 1px solid var(--erp-border);
+}
+
+.erp-hwwc-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: 36px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--erp-border-2);
+  border-radius: var(--erp-radius-md);
+  background: var(--erp-surface);
+  color: var(--erp-text);
+  font-family: var(--erp-font-body);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    color var(--erp-dur-fast) var(--erp-ease-out),
+    border-color var(--erp-dur-fast) var(--erp-ease-out),
+    background-color var(--erp-dur-fast) var(--erp-ease-out);
+}
+
+.erp-hwwc-cta:hover {
+  border-color: var(--hwwc-border);
+  background: var(--hwwc-tint);
+  color: var(--hwwc-accent-ink);
+}
+
+.erp-hwwc-cta:focus-visible {
+  outline: 2px solid var(--hwwc-accent);
+  outline-offset: 2px;
+}
+
+.erp-hwwc-card.is-selected .erp-hwwc-cta {
+  border-color: var(--hwwc-border);
+  background: var(--hwwc-tint);
+  color: var(--hwwc-accent-ink);
 }
 
 @media (max-width: 820px) {
   .erp-hwwc-grid {
-    grid-template-columns: 1fr !important;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 </style>

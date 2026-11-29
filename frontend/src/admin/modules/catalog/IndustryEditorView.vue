@@ -333,47 +333,64 @@ onMounted(loadAll)
 
           <!-- Value Chain Flow Steps -->
           <div v-else-if="activeTab === 'flow'" class="adm-rep-wrap">
+            <div class="adm-rep-card">
+              <div class="adm-rep-card-top">
+                <span class="adm-badge">Walkthrough Video</span>
+              </div>
+              <div class="adm-grid-2">
+                <AdminField
+                  label="End-to-End Video URL (optional)"
+                  hint="Single YouTube, Vimeo, or direct MP4/WebM video displayed above the value chain stages."
+                  :error="fieldErrors.flow_video_url"
+                >
+                  <template #default="{ inputId }">
+                    <input
+                      :id="inputId"
+                      v-model="form.flow_video_url"
+                      class="adm-input adm-mono"
+                      placeholder="https://youtube.com/watch?v=…"
+                    />
+                  </template>
+                </AdminField>
+                <AdminField label="Video Duration" hint="Optional duration badge, e.g. 3:20.">
+                  <template #default="{ inputId }">
+                    <input
+                      :id="inputId"
+                      v-model="form.flow_video_duration"
+                      class="adm-input adm-mono"
+                      placeholder="3:20"
+                    />
+                  </template>
+                </AdminField>
+              </div>
+            </div>
+
             <div class="adm-rep-head">
-              <p class="adm-muted">End-to-end operational flow steps shown on Flagship industry pages.</p>
-              <button type="button" class="adm-btn adm-btn--sm" @click="form.flow_steps.push({ step_title: '', module: '', documents: '', detail: '', video_url: '', video_duration: '' })">
+              <p class="adm-muted">Sequential operational stages listed line by line beneath the walkthrough video.</p>
+              <button
+                type="button"
+                class="adm-btn adm-btn--sm"
+                @click="form.flow_steps.push({ step_title: '', module: '', documents: '', detail: '', video_url: '', video_duration: '' })"
+              >
                 <Plus :size="13" aria-hidden="true" />
-                <span>Add Step</span>
+                <span>Add Stage</span>
               </button>
             </div>
             <div v-for="(row, idx) in form.flow_steps" :key="idx" class="adm-rep-card">
               <div class="adm-rep-card-top">
-                <span class="adm-badge adm-num">Step {{ idx + 1 }}</span>
+                <span class="adm-badge adm-num">Stage {{ String(idx + 1).padStart(2, '0') }}</span>
                 <div class="adm-actions">
-                  <button type="button" class="adm-btn adm-btn--sm adm-btn--ghost" :disabled="idx === 0" @click="form.flow_steps = moveRow(form.flow_steps, idx, -1)"><ArrowUp :size="13" /></button>
-                  <button type="button" class="adm-btn adm-btn--sm adm-btn--ghost" :disabled="idx === form.flow_steps.length - 1" @click="form.flow_steps = moveRow(form.flow_steps, idx, 1)"><ArrowDown :size="13" /></button>
-                  <button type="button" class="adm-btn adm-btn--sm adm-btn--danger-ghost" @click="form.flow_steps.splice(idx, 1)"><Trash2 :size="13" /></button>
+                  <button type="button" class="adm-btn adm-btn--sm adm-btn--ghost" :disabled="idx === 0" aria-label="Move stage up" @click="form.flow_steps = moveRow(form.flow_steps, idx, -1)"><ArrowUp :size="13" /></button>
+                  <button type="button" class="adm-btn adm-btn--sm adm-btn--ghost" :disabled="idx === form.flow_steps.length - 1" aria-label="Move stage down" @click="form.flow_steps = moveRow(form.flow_steps, idx, 1)"><ArrowDown :size="13" /></button>
+                  <button type="button" class="adm-btn adm-btn--sm adm-btn--danger-ghost" aria-label="Remove stage" @click="form.flow_steps.splice(idx, 1)"><Trash2 :size="13" /></button>
                 </div>
               </div>
-              <div class="adm-grid-3">
-                <AdminField label="Step Title">
+              <div class="adm-grid-2">
+                <AdminField label="Stage Title">
                   <template #default="{ inputId }"><input :id="inputId" v-model="row.step_title" class="adm-input" /></template>
                 </AdminField>
-                <AdminField label="Primary Module">
-                  <template #default="{ inputId }">
-                    <select :id="inputId" v-model="row.module" class="adm-select">
-                      <option value="">None</option>
-                      <option v-for="m in demoModules" :key="m.name" :value="m.name">{{ m.module_name }}</option>
-                    </select>
-                  </template>
-                </AdminField>
-                <AdminField label="Key Documents (comma-separated)">
-                  <template #default="{ inputId }"><input :id="inputId" v-model="row.documents" class="adm-input" /></template>
-                </AdminField>
-              </div>
-              <AdminField label="Step Detail">
-                <template #default="{ inputId }"><textarea :id="inputId" v-model="row.detail" rows="2" class="adm-textarea" /></template>
-              </AdminField>
-              <div class="adm-grid-2">
-                <AdminField label="Walkthrough Video URL (optional)">
-                  <template #default="{ inputId }"><input :id="inputId" v-model="row.video_url" class="adm-input adm-mono" placeholder="https://youtube.com/watch?v=…" /></template>
-                </AdminField>
-                <AdminField label="Video Duration">
-                  <template #default="{ inputId }"><input :id="inputId" v-model="row.video_duration" class="adm-input adm-mono" placeholder="2:45" /></template>
+                <AdminField label="Short Description">
+                  <template #default="{ inputId }"><input :id="inputId" v-model="row.detail" class="adm-input" /></template>
                 </AdminField>
               </div>
             </div>

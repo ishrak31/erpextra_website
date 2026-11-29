@@ -29,6 +29,21 @@ const resolvedRoute = computed(() => {
 
 const previewToken = computed(() => (props.isPreview ? String(route.query.token || '') : ''))
 
+const LEGACY_INDUSTRIES_HOME_TEMPLATES = new Set([
+  'Industry Section',
+  'Industry Matrix',
+  'Industry Blueprint',
+  'End Section',
+])
+
+const visibleBlocks = computed(() => {
+  const rawBlocks = page.value?.blocks || []
+  if (resolvedRoute.value === 'industries' && !props.isPreview) {
+    return rawBlocks.filter((block) => !LEGACY_INDUSTRIES_HOME_TEMPLATES.has(block?.web_template))
+  }
+  return rawBlocks
+})
+
 async function loadPage() {
   loading.value = true
   error.value = ''
@@ -82,7 +97,7 @@ watch(resolvedRoute, loadPage)
       <div v-if="page?.is_preview" class="erp-preview-banner" role="status">
         <span>Preview mode — {{ page.published ? 'Published page' : 'Unpublished draft' }} (<code>/{{ page.route }}</code>)</span>
       </div>
-      <PageBlocks :blocks="page?.blocks || []" />
+      <PageBlocks :blocks="visibleBlocks" />
     </div>
   </div>
 </template>

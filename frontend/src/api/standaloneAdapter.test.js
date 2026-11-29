@@ -33,6 +33,15 @@ test('get_web_page resolves all 10 published routes and parses block JSON values
     }
   }
 
+  const industriesPage = await invokeStandaloneMethod(
+    'erpextra_website.erpextra_website.website_api.get_web_page',
+    { route: 'industries' }
+  )
+  assert.deepEqual(
+    industriesPage.blocks.map((b) => b.web_template),
+    ['Top Section', 'Industry Hub']
+  )
+
   await assert.rejects(
     () => invokeStandaloneMethod('erpextra_website.erpextra_website.website_api.get_web_page', { route: 'nonexistent-page' }),
     /Page not found/
@@ -49,6 +58,8 @@ test('industry catalog, detail, matrix, and demo modules match Frappe API contra
   })
   assert.equal(rmg.industry.slug, 'rmg-apparel')
   assert.equal(rmg.industry.has_page, true)
+  assert.equal(typeof rmg.industry.flow_video_url, 'string')
+  assert.equal(typeof rmg.industry.flow_video_duration, 'string')
   assert.ok(rmg.modules.length > 0)
   assert.ok(rmg.challenges.length > 0)
   assert.ok(rmg.flow_steps.length > 0)

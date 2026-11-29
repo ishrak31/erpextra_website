@@ -147,6 +147,17 @@ def get_industry(slug=None):
 	doc = frappe.get_doc(INDUSTRY, slug)
 	group = frappe.db.get_value(INDUSTRY_GROUP, doc.industry_group, ["slug", "title", "tone"], as_dict=True) or {}
 
+	first_step_with_video = next(
+		(r for r in (doc.flow_steps or []) if (getattr(r, "video_url", None) or "").strip()),
+		None,
+	)
+	top_video_url = (getattr(doc, "flow_video_url", None) or "").strip() or (
+		(getattr(first_step_with_video, "video_url", None) or "").strip() if first_step_with_video else ""
+	)
+	top_video_duration = (getattr(doc, "flow_video_duration", None) or "").strip() or (
+		(getattr(first_step_with_video, "video_duration", None) or "").strip() if first_step_with_video else ""
+	)
+
 	return {
 		"industry": {
 			"slug": doc.slug,
@@ -155,6 +166,8 @@ def get_industry(slug=None):
 			"summary": doc.summary or "",
 			"coverage": doc.coverage,
 			"has_page": doc.coverage in PAGE_COVERAGE,
+			"flow_video_url": top_video_url,
+			"flow_video_duration": top_video_duration,
 			"meta_title": doc.meta_title or f"{doc.title} ERP | ERPExtra",
 			"meta_description": doc.meta_description or doc.tagline or "",
 			"group": {

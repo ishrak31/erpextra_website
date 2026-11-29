@@ -655,8 +655,8 @@ defineExpose({ selectIndustry })
         </div>
       </div>
 
-      <!-- Right Column: Sticky Live Blueprint Summary & Submission -->
-      <aside class="erp-bp-summary" aria-label="Blueprint summary and demo request">
+      <!-- Right Column: Sticky Quotation Summary & Submission -->
+      <aside class="erp-bp-summary" aria-label="Quotation summary and demo request">
         <div v-if="receipt" class="erp-bp-receipt" role="status">
           <div class="erp-bp-receipt-head">
             <CheckCircle2 :size="22" class="erp-bp-receipt-icon" aria-hidden="true" />
@@ -710,7 +710,7 @@ defineExpose({ selectIndustry })
         <form v-else class="erp-bp-summary-body" @submit.prevent="submitBlueprint" novalidate>
           <div class="erp-bp-summary-head">
             <div class="erp-bp-summary-top-row">
-              <span class="erp-bp-summary-kicker">CONDENSED SUMMARY</span>
+              <span class="erp-bp-summary-kicker">QUOTATION SUMMARY</span>
               <div class="erp-bp-curr-wrap">
                 <label for="erpBpCurrency" class="sr-only">Display currency</label>
                 <select
@@ -954,6 +954,7 @@ defineExpose({ selectIndustry })
   border: 1px solid var(--erp-border);
   border-radius: var(--erp-radius-md);
   background: var(--erp-surface);
+  box-shadow: var(--erp-shadow-sm);
 }
 
 .erp-bp-step-head {
@@ -1246,7 +1247,7 @@ defineExpose({ selectIndustry })
 
 .erp-bp-mod-card.is-selected {
   border-color: var(--erp-accent-2);
-  background: var(--erp-surface);
+  background: color-mix(in srgb, var(--erp-accent-2) 6%, var(--erp-surface));
   box-shadow: inset 0 0 0 1px var(--erp-accent-2);
 }
 
@@ -1304,8 +1305,10 @@ defineExpose({ selectIndustry })
   min-width: 0;
   padding: var(--space-6);
   border: 1px solid var(--erp-border);
+  border-top: 3px solid var(--erp-accent);
   border-radius: var(--erp-radius-md);
   background: var(--erp-surface);
+  box-shadow: var(--erp-shadow-md);
 }
 
 .erp-bp-summary-body,
@@ -1446,17 +1449,19 @@ defineExpose({ selectIndustry })
 
 .erp-bp-ledger-total {
   margin-top: var(--space-2);
-  padding-top: var(--space-3);
-  border-top: 1px solid var(--erp-border);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--erp-forest-panel-border);
+  border-radius: var(--erp-radius-sm);
+  background: var(--erp-forest-panel);
 }
 
 .erp-bp-ledger-total dt {
-  color: var(--erp-text);
+  color: var(--erp-forest-panel-ink);
   font-weight: 600;
 }
 
 .erp-bp-ledger-total dd {
-  color: var(--erp-accent-2);
+  color: var(--erp-forest-panel-accent);
   font-size: var(--text-lg);
   font-weight: 600;
 }
@@ -1527,17 +1532,17 @@ defineExpose({ selectIndustry })
   align-items: baseline;
   justify-content: space-between;
   gap: var(--space-3);
-  padding: var(--space-2) var(--space-3);
-  border: 1px solid var(--erp-tag-border);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--erp-forest-panel-border);
   border-radius: var(--erp-radius-sm);
-  background: var(--erp-tag-bg);
+  background: var(--erp-forest-panel);
   font-size: var(--text-xs);
-  color: var(--erp-text-soft);
+  color: var(--erp-forest-panel-ink);
 }
 
 .erp-bp-mini-total strong {
-  color: var(--erp-accent-2);
-  font-size: var(--text-sm);
+  color: var(--erp-forest-panel-accent);
+  font-size: var(--text-base);
   font-weight: 600;
 }
 

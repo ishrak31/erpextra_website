@@ -23,6 +23,8 @@
   "section_modules",
   "modules",
   "section_flow",
+  "flow_video_url",
+  "flow_video_duration",
   "flow_steps",
   "section_kpis",
   "kpis",
@@ -139,6 +141,20 @@
    "fieldname": "section_flow",
    "fieldtype": "Section Break",
    "label": "Value Chain"
+  },
+  {
+   "description": "Optional YouTube, Vimeo, or direct MP4/WebM link for the top end-to-end value chain walkthrough.",
+   "fieldname": "flow_video_url",
+   "fieldtype": "Data",
+   "label": "Value Chain Video URL",
+   "length": 300
+  },
+  {
+   "description": "Optional duration label shown on the walkthrough player, e.g. 3:20.",
+   "fieldname": "flow_video_duration",
+   "fieldtype": "Data",
+   "label": "Value Chain Video Duration",
+   "length": 20
   },
   {
    "fieldname": "flow_steps",

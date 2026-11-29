@@ -115,6 +115,8 @@ watch(inferredSlug, loadOptionalFlow)
           heading="End-to-End Operational Flow"
           :industry-title="v.section_title || fetchedDetail?.industry?.title || ''"
           :industry-slug="inferredSlug"
+          :video-url="v.flow_video_url || fetchedDetail?.industry?.flow_video_url || ''"
+          :video-duration="v.flow_video_duration || fetchedDetail?.industry?.flow_video_duration || ''"
         />
       </div>
     </div>

@@ -236,6 +236,13 @@ def list_industries(filters=None, search="", order_by="sort_order asc", page=1, 
 
 
 def _serialize_industry(doc) -> dict:
+	first_video_row = next((r for r in (doc.flow_steps or []) if getattr(r, "video_url", "")), None)
+	flow_video_url = getattr(doc, "flow_video_url", "") or (
+		getattr(first_video_row, "video_url", "") if first_video_row else ""
+	)
+	flow_video_duration = getattr(doc, "flow_video_duration", "") or (
+		getattr(first_video_row, "video_duration", "") if first_video_row else ""
+	)
 	return {
 		"name": doc.name,
 		"title": doc.title,
@@ -247,6 +254,8 @@ def _serialize_industry(doc) -> dict:
 		"tagline": doc.tagline or "",
 		"summary": doc.summary or "",
 		"synonyms": doc.synonyms or "",
+		"flow_video_url": flow_video_url,
+		"flow_video_duration": flow_video_duration,
 		"meta_title": doc.meta_title or "",
 		"meta_description": doc.meta_description or "",
 		"challenges": [{"challenge": r.challenge or "", "solution": r.solution or ""} for r in doc.challenges or []],
@@ -332,8 +341,23 @@ def save_industry(name: str | None = None, data=None, modified: str | None = Non
 		doc.tagline = str(payload["tagline"] or "").strip()[:160]
 	if "summary" in payload:
 		doc.summary = str(payload["summary"] or "").strip()
+	clean_flow_video_url = (
+		validate_safe_url(payload.get("flow_video_url") or "", field="flow_video_url")
+		if "flow_video_url" in payload
+		else None
+	)
+	clean_flow_video_dur = (
+		str(payload.get("flow_video_duration") or "").strip()[:20]
+		if "flow_video_duration" in payload
+		else None
+	)
+
 	if "synonyms" in payload:
 		doc.synonyms = normalize_synonyms(payload["synonyms"])
+	if clean_flow_video_url is not None and frappe.get_meta(INDUSTRY).has_field("flow_video_url"):
+		doc.flow_video_url = clean_flow_video_url
+	if clean_flow_video_dur is not None and frappe.get_meta(INDUSTRY).has_field("flow_video_duration"):
+		doc.flow_video_duration = clean_flow_video_dur
 	if "meta_title" in payload:
 		doc.meta_title = str(payload["meta_title"] or "").strip()[:70]
 	if "meta_description" in payload:
@@ -359,10 +383,16 @@ def save_industry(name: str | None = None, data=None, modified: str | None = Non
 
 	if isinstance(payload.get("flow_steps"), list):
 		doc.set("flow_steps", [])
-		for r in payload["flow_steps"]:
+		for idx, r in enumerate(payload["flow_steps"]):
 			step_title = str(r.get("step_title") or "").strip()
 			if not step_title:
 				continue
+			step_video = validate_safe_url(r.get("video_url") or "", field="video_url")
+			step_dur = str(r.get("video_duration") or "").strip()[:30]
+			if idx == 0 and clean_flow_video_url is not None:
+				step_video = clean_flow_video_url
+			if idx == 0 and clean_flow_video_dur is not None:
+				step_dur = clean_flow_video_dur
 			doc.append(
 				"flow_steps",
 				{
@@ -370,8 +400,8 @@ def save_industry(name: str | None = None, data=None, modified: str | None = Non
 					"module": str(r.get("module") or "").strip() or None,
 					"documents": str(r.get("documents") or "").strip(),
 					"detail": str(r.get("detail") or "").strip(),
-					"video_url": validate_safe_url(r.get("video_url") or "", field="video_url"),
-					"video_duration": str(r.get("video_duration") or "").strip()[:30],
+					"video_url": step_video,
+					"video_duration": step_dur,
 				},
 			)
 

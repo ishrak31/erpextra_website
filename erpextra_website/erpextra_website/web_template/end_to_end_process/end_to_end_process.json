@@ -20,6 +20,13 @@
   },
   {
    "__unsaved": 1,
+   "fieldname": "section_desc",
+   "fieldtype": "Small Text",
+   "label": "Section Description",
+   "reqd": 0
+  },
+  {
+   "__unsaved": 1,
    "fieldname": "process_steps",
    "fieldtype": "Table Break",
    "label": "Process Steps",
@@ -30,6 +37,15 @@
    "fieldname": "serial_number",
    "fieldtype": "Int",
    "label": "Serial Number",
+   "reqd": 0
+  },
+  {
+   "__unsaved": 1,
+   "default": "track",
+   "fieldname": "step_scope",
+   "fieldtype": "Select",
+   "label": "Step Scope",
+   "options": "shared\ntrack",
    "reqd": 0
   },
   {
@@ -59,10 +75,87 @@
    "fieldtype": "Markdown Editor",
    "label": "Process Main Points",
    "reqd": 0
+  },
+  {
+   "__unsaved": 1,
+   "fieldname": "shared_gate",
+   "fieldtype": "Data",
+   "label": "Shared Milestone Outcome",
+   "reqd": 0
+  },
+  {
+   "__unsaved": 1,
+   "fieldname": "ready_tag",
+   "fieldtype": "Data",
+   "label": "Ready Modules Phase Tag",
+   "reqd": 0
+  },
+  {
+   "__unsaved": 1,
+   "fieldname": "ready_title",
+   "fieldtype": "Data",
+   "label": "Ready Modules Step Title",
+   "reqd": 0
+  },
+  {
+   "__unsaved": 1,
+   "fieldname": "ready_desc",
+   "fieldtype": "Small Text",
+   "label": "Ready Modules Description",
+   "reqd": 0
+  },
+  {
+   "__unsaved": 1,
+   "fieldname": "ready_points",
+   "fieldtype": "Markdown Editor",
+   "label": "Ready Modules Deliverables",
+   "reqd": 0
+  },
+  {
+   "__unsaved": 1,
+   "fieldname": "ready_gate",
+   "fieldtype": "Data",
+   "label": "Ready Modules Milestone Outcome",
+   "reqd": 0
+  },
+  {
+   "__unsaved": 1,
+   "fieldname": "custom_tag",
+   "fieldtype": "Data",
+   "label": "Custom Modules Phase Tag",
+   "reqd": 0
+  },
+  {
+   "__unsaved": 1,
+   "fieldname": "custom_title",
+   "fieldtype": "Data",
+   "label": "Custom Modules Step Title",
+   "reqd": 0
+  },
+  {
+   "__unsaved": 1,
+   "fieldname": "custom_desc",
+   "fieldtype": "Small Text",
+   "label": "Custom Modules Description",
+   "reqd": 0
+  },
+  {
+   "__unsaved": 1,
+   "fieldname": "custom_points",
+   "fieldtype": "Markdown Editor",
+   "label": "Custom Modules Deliverables",
+   "reqd": 0
+  },
+  {
+   "__unsaved": 1,
+   "fieldname": "custom_gate",
+   "fieldtype": "Data",
+   "label": "Custom Modules Milestone Outcome",
+   "reqd": 0
   }
  ],
  "idx": 0,
- "modified": "2026-04-08 10:39:46.680798",
+ "modified": "2026-11-29 12:55:00.000000",
  "modified_by": "Administrator",
  "module": "Erpextra Website",
  "name": "End to End Process",

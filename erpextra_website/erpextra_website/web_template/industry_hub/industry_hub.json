@@ -38,6 +38,34 @@
    "fieldtype": "Data",
    "label": "Quick Search Terms",
    "reqd": 0
+  },
+  {
+   "default": "Still can't find your suitable industry?",
+   "fieldname": "custom_cta_title",
+   "fieldtype": "Data",
+   "label": "Custom Industry Prompt Title",
+   "reqd": 0
+  },
+  {
+   "default": "ERPExtra runs on an adaptable chart of accounts, stock ledger, and workflow engine. Share how your business operates and our solution architects will map a configuration around your exact processes.",
+   "fieldname": "custom_cta_description",
+   "fieldtype": "Small Text",
+   "label": "Custom Industry Prompt Description",
+   "reqd": 0
+  },
+  {
+   "default": "Talk to a Consultant",
+   "fieldname": "custom_cta_primary_text",
+   "fieldtype": "Data",
+   "label": "Primary Button Label",
+   "reqd": 0
+  },
+  {
+   "default": "Explore Core Modules",
+   "fieldname": "custom_cta_secondary_text",
+   "fieldtype": "Data",
+   "label": "Secondary Button Label",
+   "reqd": 0
   }
  ],
  "idx": 0,

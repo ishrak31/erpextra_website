@@ -1,7 +1,6 @@
 <script setup>
 import { computed } from 'vue'
 import { BarChart3 } from 'lucide-vue-next'
-import UiBadge from '@/components/ui/UiBadge.vue'
 import { normalizeTone } from '@/utils/industrySearch'
 
 const props = defineProps({
@@ -22,9 +21,10 @@ const resolvedTone = computed(() => normalizeTone(props.tone))
     <div class="erp-kpi-bar">
       <div class="erp-kpi-head">
         <span class="erp-kpi-icon" aria-hidden="true">
-          <BarChart3 :size="16" />
+          <BarChart3 :size="17" />
         </span>
         <div>
+          <span class="erp-kpi-kicker erp-mono">EXECUTIVE TELEMETRY</span>
           <h3 class="erp-kpi-title">
             Operational KPIs tracked for {{ industryTitle || 'this sector' }}
           </h3>
@@ -34,7 +34,7 @@ const resolvedTone = computed(() => normalizeTone(props.tone))
         </div>
       </div>
 
-      <UiBadge tone="neutral">Sample data</UiBadge>
+      <span class="erp-kpi-badge">Sample data</span>
     </div>
 
     <div class="erp-kpi-grid">
@@ -57,9 +57,13 @@ const resolvedTone = computed(() => normalizeTone(props.tone))
 <style scoped>
 .erp-kpi {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  min-width: 0;
-  gap: var(--space-4);
+  gap: var(--space-6);
+  padding: var(--space-8);
+  border: 1px solid var(--erp-forest-panel-border);
+  border-radius: var(--erp-radius-lg);
+  background: var(--erp-forest-panel);
+  color: var(--erp-forest-panel-ink);
+  box-shadow: var(--erp-shadow-md);
 }
 
 .erp-kpi-bar {
@@ -80,49 +84,71 @@ const resolvedTone = computed(() => normalizeTone(props.tone))
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
+  width: 38px;
+  height: 38px;
   flex-shrink: 0;
-  border: 1px solid var(--erp-border);
+  border: 1px solid var(--erp-forest-panel-border);
   border-radius: var(--erp-radius-sm);
-  background: var(--erp-surface);
-  color: var(--ind-group-tone);
+  background: var(--erp-forest-panel-cell);
+  color: var(--erp-forest-panel-accent);
+}
+
+.erp-kpi-kicker {
+  display: block;
+  margin-bottom: var(--space-1);
+  color: var(--erp-forest-panel-accent);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
 }
 
 .erp-kpi-title {
   margin: 0;
-  font-size: var(--text-lg);
+  font-size: var(--text-xl);
   font-weight: 600;
-  color: var(--erp-text);
+  color: var(--erp-forest-panel-ink) !important;
 }
 
 .erp-kpi-sub {
   margin: var(--space-1) 0 0;
-  color: var(--erp-text-soft);
+  color: var(--erp-forest-panel-soft);
   font-size: var(--text-sm);
+}
+
+.erp-kpi-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--erp-forest-panel-rule);
+  border-radius: var(--erp-radius-sm);
+  background: var(--erp-forest-panel-cell);
+  color: var(--erp-forest-panel-soft);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  white-space: nowrap;
 }
 
 .erp-kpi-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1px;
-  border: 1px solid var(--erp-border);
+  border: 1px solid var(--erp-forest-panel-rule);
   border-radius: var(--erp-radius-md);
   overflow: hidden;
-  background: var(--erp-border);
+  background: var(--erp-forest-panel-rule);
 }
 
 .erp-kpi-cell {
   display: flex;
-  min-width: 0;
   flex-direction: column;
   gap: var(--space-2);
   padding: var(--space-5);
-  background: var(--erp-surface);
+  background: var(--erp-forest-panel);
+  background-image: linear-gradient(var(--erp-forest-panel-cell), var(--erp-forest-panel-cell));
 }
 
 .erp-kpi-label {
-  color: var(--erp-text-soft);
+  color: var(--erp-forest-panel-soft);
   font-size: var(--text-xs);
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -136,7 +162,7 @@ const resolvedTone = computed(() => normalizeTone(props.tone))
 }
 
 .erp-kpi-val {
-  color: var(--ind-group-tone);
+  color: var(--erp-forest-panel-accent);
   font-size: var(--text-2xl);
   font-weight: 600;
   line-height: 1.1;
@@ -144,33 +170,43 @@ const resolvedTone = computed(() => normalizeTone(props.tone))
 }
 
 .erp-kpi-unit {
-  color: var(--erp-text-faint);
+  color: var(--erp-forest-panel-ink);
   font-size: var(--text-sm);
   font-weight: 500;
+  opacity: 0.85;
 }
 
 .erp-kpi-desc {
   margin: var(--space-1) 0 0;
-  color: var(--erp-text-soft);
+  color: var(--erp-forest-panel-soft);
   font-size: var(--text-xs);
   line-height: var(--leading-normal);
 }
 
 .erp-kpi-note {
   margin: 0;
-  color: var(--erp-text-faint);
+  color: var(--erp-forest-panel-soft);
   font-size: var(--text-xs);
+  opacity: 0.82;
 }
 
 @media (max-width: 960px) {
+  .erp-kpi {
+    padding: var(--space-6);
+  }
+
   .erp-kpi-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 540px) {
+  .erp-kpi {
+    padding: var(--space-5);
+  }
+
   .erp-kpi-grid {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: 1fr;
   }
 }
 </style>
