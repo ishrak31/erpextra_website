@@ -1,0 +1,100 @@
+/* ── end_section ─────────────────────────────────────────────── */
+.erp-end-section {
+        background: var(--erp-bg);
+        padding: 120px 24px;
+        text-align: center;
+        font-family: var(--erp-font-body);
+        position: relative;
+        overflow: hidden;
+        transition: background 0.4s ease;
+    }
+
+    .erp-end-container {
+        max-width: 640px;
+        margin: 0 auto;
+        position: relative;
+        z-index: 2;
+    }
+.erp-end-title {
+        font-size: clamp(2rem, 4vw, 3rem);
+        font-weight: 700;
+        color: var(--erp-text);
+        line-height: 1.15;
+        margin: 0 0 20px;
+        letter-spacing: -0.02em;
+    }
+
+    .erp-end-desc {
+        font-size: 1.05rem;
+        color: var(--erp-text-soft);
+        line-height: 1.7;
+        margin: 0 auto 40px;
+        font-weight: 400;
+    }
+
+    .erp-end-actions {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        flex-wrap: wrap;
+    }
+
+    .erp-end-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 700;
+        font-size: 1rem;
+        padding: 16px 32px;
+        border-radius: 10px;
+        text-decoration: none !important;
+        transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        cursor: pointer;
+        white-space: nowrap;
+    }
+
+    .erp-end-primary {
+        background: var(--erp-accent);
+        color: var(--erp-on-accent) !important;
+        border: none;
+    }
+
+    .erp-end-primary:hover {
+        filter: brightness(1.08);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 30px var(--erp-accent-glow);
+    }
+
+    .erp-end-secondary {
+        background: transparent;
+        color: var(--erp-text);
+        font-weight: 600;
+        border: none;
+        padding: 12px 28px;
+    }
+
+    .erp-end-secondary:hover {
+        color: var(--erp-text);
+        background: rgba(255, 255, 255, 0.05);
+    }
+
+    /* Background Mesh from styles.css */
+    .erp-end-mesh-1 {
+        position: absolute; width: 600px; height: 600px; left: -200px; top: -200px;
+        background: radial-gradient(circle, rgba(0, 229, 160, 0.1) 0%, transparent 70%);
+        filter: blur(80px); opacity: 0.3; pointer-events: none; z-index: 1;
+    }
+    .erp-end-mesh-2 {
+        position: absolute; width: 500px; height: 500px; right: -100px; bottom: -100px;
+        background: radial-gradient(circle, rgba(0, 102, 255, 0.1) 0%, transparent 70%);
+        filter: blur(80px); opacity: 0.3; pointer-events: none; z-index: 1;
+    }
+
+    @media (max-width: 640px) {
+        .erp-end-section { padding: 60px 20px; }
+        .erp-end-title { font-size: 2rem; margin-bottom: 16px; }
+        .erp-end-desc { font-size: 0.95rem; margin-bottom: 32px; }
+        .erp-end-actions { flex-direction: column; width: 100%; gap: 10px; }
+        .erp-end-btn { width: 100%; padding: 14px 20px; justify-content: center; font-size: 1rem; }
+    }

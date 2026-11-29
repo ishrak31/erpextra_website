@@ -1,0 +1,197 @@
+/* ── how_we_work_cards ─────────────────────────────────────────────── */
+.erp-hwwc-section {
+    background: var(--erp-bg);
+    font-family: var(--erp-font-body);
+    transition: background 0.4s ease;
+  }
+
+  .erp-hwwc-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+  }
+
+  .erp-hwwc-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .erp-hwwc-card {
+    position: relative;
+    background: var(--erp-surface);
+    border: 1px solid var(--erp-border);
+    border-radius: 14px;
+    padding: 32px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .erp-hwwc-card:hover {
+    border-color: var(--erp-border-2);
+    box-shadow: var(--erp-shadow);
+    transform: translateY(-6px);
+  }
+
+  .erp-hwwc-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(0, 229, 160, 0.15), transparent);
+    opacity: 0;
+    transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    pointer-events: none;
+  }
+
+  .erp-hwwc-card:hover::before {
+    opacity: 1;
+  }
+
+  .erp-hwwc-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.07);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--erp-accent);
+    margin-bottom: 20px;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  .erp-hwwc-icon img,
+  .erp-hwwc-highlight-icon img {
+    max-width: 24px;
+    max-height: 24px;
+    object-fit: contain;
+  }
+  [data-erp-theme="light"] .erp-hwwc-icon img,
+  [data-erp-theme="light"] .erp-hwwc-highlight-icon img {
+    filter: brightness(0.5) contrast(1.2);
+  }
+  [data-erp-theme="dark"] .erp-hwwc-icon img,
+  [data-erp-theme="dark"] .erp-hwwc-highlight-icon img {
+    filter: brightness(1.1);
+  }
+
+  .erp-hwwc-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--erp-text);
+    margin: 0 0 10px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .erp-hwwc-desc {
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: var(--erp-text-soft);
+    margin: 0;
+    flex-grow: 1;
+    position: relative;
+    z-index: 1;
+  }
+
+  .erp-hwwc-highlight {
+    margin-top: 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 16px;
+    border-radius: 8px;
+    font-size: 0.83rem;
+    color: var(--erp-text-soft);
+    position: relative;
+    z-index: 1;
+  }
+
+  .erp-hwwc-highlight-icon {
+    width: 18px;
+    height: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: inherit;
+    font-size: 0.8rem;
+    line-height: 1;
+  }
+
+  .erp-hwwc-card:nth-child(1) .erp-hwwc-icon {
+    background: rgba(0, 102, 255, 0.1);
+    color: var(--erp-accent-2);
+  }
+
+  .erp-hwwc-card:nth-child(1) .erp-hwwc-highlight {
+    background: rgba(0, 102, 255, 0.06);
+    border: 1px solid rgba(0, 102, 255, 0.15);
+  }
+
+  .erp-hwwc-card:nth-child(2) .erp-hwwc-icon {
+    background: rgba(124, 58, 237, 0.1);
+    color: var(--erp-accent-3);
+  }
+
+  .erp-hwwc-card:nth-child(2) .erp-hwwc-highlight {
+    background: rgba(124, 58, 237, 0.06);
+    border: 1px solid rgba(124, 58, 237, 0.15);
+  }
+
+  @media (max-width: 1024px) {
+    .erp-hwwc-grid {
+      gap: 20px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .erp-hwwc-container {
+      padding: 0 20px 60px;
+    }
+
+    .erp-hwwc-grid {
+      grid-template-columns: repeat(1, 1fr);
+      gap: 12px;
+    }
+
+    .erp-hwwc-card {
+      padding: 20px 16px;
+      border-radius: 12px;
+    }
+
+    .erp-hwwc-icon {
+      width: 40px;
+      height: 40px;
+      margin-bottom: 12px;
+    }
+    .erp-hwwc-icon svg { width: 20px; height: 20px; }
+
+    .erp-hwwc-title {
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+    }
+
+    .erp-hwwc-desc {
+      font-size: 0.75rem;
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .erp-hwwc-highlight {
+      margin-top: 12px;
+      padding: 10px 12px;
+      font-size: 0.65rem;
+      gap: 8px;
+      flex-direction: row;
+      align-items: center;
+      border-radius: 8px;
+    }
+}

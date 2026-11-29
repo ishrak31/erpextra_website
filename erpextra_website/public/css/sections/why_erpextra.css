@@ -1,0 +1,275 @@
+/* ── why_erpextra ─────────────────────────────────────────────── */
+/* ── Section ──────────────────────────────────── */
+  .erp-why-section {
+    padding: 100px 0;
+    background: var(--erp-bg);
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    font-family: var(--erp-font-body);
+    transition: background 0.4s ease;
+  }
+  .erp-why-section::before,
+  .erp-why-section::after {
+    position: absolute;
+    z-index: 0;
+    content: '';
+    pointer-events: none;
+  }
+  .erp-why-section::before {
+    inset: 0;
+    opacity: .46;
+    background:
+      radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--erp-accent) 14%, transparent), transparent 58%),
+      linear-gradient(color-mix(in srgb, var(--erp-border) 35%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in srgb, var(--erp-border) 35%, transparent) 1px, transparent 1px);
+    background-size: auto, 56px 56px, 56px 56px;
+    mask-image: linear-gradient(to bottom, #000, transparent 88%);
+    animation: erp-why-grid-drift 32s linear infinite;
+  }
+  .erp-why-section::after {
+    top: -19rem;
+    right: -10rem;
+    width: 38rem;
+    aspect-ratio: 1;
+    border: 1px solid color-mix(in srgb, var(--erp-accent-2) 20%, transparent);
+    border-radius: 50%;
+    box-shadow:
+      0 0 0 42px color-mix(in srgb, var(--erp-accent) 3%, transparent),
+      0 0 0 96px color-mix(in srgb, var(--erp-accent-2) 3%, transparent),
+      inset 0 0 70px color-mix(in srgb, var(--erp-accent) 5%, transparent);
+    animation: erp-why-orbit-drift 24s ease-in-out infinite alternate;
+  }
+  .erp-why-container {
+    position: relative;
+    z-index: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ── Header ───────────────────────────────────── */
+  .erp-why-header {
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto 64px;
+  }
+.erp-why-header h2 {
+    font-size: clamp(1.9rem, 3.5vw, 2.8rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--erp-text);
+    margin-bottom: 16px;
+  }
+  .erp-why-header h2::after {
+    display: block;
+    width: 68px;
+    height: 3px;
+    margin: 20px auto 0;
+    content: '';
+    border-radius: 999px;
+    background: var(--erp-accent-grad);
+    box-shadow: 0 0 18px var(--erp-accent-glow);
+    transform-origin: center;
+    animation: erp-why-heading-line 3.2s ease-in-out infinite;
+  }
+  .erp-why-header p {
+    font-size: 1.05rem;
+    color: var(--erp-text-soft);
+    line-height: 1.72;
+  }
+
+  /* ── Grid (columns set via JS based on card count) */
+  .erp-why-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  /* ── Card base ────────────────────────────────── */
+  .erp-why-card {
+    isolation: isolate;
+    background: var(--erp-surface);
+    border: 1px solid var(--erp-border);
+    border-radius: 20px;
+    padding: 36px 28px 32px;
+    position: relative;
+    overflow: hidden;
+    cursor: default;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    transition:
+      border-color 0.3s ease,
+      box-shadow 0.35s ease,
+      background 0.4s ease,
+      transform 0.3s ease;
+  }
+  .erp-why-card::before {
+    content: '';
+    position: absolute; inset: 0;
+    z-index: 0;
+    opacity: .28;
+    background:
+      radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--erp-accent-2) 15%, transparent), transparent 65%),
+      linear-gradient(135deg, transparent 35%, color-mix(in srgb, var(--erp-accent) 5%, transparent));
+    transition: opacity 0.45s ease, transform .7s cubic-bezier(.16,1,.3,1);
+    border-radius: inherit;
+    pointer-events: none;
+  }
+  .erp-why-card::after {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    z-index: 0;
+    width: 42px;
+    height: 42px;
+    content: '';
+    border: 1px solid color-mix(in srgb, var(--erp-accent-2) 24%, transparent);
+    border-radius: 13px;
+    opacity: .28;
+    transform: rotate(0) scale(.84);
+    transition: opacity .4s ease, transform .55s cubic-bezier(.16,1,.3,1);
+    pointer-events: none;
+    animation: erp-why-card-glyph 6s ease-in-out infinite;
+    animation-delay: -1.4s;
+  }
+  .erp-why-card:nth-child(2)::after { animation-delay: -2.8s; }
+  .erp-why-card:nth-child(3)::after { animation-delay: -4.2s; }
+  .erp-why-card:nth-child(4)::after { animation-delay: -1.1s; }
+  .erp-why-card:nth-child(5)::after { animation-delay: -3.1s; }
+  .erp-why-card:nth-child(6)::after { animation-delay: -5.1s; }
+  .erp-why-card:hover {
+    border-color: var(--erp-border-2);
+    box-shadow: var(--erp-shadow);
+    background: var(--erp-surface-2);
+  }
+  .erp-why-card:hover::before { opacity: .9; transform: scale(1.04); }
+  .erp-why-card:hover::after { opacity: .8; transform: rotate(45deg) scale(1); }
+  .erp-why-card:hover .erp-why-icon-box { filter: brightness(1.18); transform: scale(1.05); }
+
+  /* ── Icon box ─────────────────────────────────── */
+  .erp-why-icon-box {
+    width: 72px; height: 72px;
+    border-radius: 18px;
+    background: var(--erp-icon-bg);
+    border: 1px solid var(--erp-border);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 20px;
+    transition: filter 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+    position: relative; z-index: 1;
+    flex-shrink: 0;
+  }
+  .erp-why-icon-box::after {
+    position: absolute;
+    inset: -5px;
+    content: '';
+    border: 1px solid color-mix(in srgb, var(--erp-accent-2) 30%, transparent);
+    border-radius: 22px;
+    opacity: 0;
+    transform: scale(.78);
+    animation: erp-why-icon-ring 3.4s ease-out infinite;
+    pointer-events: none;
+  }
+  .erp-why-card:hover .erp-why-icon-box::after { animation-duration: 1.7s; }
+  .erp-why-icon-box img {
+    width: 36px; height: 36px;
+    object-fit: contain;
+  }
+  [data-erp-theme="light"] .erp-why-icon-box img {
+    filter: brightness(0.5) contrast(1.2);
+  }
+  [data-erp-theme="dark"] .erp-why-icon-box img {
+    filter: brightness(1.1);
+  }
+  .erp-why-icon-box svg {
+    width: 36px; height: 36px;
+  }
+
+  /* ── Card text ────────────────────────────────── */
+  .erp-why-card h3 {
+    font-family: var(--erp-font-body);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--erp-text);
+    margin-bottom: 10px;
+    position: relative; z-index: 1;
+    line-height: 1.35;
+  }
+  .erp-why-card > p {
+    font-size: 0.88rem;
+    color: var(--erp-text-soft);
+    line-height: 1.65;
+    position: relative; z-index: 1;
+    margin: 0;
+  }
+
+  /* ── Bottom accent bar (revealed on hover) ────── */
+  .erp-why-bar {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    border-radius: 0 0 16px 16px;
+    opacity: .48;
+    background: var(--erp-accent-grad);
+    box-shadow: 0 0 18px var(--erp-accent-glow);
+    transform: scaleX(.24);
+    transform-origin: left;
+    transition: opacity 0.35s ease, transform .5s cubic-bezier(.16,1,.3,1);
+  }
+  .erp-why-card:hover .erp-why-bar { opacity: 1; transform: scaleX(1); }
+
+  /* ── Responsive ───────────────────────────────── */
+  @media (max-width: 1024px) {
+    .erp-why-grid { grid-template-columns: repeat(2, 1fr) !important; }
+  }
+  @media (max-width: 600px) {
+    .erp-why-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 12px; }
+    .erp-why-section { padding: 50px 0; }
+    .erp-why-header { margin-bottom: 32px; }
+    .erp-why-card { padding: 22px 14px; border-radius: 14px; }
+    .erp-why-icon-box { width: 52px; height: 52px; margin: 0 auto 12px; border-radius: 14px; }
+    .erp-why-icon-box svg, .erp-why-icon-box img { width: 26px; height: 26px; }
+    .erp-why-card h3 { font-size: 0.85rem; margin-bottom: 6px; }
+    .erp-why-card > p { font-size: 0.7rem; line-height: 1.4; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .erp-why-section::before,
+    .erp-why-section::after,
+    .erp-why-header h2::after,
+    .erp-why-card::after,
+    .erp-why-icon-box::after {
+      animation: none !important;
+    }
+    .erp-why-card,
+    .erp-why-card::before,
+    .erp-why-card::after,
+    .erp-why-icon-box,
+    .erp-why-icon-box::after,
+    .erp-why-bar {
+      transition: none !important;
+    }
+  }
+
+  @keyframes erp-why-grid-drift {
+    to { background-position: 0 0, 56px 56px, 56px 56px; }
+  }
+  @keyframes erp-why-orbit-drift {
+    from { transform: translate3d(0, 0, 0) rotate(-8deg); }
+    to { transform: translate3d(-28px, 22px, 0) rotate(8deg); }
+  }
+  @keyframes erp-why-heading-line {
+    0%, 100% { transform: scaleX(.55); opacity: .68; }
+    50% { transform: scaleX(1.35); opacity: 1; }
+  }
+  @keyframes erp-why-card-glyph {
+    0%, 100% { border-radius: 13px; transform: rotate(0) scale(.84); }
+    50% { border-radius: 50%; transform: rotate(90deg) scale(1); }
+  }
+  @keyframes erp-why-icon-ring {
+    0% { opacity: .55; transform: scale(.78); }
+    75%, 100% { opacity: 0; transform: scale(1.32); }
+  }

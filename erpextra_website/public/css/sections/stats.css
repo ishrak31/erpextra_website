@@ -1,0 +1,203 @@
+/* ── stats ─────────────────────────────────────────────── */
+.erp-stats-section {
+        position: relative;
+        overflow: hidden;
+        padding: 72px 0;
+        background: var(--erp-bg);
+        font-family: var(--erp-font-display);
+        transition: background 0.35s ease;
+    }
+
+    .erp-stats-shell {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 0 24px;
+    }
+
+    .erp-stats-board {
+        position: relative;
+        border: 1px solid var(--erp-border);
+        border-radius: 28px;
+        background: var(--erp-surface-elevated);
+        box-shadow: var(--erp-shadow);
+        overflow: hidden;
+    }
+
+    .erp-stats-board::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+            radial-gradient(circle at top right, rgba(0, 229, 160, 0.12), transparent 34%),
+            linear-gradient(90deg, transparent, rgba(37, 99, 235, 0.06), transparent);
+        pointer-events: none;
+    }
+
+    .erp-stats-header {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+        gap: 24px;
+        padding: 28px 32px 20px;
+        border-bottom: 1px solid var(--erp-border);
+    }
+
+    .erp-stats-overline {
+        display: inline-block;
+        margin-bottom: 10px;
+        color: var(--erp-accent);
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+    }
+
+    .erp-stats-title {
+        margin: 0;
+        color: var(--erp-text);
+        font-size: clamp(1.5rem, 2.4vw, 2.2rem);
+        line-height: 1.1;
+        letter-spacing: -0.03em;
+        font-weight: 600;
+        font-family: var(--erp-font-display);
+    }
+
+    .erp-stats-note {
+        max-width: 340px;
+        color: var(--erp-text-soft);
+        font-size: 0.95rem;
+        line-height: 1.6;
+        text-align: right;
+    }
+
+    .erp-stats-grid {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .erp-stat-card {
+        position: relative;
+        padding: 28px 26px 30px;
+        min-height: 220px;
+        transition: background 0.2s ease;
+    }
+
+    .erp-stat-card:not(:nth-child(4n)) {
+        border-right: 1px solid var(--erp-border);
+    }
+
+    .erp-stat-card:hover {
+        background: var(--erp-surface);
+    }
+
+    .erp-stat-value {
+        display: flex;
+        align-items: baseline;
+        gap: 4px;
+        margin-bottom: 14px;
+        color: var(--erp-text);
+        line-height: 1;
+    }
+
+    .erp-stat-counter {
+        font-size: clamp(2.7rem, 4vw, 4rem);
+        font-weight: 600;
+        letter-spacing: -0.05em;
+        color: var(--erp-text);
+        font-family: var(--erp-font-display);
+    }
+
+    .erp-stat-suffix {
+        font-size: clamp(1.2rem, 2vw, 1.6rem);
+        font-weight: 600;
+        color: var(--erp-accent);
+    }
+
+    .erp-stat-label {
+        margin: 0 0 10px;
+        color: var(--erp-text);
+        font-size: 1.02rem;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+    }
+
+    .erp-stat-description {
+        margin: 0;
+        max-width: 230px;
+        color: var(--erp-text-soft);
+        font-size: 0.93rem;
+        line-height: 1.65;
+    }
+
+    .erp-stat-line {
+        width: 56px;
+        height: 3px;
+        margin-top: 24px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, var(--erp-accent), var(--erp-accent-2));
+    }
+
+    @media (max-width: 1100px) {
+        .erp-stats-header {
+            flex-direction: column;
+            align-items: start;
+        }
+
+        .erp-stats-note {
+            max-width: 100%;
+            text-align: left;
+        }
+
+        .erp-stats-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .erp-stat-card:nth-child(2n) {
+            border-right: none;
+        }
+
+        .erp-stat-card:nth-child(-n + 2) {
+            border-bottom: 1px solid var(--erp-border);
+        }
+    }
+
+    @media (max-width: 680px) {
+        .erp-stats-section {
+            padding: 52px 0;
+        }
+
+        .erp-stats-shell {
+            padding: 0 16px;
+        }
+
+        .erp-stats-board {
+            border-radius: 22px;
+        }
+
+        .erp-stats-header {
+            padding: 22px 20px 18px;
+        }
+
+        .erp-stats-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .erp-stat-card {
+            min-height: auto;
+            padding: 22px 20px 24px;
+            border-right: none !important;
+            border-bottom: 1px solid var(--erp-border);
+        }
+
+        .erp-stat-card:last-child {
+            border-bottom: none;
+        }
+
+        .erp-stat-description {
+            max-width: none;
+        }
+    }

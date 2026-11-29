@@ -1,0 +1,72 @@
+<!-- ERPEXTRA Navbar Web Template -->
+{# ── Nav links from Website Settings (via update_context) ── #}
+{% set nav_links = erp_nav_links or [] %}
+
+{# ── Branding & CTA from Web Template fields ── #}
+{% set _navbar_values = navbar_template_values or {} %}
+{% set _light_logo = light_mode_log or _navbar_values.get('light_mode_log') or dark_mode_log or _navbar_values.get('dark_mode_log') %}
+{% set _dark_logo = dark_mode_log or _navbar_values.get('dark_mode_log') or light_mode_log or _navbar_values.get('light_mode_log') %}
+{% set _brand_name = brand_name or _navbar_values.get('brand_name') or 'ERPEXTRA' %}
+{% set _contact_text = contact_text or _navbar_values.get('contact_text') or 'Contact Us' %}
+{% set _contact_url = contact_url or _navbar_values.get('contact_url') or '/contact' %}
+{% set _demo_text = demo_text or _navbar_values.get('demo_text') or 'Request Demo' %}
+{% set _demo_url = demo_url or _navbar_values.get('demo_url') or '/request-a-demo' %}
+
+<nav class="erp-nav-shell" id="erpNavShell" aria-label="Primary">
+    <div class="erp-nav-bar">
+
+        <a href="/" class="erp-nav-brand" aria-label="{{ _brand_name }} home">
+            {% if _light_logo or _dark_logo %}
+                {% if _light_logo %}
+                <img src="{{ _light_logo }}" alt="{{ _brand_name }}" class="erp-nav-brand-logo erp-nav-brand-logo--light" height="40" style="height: 40px; width: auto;">
+                {% endif %}
+                {% if _dark_logo %}
+                <img src="{{ _dark_logo }}" alt="{{ _brand_name }}" class="erp-nav-brand-logo erp-nav-brand-logo--dark" height="40" style="height: 40px; width: auto;">
+                {% endif %}
+            {% else %}
+                <span class="erp-nav-brand-mark" aria-hidden="true"></span>
+                <span class="erp-nav-brand-text">{{ _brand_name[:3] }}<span>{{ _brand_name[3:] }}</span></span>
+            {% endif %}
+        </a>
+
+        <ul class="erp-nav-links">
+            {% for item in nav_links %}
+            <li><a href="{{ item.url }}">{{ item.label }}</a></li>
+            {% endfor %}
+        </ul>
+
+        <div class="erp-nav-actions">
+            <button class="erp-nav-icon-btn" id="erpThemeToggle" type="button"
+                aria-label="Toggle color theme" title="Toggle Theme">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4.5"></circle>
+                    <path d="M12 2v2.5M12 19.5V22M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M2 12h2.5M19.5 12H22M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77"></path>
+                </svg>
+            </button>
+
+            <a href="{{ _contact_url }}" class="erp-nav-text-link">{{ _contact_text }}</a>
+            <a href="{{ _demo_url }}" class="erp-nav-primary">{{ _demo_text }}</a>
+
+            <button class="erp-nav-menu-btn" id="erpNavMenuBtn" type="button"
+                aria-label="Open navigation menu" aria-expanded="false" aria-controls="erpNavMobile">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+
+    </div>
+
+    <div class="erp-nav-mobile" id="erpNavMobile" hidden>
+        <div class="erp-nav-mobile-links">
+            {% for item in nav_links %}
+            <a href="{{ item.url }}">{{ item.label }}</a>
+            {% endfor %}
+        </div>
+        <div class="erp-nav-mobile-footer">
+            <a href="{{ _contact_url }}" class="erp-nav-text-link">{{ _contact_text }}</a>
+            <a href="{{ _demo_url }}" class="erp-nav-primary">{{ _demo_text }}</a>
+        </div>
+    </div>
+</nav>

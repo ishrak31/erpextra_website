@@ -1,0 +1,123 @@
+/* ── globar_reach ─────────────────────────────────────────────── */
+.erp-gr-section {
+    background: var(--erp-bg);
+    font-family: var(--erp-font-body);
+    transition: background 0.4s ease;
+  }
+
+  .erp-gr-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 100px 24px;
+  }
+
+  .erp-gr-header {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+.erp-gr-header h2 {
+    font-size: clamp(1.9rem, 3.5vw, 2.8rem);
+    color: var(--erp-text);
+    margin: 0 0 16px;
+    line-height: 1.15;
+  }
+
+  .erp-gr-header p {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: var(--erp-text-soft);
+    margin: 0;
+  }
+
+  .erp-gr-gradient {
+    background: linear-gradient(135deg, var(--erp-accent) 0%, var(--erp-accent-2) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .erp-gr-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .erp-gr-item {
+    background: var(--erp-surface);
+    border: 1px solid var(--erp-border);
+    border-radius: 12px;
+    padding: 1.25rem 1rem;
+    text-align: center;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+  }
+
+  .erp-gr-item:hover {
+    transform: translateY(-3px);
+    border-color: var(--erp-accent);
+  }
+
+  .erp-gr-flag {
+    font-size: 1.8rem;
+    margin-bottom: 0.4rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.2rem;
+  }
+
+  .erp-gr-flag img {
+    width: 32px;
+    height: 32px;
+    object-fit: cover;
+    border-radius: 50%;
+  }
+
+  .erp-gr-country {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--erp-text);
+  }
+
+  .erp-gr-count {
+    font-size: 0.72rem;
+    color: var(--erp-accent);
+    margin-top: 0.2rem;
+  }
+
+  @media (max-width: 1024px) {
+    .erp-gr-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .erp-gr-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .erp-gr-container {
+      padding: 60px 20px;
+    }
+
+    .erp-gr-header h2 { font-size: 1.6rem; }
+    .erp-gr-header p { font-size: 0.95rem; }
+
+    .erp-gr-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 1.5rem;
+    }
+
+    .erp-gr-item {
+      padding: 1.25rem 0.75rem;
+      border-radius: 10px;
+    }
+
+    .erp-gr-flag { font-size: 1.5rem; min-height: 1.8rem; }
+    .erp-gr-country { font-size: 0.75rem; line-height: 1.25; }
+    .erp-gr-count { font-size: 0.65rem; }
+  }

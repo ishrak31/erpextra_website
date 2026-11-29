@@ -1,0 +1,34 @@
+
+
+<section class="erp-ind-section">
+  <div class="erp-ind-container">
+    <div class="erp-ind-layout">
+      <div class="erp-ind-content">
+        {% if section_tag %}
+        <div class="erp-ind-tag">{{ section_tag }}</div>
+        {% endif %}
+
+        <h2>{{ section_title or 'Industry' }}</h2>
+
+        {% if section_description %}
+        <p class="erp-ind-desc">{{ section_description }}</p>
+        {% endif %}
+
+        {% if detail_button_link %}
+        <a href="{{ detail_button_link }}" class="erp-ind-btn">Explore Industry Details →</a>
+        {% endif %}
+      </div>
+
+      {% if key_modules_card_items_table %}
+      <div class="erp-ind-modules-card">
+        <div class="erp-ind-modules-title">Key Operational Modules</div>
+        <ul class="erp-ind-modules-list">
+          {% for item in key_modules_card_items_table %}
+          <li>{{ item.item_title }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</section>

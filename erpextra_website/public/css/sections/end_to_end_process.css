@@ -1,0 +1,197 @@
+/* ── end_to_end_process ─────────────────────────────────────────────── */
+.erp-etep-section {
+    background: var(--erp-bg);
+    font-family: var(--erp-font-body);
+    transition: background 0.4s ease;
+  }
+
+  .erp-etep-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px 100px;
+  }
+
+  .erp-etep-header {
+    text-align: left;
+    max-width: none;
+    margin-bottom: 48px;
+  }
+.erp-etep-header h2 {
+    font-size: clamp(1.9rem, 3.5vw, 2.8rem);
+    color: var(--erp-text);
+    line-height: 1.15;
+    margin: 0;
+  }
+
+  .erp-etep-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .erp-etep-step {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 40px;
+    padding: 40px 0;
+    border-bottom: 1px solid var(--erp-border);
+    position: relative;
+  }
+
+  .erp-etep-step:last-child {
+    border-bottom: none;
+  }
+
+  .erp-etep-num {
+    
+    font-size: 4rem;
+    font-weight: 800;
+    color: var(--erp-border);
+    line-height: 1;
+    padding-top: 8px;
+    transition: color 0.3s ease;
+  }
+
+  .erp-etep-step:hover .erp-etep-num {
+    color: var(--erp-accent);
+  }
+
+  .erp-etep-body h3 {
+    
+    margin: 0 0 12px;
+    font-size: 1.4rem;
+    color: var(--erp-text);
+  }
+
+  .erp-etep-body > p {
+    font-size: 0.9rem;
+    margin: 0 0 20px;
+    color: var(--erp-text-soft);
+    line-height: 1.65;
+  }
+
+  .erp-etep-badges {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+
+  .erp-etep-badge {
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(0, 102, 255, 0.1);
+    color: var(--erp-accent-2);
+    border: 1px solid rgba(0, 102, 255, 0.2);
+  }
+
+  .erp-etep-badge.alt {
+    background: rgba(124, 58, 237, 0.1);
+    color: var(--erp-accent-3);
+    border-color: rgba(124, 58, 237, 0.2);
+  }
+
+  .erp-etep-points {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .erp-etep-point {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 0.875rem;
+    color: var(--erp-text-soft);
+    line-height: 1.6;
+  }
+
+  .erp-etep-point svg {
+    color: var(--erp-accent);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .erp-etep-point strong {
+    color: var(--erp-text);
+  }
+
+  @media (max-width: 768px) {
+    .erp-etep-step {
+      grid-template-columns: 80px 1fr;
+      gap: 24px;
+      padding: 32px 0;
+    }
+
+    .erp-etep-num {
+      font-size: 2.8rem;
+      padding-top: 0;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .erp-etep-container {
+      padding: 0 20px 60px;
+    }
+
+    .erp-etep-header {
+      margin-bottom: 36px;
+      text-align: center;
+    }
+
+    .erp-etep-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .erp-etep-step {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding: 24px 14px;
+      border-bottom: none;
+      border: 1px solid var(--erp-border);
+      border-radius: 16px;
+      align-items: flex-start;
+      background: var(--erp-surface);
+    }
+
+    .erp-etep-num {
+      font-size: 1.8rem;
+    }
+
+    .erp-etep-body h3 {
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+    }
+
+    .erp-etep-body > p {
+      font-size: 0.75rem;
+      line-height: 1.4;
+      margin-bottom: 12px;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .erp-etep-point {
+      font-size: 0.72rem;
+      gap: 6px;
+    }
+
+    .erp-etep-badge {
+      font-size: 0.6rem;
+      padding: 2px 8px;
+    }
+
+    .erp-etep-badges {
+        margin-bottom: 8px;
+    }
+  }

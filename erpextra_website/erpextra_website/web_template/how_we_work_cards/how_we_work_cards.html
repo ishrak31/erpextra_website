@@ -1,0 +1,74 @@
+<!-- ERPEXTRA How We Work Cards Web Template -->
+{% set _default_cards = [
+  {
+    'card_icon': '✓',
+    'card_title': 'Ready Modules',
+    'card_desc': 'For implementations using ERPEXTRA\'s pre-built module library, we conduct a GAP Analysis to understand how your current processes map to the standard system and identify what configuration is needed.',
+    'special_highlight': 'Faster time-to-live · Lower cost · Best-practice workflows included',
+    'highlight_icon': ''
+  },
+  {
+    'card_icon': '✎',
+    'card_title': 'Custom Modules',
+    'card_desc': 'For unique business processes that require purpose-built functionality, we produce a full Business Requirements Document (BRD) that captures every requirement, data model, and workflow before development begins.',
+    'special_highlight': 'Built exactly for you · Owned by your business · Fully integrated',
+    'highlight_icon': ''
+  }
+] %}
+
+{% set _cards = card if card else _default_cards %}
+
+<section class="erp-hwwc-section" id="erpHowWeWorkCards">
+  <div class="erp-hwwc-container">
+    <div class="erp-hwwc-grid">
+      {% for item in _cards %}
+        <div class="erp-hwwc-card">
+          <div class="erp-hwwc-icon">
+            {% if item.card_icon and item.card_icon.startswith('/') %}
+              <img src="{{ item.card_icon }}" alt="Icon">
+            {% elif item.card_icon %}
+              {% if item.card_icon == '✓' %}
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M9 11l3 3L22 4"></path>
+                  <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                </svg>
+              {% elif item.card_icon == '✎' %}
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M12 20h9"></path>
+                  <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                </svg>
+              {% else %}
+                {{ item.card_icon }}
+              {% endif %}
+            {% else %}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 4v5c0 4.2-2.8 7.7-7 9-4.2-1.3-7-4.8-7-9V7l7-4z" />
+              </svg>
+            {% endif %}
+          </div>
+
+          <h3 class="erp-hwwc-title">{{ item.card_title or 'Implementation Step' }}</h3>
+          <p class="erp-hwwc-desc">{{ item.card_desc or 'Add a concise explanation for this delivery step.' }}</p>
+
+          {% if item.special_highlight %}
+            <div class="erp-hwwc-highlight">
+              <span class="erp-hwwc-highlight-icon">
+                {% if item.highlight_icon and item.highlight_icon.startswith('/') %}
+                  <img src="{{ item.highlight_icon }}" alt="Highlight Icon">
+                {% elif item.highlight_icon %}
+                  {{ item.highlight_icon }}
+                {% else %}
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                {% endif %}
+              </span>
+              <span>{{ item.special_highlight }}</span>
+            </div>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+

@@ -1,0 +1,105 @@
+{
+ "actions": [],
+ "autoname": "field:module_name",
+ "creation": "2026-11-11 17:10:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "module_name",
+  "module_type",
+  "implementation_duration",
+  "module_price",
+  "implementation_cost",
+  "pricing_currency"
+ ],
+ "fields": [
+  {
+   "fieldname": "module_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Module Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "module_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Module Type",
+   "options": "Core Module\nOperational\nIndustry",
+   "reqd": 1
+  },
+  {
+   "fieldname": "implementation_duration",
+   "fieldtype": "Int",
+   "label": "Implementation Duration (Days)",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "module_price",
+   "fieldtype": "Currency",
+   "label": "Module Price"
+  },
+  {
+   "fieldname": "implementation_cost",
+   "fieldtype": "Currency",
+   "label": "Implementation Cost"
+  },
+  {
+   "fieldname": "pricing_currency",
+   "fieldtype": "Link",
+   "label": "Pricing Currency",
+   "options": "Currency"
+  }
+ ],
+ "links": [],
+ "modified": "2026-11-11 17:10:00.000000",
+ "modified_by": "Administrator",
+ "module": "Erpextra Website",
+ "name": "EPPEXTRA Modules for Demo",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "select": 1,
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Website Manager",
+   "select": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "read": 1,
+   "role": "Website Editor",
+   "select": 1,
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Guest",
+   "select": 1
+  }
+ ],
+ "sort_field": "module_type",
+ "sort_order": "ASC",
+ "states": [],
+ "title_field": "module_name",
+ "track_changes": 1
+}

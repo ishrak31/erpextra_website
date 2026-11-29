@@ -1,0 +1,377 @@
+/* ── how_we_work ─────────────────────────────────────────────── */
+.erp-hww-section {
+    position: relative;
+    padding: 104px 24px 116px;
+    background:
+        radial-gradient(120% 85% at 50% -12%, var(--erp-accent-glow), transparent 58%),
+        var(--erp-bg);
+    font-family: var(--erp-font-body);
+    transition: background 0.35s ease;
+}
+
+.erp-hww-container {
+    max-width: 1180px;
+    margin: 0 auto;
+}
+
+.erp-hww-header {
+    max-width: 720px;
+    margin-bottom: 48px;
+}
+
+.erp-hww-header h2 {
+    margin: 0 0 16px;
+    color: var(--erp-text);
+    font-family: var(--erp-font-display);
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    line-height: 1.08;
+    letter-spacing: -0.04em;
+    font-weight: 600;
+}
+
+.erp-hww-header p {
+    margin: 0;
+    color: var(--erp-text-soft);
+    font-size: 1.03rem;
+    line-height: 1.75;
+}
+
+/* Deck: plain stacked list by default, overlapping deck once JS opts in. */
+.erp-hww-deck {
+    position: relative;
+    display: grid;
+    gap: 22px;
+}
+
+.erp-hww-deck.is-motion {
+    height: 64vh;
+    min-height: 440px;
+    max-height: 700px;
+    gap: 0;
+    overflow: visible;
+    perspective: 1200px;
+}
+
+.erp-hww-deck.is-motion .erp-hww-stack-card {
+    grid-area: 1 / 1;
+    height: 100%;
+    min-height: 0;
+    max-height: 100%;
+    border-radius: 24px;
+}
+
+.erp-hww-deck.is-motion .erp-hww-card-media {
+    min-height: 0;
+}
+
+.erp-hww-stack-card {
+    position: relative;
+    box-sizing: border-box;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+    grid-template-areas: "body media";
+    align-items: stretch;
+    gap: 30px;
+    min-height: clamp(340px, 44vh, 440px);
+    padding: 26px;
+    border: 1px solid var(--erp-border);
+    border-radius: 24px;
+    background:
+        linear-gradient(150deg, var(--erp-surface-elevated), var(--erp-surface-2) 72%),
+        var(--erp-bg-alt);
+    box-shadow: var(--erp-shadow-2);
+    overflow: hidden;
+    will-change: transform, opacity;
+    transform-origin: center center;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+}
+
+.erp-hww-stack-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 2px;
+    background: var(--erp-accent-grad);
+    opacity: 0.75;
+}
+
+.erp-hww-card-media {
+    position: relative;
+    z-index: 1;
+    grid-area: media;
+    box-sizing: border-box;
+    min-height: 230px;
+    border: 1px solid var(--erp-border);
+    border-radius: var(--erp-radius-lg);
+    background:
+        radial-gradient(130% 130% at 18% 0%, var(--erp-accent-glow), transparent 62%),
+        var(--erp-bg-alt);
+    color: var(--erp-text);
+    overflow: hidden;
+}
+
+.erp-hww-card-media img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.erp-hww-art,
+.erp-hww-art svg {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.erp-hww-card-body {
+    position: relative;
+    z-index: 1;
+    grid-area: body;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px;
+    padding: 10px 8px;
+}
+
+.erp-hww-card-shade {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: inherit;
+    background: var(--erp-bg);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.erp-hww-card-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.erp-hww-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 14px;
+    border: 1px solid var(--erp-border-2);
+    border-radius: 999px;
+    background: var(--erp-tag-bg);
+    color: var(--erp-text);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.erp-hww-chip::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--erp-accent-grad);
+    box-shadow: 0 0 10px var(--erp-accent-glow);
+}
+
+.erp-hww-card-count {
+    color: var(--erp-text-faint);
+    font-family: var(--erp-font-display);
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+}
+
+.erp-hww-card-title {
+    margin: 0;
+    color: var(--erp-text);
+    font-family: var(--erp-font-display);
+    font-size: clamp(1.6rem, 2.5vw, 2.25rem);
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+}
+
+.erp-hww-card-desc {
+    margin: 0;
+    max-width: 46ch;
+    color: var(--erp-text-soft);
+    font-size: 0.98rem;
+    line-height: 1.7;
+}
+
+.erp-hww-card-progress {
+    position: relative;
+    margin-top: 10px;
+    height: 4px;
+    border-radius: 999px;
+    background: var(--erp-surface-2);
+    overflow: hidden;
+}
+
+.erp-hww-card-progress span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--erp-accent-grad);
+    box-shadow: 0 0 14px var(--erp-accent-glow);
+    transition: width 0.4s ease;
+}
+
+.erp-hww-footer {
+    margin-top: 40px;
+}
+
+.erp-hww-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 46px;
+    padding: 0 18px;
+    border-radius: 12px;
+    border: 1px solid var(--erp-border);
+    color: var(--erp-text);
+    text-decoration: none !important;
+    font-size: 0.95rem;
+    font-weight: 600;
+    background: transparent;
+    transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.erp-hww-link:hover {
+    border-color: var(--erp-border-2);
+    color: var(--erp-accent);
+    transform: translateY(-1px);
+}
+
+@media (max-width: 1024px) {
+    .erp-hww-section {
+        padding: 88px 20px 96px;
+    }
+
+    .erp-hww-stack-card {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+        gap: 24px;
+        padding: 22px;
+        border-radius: var(--erp-radius-lg);
+    }
+
+    .erp-hww-card-title {
+        font-size: clamp(1.45rem, 3vw, 1.9rem);
+    }
+}
+
+@media (max-width: 899.98px) {
+    .erp-hww-stack-card {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "media"
+            "body";
+        min-height: 0;
+    }
+
+    .erp-hww-card-media {
+        min-height: 200px;
+    }
+
+    .erp-hww-card-body {
+        padding: 2px 2px 4px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .erp-hww-section {
+        padding: 72px 16px 80px;
+    }
+
+    .erp-hww-header {
+        margin-bottom: 34px;
+    }
+
+    .erp-hww-header h2 {
+        font-size: clamp(1.85rem, 7vw, 2.4rem);
+    }
+
+    .erp-hww-header p {
+        font-size: 0.95rem;
+    }
+
+    .erp-hww-deck {
+        gap: 16px;
+    }
+
+    .erp-hww-stack-card {
+        gap: 18px;
+        padding: 16px;
+        border-radius: var(--erp-radius-lg);
+    }
+
+    .erp-hww-card-media {
+        min-height: 168px;
+        border-radius: var(--erp-radius-md);
+    }
+
+    .erp-hww-card-title {
+        font-size: 1.42rem;
+    }
+
+    .erp-hww-card-desc {
+        font-size: 0.92rem;
+        line-height: 1.65;
+    }
+
+    .erp-hww-footer {
+        margin-top: 26px;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 899.98px) {
+    .erp-hww-deck.is-motion {
+        height: auto;
+        min-height: 0;
+        max-height: none;
+        overflow: visible;
+        perspective: none;
+    }
+
+    .erp-hww-deck.is-motion .erp-hww-stack-card {
+        height: auto;
+        min-height: 420px;
+        max-height: none;
+        border-radius: var(--erp-radius-lg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .erp-hww-deck.is-motion {
+        height: auto;
+        min-height: 0;
+        max-height: none;
+        gap: 22px;
+        overflow: visible;
+        perspective: none;
+    }
+
+    .erp-hww-deck.is-motion .erp-hww-stack-card {
+        grid-area: auto;
+        height: auto;
+        min-height: clamp(340px, 44vh, 440px);
+        max-height: none;
+        opacity: 1 !important;
+        filter: none !important;
+        transform: none !important;
+    }
+
+    .erp-hww-card-progress span {
+        transition: none;
+    }
+}

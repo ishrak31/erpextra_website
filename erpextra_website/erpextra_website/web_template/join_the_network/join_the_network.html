@@ -1,0 +1,58 @@
+<!-- ERPEXTRA Join the Network Web Template -->
+{% set _default_steps = [
+{ 'step_number': 1, 'step_title': 'Submit Application', 'step_description': 'Fill out the partner application form with
+your company profile, team size, and areas of expertise.' },
+{ 'step_number': 2, 'step_title': 'Partnership Assessment', 'step_description': 'Our partner team reviews your
+application and schedules an intro call to discuss alignment and goals.' },
+{ 'step_number': 3, 'step_title': 'Onboarding & Training', 'step_description': 'Complete the certification track and
+gain access to the partner portal, demo environments, and all resources.' },
+{ 'step_number': 4, 'step_title': 'Launch & Grow', 'step_description': 'Start delivering ERPEXTRA projects, earn
+revenue, and level up your tier as your portfolio grows.' }
+] %}
+
+{% set _steps = steps if steps else _default_steps %}
+{% set _review_days = application_review_days or '5' %}
+
+<section class="erp-jtn-section" id="erpJoinTheNetwork">
+    <div class="erp-jtn-card" id="erpJtnCard">
+        <div class="erp-jtn-content">
+            <div class="erp-jtn-left">
+                <div class="erp-jtn-tag">{{ section_tag or 'Join the Network' }}</div>
+                <h2 class="erp-jtn-title">
+                    Become an <span class="erp-jtn-title-highlight">ERPEXTRA Partner</span>
+                </h2>
+                <p class="erp-jtn-desc">{{ desc or 'Join a growing global network of implementation experts, technology
+                    consultants, and regional specialists. Whether you are a seasoned ERP firm or a rising consultancy,
+                    there is a partnership tier designed for you.' }}</p>
+                <a href="/apply-partner" class="erp-jtn-btn">
+                    {{ button_text or 'Start the Application' }}
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                </a>
+                <p class="erp-jtn-review-note">Applications reviewed within {{ _review_days }} business days.</p>
+            </div>
+
+            <div class="erp-jtn-steps">
+                {% for step in _steps %}
+                <div class="erp-jtn-step">
+                    <div class="erp-jtn-step-num">
+                        {% if step.step_number %}
+                        {{ '%02d' % step.step_number }}
+                        {% else %}
+                        {{ '%02d' % loop.index }}
+                        {% endif %}
+                    </div>
+                    <div class="erp-jtn-step-body">
+                        <h4>{{ step.step_title or 'Step Title' }}</h4>
+                        <p>{{ step.step_description or 'Add a short description for this step.' }}</p>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+

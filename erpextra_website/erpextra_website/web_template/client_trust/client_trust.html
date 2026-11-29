@@ -1,0 +1,46 @@
+<!-- ERPEXTRA Client Trust (Logos) Web Template -->
+{% set _default_logos = [
+  { 'logo_name': 'ACME Corp', 'logo_image': '' },
+  { 'logo_name': 'GlobalTex', 'logo_image': '' },
+  { 'logo_name': 'MediCare+', 'logo_image': '' },
+  { 'logo_name': 'AgriPro', 'logo_image': '' },
+  { 'logo_name': 'UrbanMall', 'logo_image': '' },
+  { 'logo_name': 'BuildRight', 'logo_image': '' },
+  { 'logo_name': 'AutoNation', 'logo_image': '' },
+  { 'logo_name': 'FreshFarm', 'logo_image': '' },
+  { 'logo_name': 'TechDist', 'logo_image': '' },
+  { 'logo_name': 'HotelPeak', 'logo_image': '' }
+] %}
+
+{% set _logos = logos_section if logos_section else _default_logos %}
+
+<section class="erp-ct-section" id="erpClientTrust">
+  <div class="erp-ct-container">
+    <div class="erp-ct-header" id="erpCtHeader">
+      <div class="erp-ct-tag">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+        {{ section_tag or 'Client Trust' }}
+      </div>
+      <h2>{{ title or 'Trusted by 300+ Businesses Across Local & Global Markets' }}</h2>
+    </div>
+
+    <div class="erp-ct-logos" id="erpCtLogos">
+      <div class="erp-ct-ticker">
+        <div class="erp-ct-track">
+          {% for i in range(2) %}
+            {% for logo in _logos %}
+              <div class="erp-ct-logo-item">
+                {% if logo.logo_image %}
+                  <img class="erp-ct-logo-img erp-ct-item" src="{{ logo.logo_image }}" alt="{{ logo.logo_name or 'Client Logo' }}">
+                {% else %}
+                  <div class="erp-ct-logo-ph erp-ct-item">{{ logo.logo_name or 'Client' }}</div>
+                {% endif %}
+              </div>
+            {% endfor %}
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+

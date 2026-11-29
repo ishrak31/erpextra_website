@@ -1,0 +1,22 @@
+<!-- ERPEXTRA Privacy Policy Web Template -->
+
+{% set _privacy_values = section_template_values or web_template_values or {} %}
+{% set _section_tag = section_tag or _privacy_values.get('section_tag') or 'Legal' %}
+{% set _title = title or _privacy_values.get('title') or 'Privacy Policy' %}
+{% set _privacy_body = privacy_and_policy_in_detail or _privacy_values.get('privacy_and_policy_in_detail') or '' %}
+
+<section class="erp-legal-section">
+  <div class="erp-legal-shell">
+    <div class="erp-legal-card">
+      {% if _section_tag %}
+      <div class="erp-legal-tag">{{ _section_tag }}</div>
+      {% endif %}
+
+      <h1 class="erp-legal-title">{{ _title }}</h1>
+
+      <div class="erp-legal-body">
+        {{ _privacy_body | markdown }}
+      </div>
+    </div>
+  </div>
+</section>

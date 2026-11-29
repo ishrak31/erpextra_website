@@ -1,0 +1,201 @@
+<!-- ERPEXTRA Enterprise Banner Web Template -->
+
+<section class="erp-enterprise-banner">
+  <div class="erp-banner-container">
+    <div class="erp-banner-copy" id="erpBannerCopy">
+      <div class="erp-banner-eyebrow">
+        <span class="erp-banner-eyebrow-dot"></span>
+        {{ badge_text or 'ERP for growing businesses' }}
+      </div>
+
+      <h1 class="erp-banner-title">
+        {% if title_text %}
+        {{ title_text }}
+        {% if title_highlight %}<br><span class="erp-banner-highlight">{{ title_highlight }}</span>{% endif %}
+        {% if title_text_2 %}<br>{{ title_text_2 }}{% endif %}
+        {% else %}
+        Unify finance, operations,
+        <br><span class="erp-banner-highlight">and growth on one platform</span>
+        {% endif %}
+      </h1>
+
+      <p class="erp-banner-lead">
+        {{ title_desc or 'ERPExtra gives ambitious companies a disciplined operating system for sales, inventory,
+        finance, and execution, with the structure leaders need and the flexibility teams expect.' }}
+      </p>
+
+      <div class="erp-banner-actions">
+        <a href="{{ primary_btn_url or '/request-a-demo' }}" class="erp-banner-btn erp-banner-btn-primary">
+          {{ primary_btn_text or 'Request Executive Demo' }}
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14"></path>
+            <path d="m13 5 7 7-7 7"></path>
+          </svg>
+        </a>
+
+        <a href="{{ secondary_btn_url or '/platform' }}" class="erp-banner-btn erp-banner-btn-secondary">
+          {{ secondary_btn_text or 'Explore Platform' }}
+        </a>
+      </div>
+
+      <div class="erp-banner-trust">
+        <div class="erp-banner-trust-item">
+          <span class="erp-banner-trust-icon">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+              aria-hidden="true">
+              <path d="m20 6-11 11-5-5"></path>
+            </svg>
+          </span>
+          <span><strong>One system</strong> across departments</span>
+        </div>
+
+        <div class="erp-banner-trust-item">
+          <span class="erp-banner-trust-icon">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+              aria-hidden="true">
+              <path d="M12 3v18"></path>
+              <path d="M3 12h18"></path>
+            </svg>
+          </span>
+          <span><strong>Faster decisions</strong> with live data</span>
+        </div>
+
+        <div class="erp-banner-trust-item">
+          <span class="erp-banner-trust-icon">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+              aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"></path>
+            </svg>
+          </span>
+          <span><strong>Enterprise controls</strong> built in</span>
+        </div>
+
+        <div class="erp-banner-trust-item">
+          <span class="erp-banner-trust-icon">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9.5" cy="7" r="3"></circle>
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 4.13a3 3 0 0 1 0 5.74"></path>
+            </svg>
+          </span>
+          <span><strong>Seamless collaboration</strong> across teams</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="erp-banner-visual" id="erpBannerVisual">
+      <div class="erp-banner-card">
+        <div class="erp-banner-card-header">
+          <div class="erp-dashboard-brand">
+            <span class="erp-dashboard-brand-mark" aria-hidden="true">e</span>
+            <span><strong>ERPExtra</strong><small>WORKSPACE</small></span>
+          </div>
+          <nav class="erp-dashboard-nav" aria-label="Dashboard sections">
+            <span class="is-active">Overview</span>
+            <span>Finance</span>
+            <span>Operations</span>
+          </nav>
+          <div class="erp-dashboard-user" aria-label="Alex Morgan, administrator">
+            <span>AM</span>
+          </div>
+        </div>
+
+        <div class="erp-banner-card-body">
+          <div class="erp-banner-media">
+            {% if mockup_image %}
+            <img src="{{ mockup_image }}" alt="ERPExtra platform dashboard">
+            {% else %}
+            <div class="erp-dashboard-fallback" role="region" aria-label="ERPExtra business overview dashboard preview">
+              <div class="erp-dashboard-heading">
+                <div><span>SAMPLE DATA</span><strong>Business overview</strong></div>
+                <span class="erp-dashboard-period"><i></i> All departments</span>
+              </div>
+              <div class="erp-dashboard-kpis">
+                <div class="erp-dashboard-kpi">
+                  <span>Net revenue</span><strong>$284,560</strong><small class="is-positive">↗ 12.8% <i>vs last month</i></small>
+                </div>
+                <div class="erp-dashboard-kpi">
+                  <span>Orders</span><strong>1,284</strong><small class="is-positive">↗ 8.2% <i>vs last month</i></small>
+                </div>
+                <div class="erp-dashboard-kpi">
+                  <span>Inventory value</span><strong>$92,480</strong><small class="is-neutral">In healthy range</small>
+                </div>
+                <div class="erp-dashboard-kpi">
+                  <span>To collect</span><strong>$38,210</strong><small class="is-warning">12 invoices due</small>
+                </div>
+              </div>
+              <div class="erp-dashboard-content">
+                <section class="erp-dashboard-panel erp-dashboard-revenue">
+                  <div class="erp-dashboard-panel-heading">
+                    <div><span>PERFORMANCE</span><strong>Revenue overview</strong></div>
+                    <span class="erp-dashboard-chart-total">$86.4k <i>this week</i></span>
+                  </div>
+                  <div class="erp-dashboard-chart">
+                    <div class="erp-dashboard-chart-scale"><span>$30k</span><span>$20k</span><span>$10k</span><span>$0</span></div>
+                    <svg viewBox="0 0 420 132" preserveAspectRatio="none" role="img" aria-label="Revenue trend chart rising through the week">
+                      <defs>
+                        <linearGradient id="erpDashboardArea" x1="0" x2="0" y1="0" y2="1">
+                          <stop offset="0%" stop-color="var(--erp-accent)" stop-opacity=".24" />
+                          <stop offset="100%" stop-color="var(--erp-accent)" stop-opacity="0" />
+                        </linearGradient>
+                      </defs>
+                      <path class="erp-dashboard-chart-grid" d="M0 10H420M0 47H420M0 84H420M0 121H420" />
+                      <path class="erp-dashboard-chart-area" d="M0 105C32 98 39 78 72 83S122 98 151 72 204 55 226 66 273 39 300 48 350 57 372 27 399 32 420 14V132H0Z" />
+                      <path class="erp-dashboard-chart-line" d="M0 105C32 98 39 78 72 83S122 98 151 72 204 55 226 66 273 39 300 48 350 57 372 27 399 32 420 14" />
+                      <circle class="erp-dashboard-chart-point" cx="372" cy="27" r="4" />
+                    </svg>
+                  </div>
+                  <div class="erp-dashboard-chart-labels"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+                </section>
+                <section class="erp-dashboard-panel erp-dashboard-activity">
+                  <div class="erp-dashboard-panel-heading">
+                    <div><span>NEEDS ATTENTION</span><strong>Pending tasks</strong></div>
+                    <span class="erp-dashboard-task-count">4</span>
+                  </div>
+                  <div class="erp-dashboard-task">
+                    <span class="erp-dashboard-task-icon is-violet">PO</span>
+                    <span><strong>Purchase approvals</strong><small>3 requests awaiting review</small></span>
+                    <b>3</b>
+                  </div>
+                  <div class="erp-dashboard-task">
+                    <span class="erp-dashboard-task-icon is-amber">!</span>
+                    <span><strong>Low stock items</strong><small>Reorder point reached</small></span>
+                    <b>8</b>
+                  </div>
+                  <div class="erp-dashboard-task">
+                    <span class="erp-dashboard-task-icon is-green">✓</span>
+                    <span><strong>Ready to dispatch</strong><small>Orders packed and verified</small></span>
+                    <b>12</b>
+                  </div>
+                </section>
+              </div>
+            </div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+
+      <div class="erp-banner-insight">
+        <span class="erp-banner-insight-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <circle cx="5" cy="5" r="1.5"></circle>
+            <circle cx="19" cy="5" r="1.5"></circle>
+            <circle cx="5" cy="19" r="1.5"></circle>
+            <circle cx="19" cy="19" r="1.5"></circle>
+            <path d="m9.9 9.9-3.8-3.8m7.8 3.8 3.8-3.8m-7.8 7.8-3.8 3.8m7.8-3.8 3.8 3.8"></path>
+          </svg>
+        </span>
+        <div class="erp-banner-insight-content">
+          <span>Leadership advantage</span>
+          <strong>Clarity without silos</strong>
+          <p>Finance, supply chain, sales, and service aligned around one source of operational truth.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

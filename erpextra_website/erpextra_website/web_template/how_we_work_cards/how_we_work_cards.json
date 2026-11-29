@@ -1,0 +1,66 @@
+{
+ "__islocal": true,
+ "__unsaved": 1,
+ "creation": "2026-04-08 10:08:25.300495",
+ "docstatus": 0,
+ "doctype": "Web Template",
+ "fields": [
+  {
+   "__islocal": 1,
+   "__unsaved": 1,
+   "fieldname": "card",
+   "fieldtype": "Table Break",
+   "label": "Card",
+   "reqd": 0
+  },
+  {
+   "__islocal": 1,
+   "__unsaved": 1,
+   "fieldname": "card_icon",
+   "fieldtype": "Attach Image",
+   "label": "Card Icon",
+   "reqd": 0
+  },
+  {
+   "__islocal": 1,
+   "__unsaved": 1,
+   "fieldname": "card_title",
+   "fieldtype": "Data",
+   "label": "Card Title",
+   "reqd": 0
+  },
+  {
+   "__islocal": 1,
+   "__unsaved": 1,
+   "fieldname": "card_desc",
+   "fieldtype": "Small Text",
+   "label": "Card Description",
+   "reqd": 0
+  },
+  {
+   "__islocal": 1,
+   "__unsaved": 1,
+   "fieldname": "special_highlight",
+   "fieldtype": "Data",
+   "label": "Special Highlight",
+   "reqd": 0
+  },
+  {
+   "__islocal": 1,
+   "__unsaved": 1,
+   "fieldname": "highlight_icon",
+   "fieldtype": "Attach Image",
+   "label": "Highlight Icon",
+   "reqd": 0
+  }
+ ],
+ "idx": 0,
+ "modified": "2026-04-08 10:08:25.300495",
+ "modified_by": "Administrator",
+ "module": "Erpextra Website",
+ "name": "How We Work Cards",
+ "owner": "Administrator",
+ "standard": 1,
+ "template": "",
+ "type": "Section"
+}

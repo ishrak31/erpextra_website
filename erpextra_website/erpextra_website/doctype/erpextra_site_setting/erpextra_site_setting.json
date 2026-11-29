@@ -1,0 +1,96 @@
+{
+ "actions": [],
+ "creation": "2026-11-28 16:30:00.000000",
+ "description": "Sitewide toggles and metadata for the ERPExtra SPA.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "enable_chatbot",
+  "default_meta_image",
+  "section_social",
+  "social_linkedin",
+  "social_twitter",
+  "social_youtube",
+  "column_break_social",
+  "social_facebook",
+  "social_github"
+ ],
+ "fields": [
+  {
+   "default": "1",
+   "description": "Show the ERPExtra assistant launcher on public website pages.",
+   "fieldname": "enable_chatbot",
+   "fieldtype": "Check",
+   "label": "Enable Website Chatbot"
+  },
+  {
+   "description": "Fallback OpenGraph / social share image when a page has no Meta Image.",
+   "fieldname": "default_meta_image",
+   "fieldtype": "Attach Image",
+   "label": "Default Meta Image"
+  },
+  {
+   "fieldname": "section_social",
+   "fieldtype": "Section Break",
+   "label": "Social Links"
+  },
+  {
+   "fieldname": "social_linkedin",
+   "fieldtype": "Data",
+   "label": "LinkedIn URL"
+  },
+  {
+   "fieldname": "social_twitter",
+   "fieldtype": "Data",
+   "label": "X / Twitter URL"
+  },
+  {
+   "fieldname": "social_youtube",
+   "fieldtype": "Data",
+   "label": "YouTube URL"
+  },
+  {
+   "fieldname": "column_break_social",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "social_facebook",
+   "fieldtype": "Data",
+   "label": "Facebook URL"
+  },
+  {
+   "fieldname": "social_github",
+   "fieldtype": "Data",
+   "label": "GitHub URL"
+  }
+ ],
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-11-28 16:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "Erpextra Website",
+ "name": "ERPEXTRA Site Setting",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "role": "Website Manager",
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

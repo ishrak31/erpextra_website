@@ -1,0 +1,330 @@
+
+
+<section class="erp-bld-section">
+  <div class="erp-bld-container">
+    <div class="erp-bld-wrap">
+      <div class="erp-bld-sidebar" id="erpSidebarContainer">Loading Modules...</div>
+      <div class="erp-bld-preview">
+        <div style="font-weight: 700; color: var(--erp-text);">Selected Components</div>
+        <div class="erp-rate-warning" id="erpRateWarning">⚠️ Live exchange rates unavailable — prices shown may be
+          inaccurate.</div>
+        <div class="erp-sm-chips" id="erpSelectedModules"></div>
+        <div class="erp-bs-summary">
+          <div class="erp-bs-row">
+            <span class="erp-bs-label">Total Modules:</span>
+            <span class="erp-bs-value" id="erpSelectedCount">0</span>
+          </div>
+          <div class="erp-bs-row">
+            <span class="erp-bs-label">Est. Timeline:</span>
+            <span class="erp-bs-value" id="erpDeployTime">0 days</span>
+          </div>
+          <div class="erp-bs-row erp-bs-row--investment">
+            <span class="erp-bs-label">Currency:</span>
+            <select class="erp-currency-select" id="erpCurrencySelect" title="Select display currency">
+              <option value="">Loading&hellip;</option>
+            </select>
+          </div>
+          <div class="erp-bs-row">
+            <span class="erp-bs-label">Est. Module Price:</span>
+            <span class="erp-bs-value" id="erpModulePrice">0</span>
+          </div>
+          <div class="erp-bs-row">
+            <span class="erp-bs-label">Est. Implementation Cost:</span>
+            <span class="erp-bs-value" id="erpImplCost">0</span>
+          </div>
+          <div class="erp-bs-row">
+            <span class="erp-bs-label" style="font-weight:700; color:var(--erp-text);">Total Overall:</span>
+            <span class="erp-bs-value" id="erpTotalPrice" style="color:var(--erp-accent);">0</span>
+          </div>
+        </div>
+        <button class="erp-bp-btn" id="erpRequestDemo">Get a Tailored Demo &rarr;</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="erp-modal-overlay" id="erpModalOverlay">
+  <div class="erp-modal">
+    <button id="erpModalClose"
+      style="position:absolute; top:20px; right:20px; background:none; border:none; color:var(--erp-text-soft); cursor:pointer; font-size:20px;">&#10005;</button>
+    <div id="erpModalContent">
+      <h3>Your Configuration</h3>
+      <div id="erpModalList" style="margin-bottom: 24px; display: flex; flex-wrap: wrap; gap: 6px;"></div>
+      <div
+        style="background: var(--erp-surface-2); padding: 20px; border-radius: 12px; margin-bottom: 24px; border: 1px solid var(--erp-border);">
+        <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+          <span style="color:var(--erp-text-soft)">Modules:</span>
+          <span id="erpModalCount" style="font-weight:700;">0</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+          <span style="color:var(--erp-text-soft)">Timeline:</span>
+          <span id="erpModalTime" style="font-weight:700;">0 days</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+          <span style="color:var(--erp-text-soft)">Module Price:</span>
+          <span id="erpModalModulePrice" style="font-weight:700;">0</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+          <span style="color:var(--erp-text-soft)">Implementation Cost:</span>
+          <span id="erpModalImplCost" style="font-weight:700;">0</span>
+        </div>
+        <div
+          style="display:flex; justify-content:space-between; border-top:1px solid var(--erp-border); margin-top:8px; padding-top:8px;">
+          <span style="color:var(--erp-text-soft)">Total Overall:</span>
+          <span id="erpModalPrice" style="font-weight:700; color:var(--erp-accent)">0</span>
+        </div>
+      </div>
+      <input type="email" class="erp-modal-input" id="erpUserEmail" placeholder="Work Email Address">
+      <button class="erp-bp-btn" id="erpSubmitDemo">Submit Configuration</button>
+    </div>
+    <div id="erpSuccessContent" style="display:none; text-align:center; padding: 20px;">
+      <div style="font-size: 50px; margin-bottom: 20px;">&#9989;</div>
+      <h3>Request Received!</h3>
+      <p style="color:var(--erp-text-soft)">Our experts will review your tailored selection and contact you shortly.</p>
+      <button class="erp-bp-btn" style="margin-top:20px;" onclick="location.reload()">Back to Builder</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  frappe.ready(function () {
+  (function () {
+    const sidebarContainer = document.getElementById('erpSidebarContainer');
+    const chipContainer = document.getElementById('erpSelectedModules');
+    const countOutput = document.getElementById('erpSelectedCount');
+    const deployOutput = document.getElementById('erpDeployTime');
+    const modulePriceOutput = document.getElementById('erpModulePrice');
+    const implCostOutput = document.getElementById('erpImplCost');
+    const priceOutput = document.getElementById('erpTotalPrice');
+    const currencySelect = document.getElementById('erpCurrencySelect');
+    const overlay = document.getElementById('erpModalOverlay');
+    const rateWarning = document.getElementById('erpRateWarning');
+
+    let allModules = [];
+    let selectedModuleNames = [];
+    let defaultCurrency = 'USD';
+    let currencySymbolMap = {};
+    let ratesCache = {};
+
+    fetch('/api/resource/EPPEXTRA%20Modules%20for%20Demo?fields=["*"]&limit_page_length=100')
+      .then(r => r.json())
+      .then(res => {
+        allModules = res.data || [];
+        const firstWithCurrency = allModules.find(m => m.pricing_currency);
+        if (firstWithCurrency) defaultCurrency = firstWithCurrency.pricing_currency;
+        allModules.forEach(m => {
+          if (m.module_type === 'Core Module') selectedModuleNames.push(m.module_name);
+        });
+        renderSidebar();
+        renderChips();
+      });
+
+    // --- Fetch Currency list via Whitelisted API ---
+    frappe.call({
+      method: 'erpextra_website.erpextra_website.api.get_enabled_currencies',
+      callback: function (res) {
+        const currencies = res.message || [];
+        currencies.forEach(c => { currencySymbolMap[c.name] = c.symbol || c.name; });
+
+        currencySelect.innerHTML = '';
+        currencies.forEach(c => {
+          const opt = document.createElement('option');
+          opt.value = c.name;
+          opt.textContent = c.symbol ? c.name + ' (' + c.symbol + ')' : c.name;
+          if (c.name === defaultCurrency) opt.selected = true;
+          currencySelect.appendChild(opt);
+        });
+
+        if (!currencySelect.value && currencies.length) {
+          currencySelect.value = currencies[0].name;
+          defaultCurrency = currencies[0].name;
+        }
+
+        prefetchRatesUSD().then(() => renderChips());
+      }
+    });
+
+    currencySelect.addEventListener('change', function () {
+      priceOutput.classList.add('erp-price-converting');
+      renderChips();
+    });
+
+    function prefetchRatesUSD() {
+      if (ratesCache['USD']) return Promise.resolve();
+      try {
+        var cached = localStorage.getItem('erp_rates');
+        if (cached) {
+          var parsed = JSON.parse(cached);
+          var age = Date.now() - parsed.ts;
+          if (age < 24 * 60 * 60 * 1000 && parsed.rates) {
+            ratesCache['USD'] = parsed.rates;
+            ratesCache['USD']['USD'] = 1;
+            return Promise.resolve();
+          }
+        }
+      } catch (e) { }
+      return fetch('https://open.er-api.com/v6/latest/USD')
+        .then(r => r.json())
+        .then(data => {
+          if (data && data.rates) {
+            ratesCache['USD'] = data.rates;
+            ratesCache['USD']['USD'] = 1;
+            try {
+              localStorage.setItem('erp_rates', JSON.stringify({ ts: Date.now(), rates: data.rates }));
+            } catch (e) { }
+          }
+        })
+        .catch(() => { ratesCache['USD'] = null; });
+    }
+
+    function convertAmount(amount, fromCurrency, toCurrency) {
+      if (!fromCurrency || !toCurrency) return amount;
+      var from = fromCurrency.toUpperCase();
+      var to = toCurrency.toUpperCase();
+      if (from === to) return amount;
+      var rates = ratesCache['USD'];
+      if (!rates) { window.ratesFailed = true; return amount; }
+      var fromRate = rates[from];
+      var toRate = rates[to];
+      if (!fromRate || !toRate) { window.ratesFailed = true; return amount; }
+      return (amount / fromRate) * toRate;
+    }
+
+    function renderSidebar() {
+      sidebarContainer.innerHTML = '';
+      ['Core Module', 'Operational', 'Industry'].forEach(function (sec) {
+        var secModules = allModules.filter(function (m) { return m.module_type === sec; });
+        if (secModules.length > 0) {
+          var title = document.createElement('h4');
+          title.textContent = sec;
+          sidebarContainer.appendChild(title);
+          secModules.forEach(function (mod) {
+            var item = document.createElement('div');
+            item.className = 'erp-bm-item' + (selectedModuleNames.indexOf(mod.module_name) >= 0 ? ' selected' : '');
+            item.innerHTML = mod.module_name + ' <div class="erp-bm-check"></div>';
+            item.onclick = function () { toggleModule(mod.module_name); };
+            sidebarContainer.appendChild(item);
+          });
+        }
+      });
+    }
+
+    function toggleModule(name) {
+      var idx = selectedModuleNames.indexOf(name);
+      if (idx >= 0) { selectedModuleNames.splice(idx, 1); } else { selectedModuleNames.push(name); }
+      renderSidebar();
+      renderChips();
+    }
+
+    function formatDuration(totalDays) {
+      var weeks = Math.floor(totalDays / 7);
+      var days = totalDays % 7;
+      var parts = [];
+      if (weeks > 0) parts.push(weeks + ' week' + (weeks > 1 ? 's' : ''));
+      if (days > 0) parts.push(days + ' day' + (days > 1 ? 's' : ''));
+      return parts.length > 0 ? parts.join(' ') : '0 days';
+    }
+
+    function renderChips() {
+      window.ratesFailed = false;
+      var selectedDocs = allModules.filter(function (m) { return selectedModuleNames.indexOf(m.module_name) >= 0; });
+      var totalDays = 0;
+      var rawModPrices = {};
+      var rawImplCosts = {};
+
+      chipContainer.innerHTML = '';
+      selectedDocs.forEach(function (mod) {
+        totalDays += parseInt(mod.implementation_duration) || 0;
+        var curr = (mod.pricing_currency || defaultCurrency).toUpperCase();
+        rawModPrices[curr] = (rawModPrices[curr] || 0) + (parseFloat(mod.module_price) || 0);
+        rawImplCosts[curr] = (rawImplCosts[curr] || 0) + (parseFloat(mod.implementation_cost) || 0);
+
+        var chip = document.createElement('div');
+        chip.className = 'erp-sm-chip';
+        chip.innerHTML = mod.module_name + ' <span class="erp-sm-remove" onclick="event.stopPropagation(); toggleModule(\'' + mod.module_name.replace(/'/g, "\\'") + '\')">&#10005;</span>';
+        chipContainer.appendChild(chip);
+      });
+
+      var durationStr = formatDuration(totalDays);
+      countOutput.textContent = selectedModuleNames.length;
+      deployOutput.textContent = durationStr;
+
+      var displayCurrency = (currencySelect.value || defaultCurrency).toUpperCase();
+      var displaySymbol = currencySymbolMap[displayCurrency] || displayCurrency;
+
+      function sumConverted(rawMap) {
+        var total = 0;
+        Object.keys(rawMap).forEach(function (from) { total += convertAmount(rawMap[from], from, displayCurrency); });
+        return total;
+      }
+      function fmtAmt(num) {
+        if (num === 0) return '0';
+        return displaySymbol + ' ' + num.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+      }
+
+      var totalModPrice = sumConverted(rawModPrices);
+      var totalImplCost = sumConverted(rawImplCosts);
+      var totalOverall = totalModPrice + totalImplCost;
+
+      modulePriceOutput.textContent = fmtAmt(totalModPrice);
+      implCostOutput.textContent = fmtAmt(totalImplCost);
+      priceOutput.textContent = fmtAmt(totalOverall);
+      priceOutput.classList.remove('erp-price-converting');
+      rateWarning.style.display = window.ratesFailed ? 'block' : 'none';
+
+      window.currentCount = selectedModuleNames.length;
+      window.currentDuration = durationStr;
+      window.currentModulePrice = modulePriceOutput.textContent;
+      window.currentImplCost = implCostOutput.textContent;
+      window.currentPrice = priceOutput.textContent;
+      window.currentCurrency = currencySelect.value || defaultCurrency;
+    }
+
+    document.getElementById('erpRequestDemo').onclick = function () {
+      if (selectedModuleNames.length === 0) return alert('Select at least one module.');
+      document.getElementById('erpModalList').innerHTML = selectedModuleNames.map(function (n) {
+        return '<span style="background:var(--erp-accent-glow); color:var(--erp-accent); font-size:11px; padding:4px 8px; border-radius:4px;">' + n + '</span>';
+      }).join('');
+      document.getElementById('erpModalCount').textContent = window.currentCount;
+      document.getElementById('erpModalTime').textContent = window.currentDuration;
+      document.getElementById('erpModalModulePrice').textContent = window.currentModulePrice;
+      document.getElementById('erpModalImplCost').textContent = window.currentImplCost;
+      document.getElementById('erpModalPrice').textContent = window.currentPrice;
+      overlay.classList.add('active');
+    };
+
+    document.getElementById('erpModalClose').onclick = function () { overlay.classList.remove('active'); };
+
+    document.getElementById('erpSubmitDemo').onclick = function () {
+      var btn = this;
+      var email = document.getElementById('erpUserEmail').value;
+      if (!email || email.indexOf('@') < 0) return alert('Please enter a valid work email.');
+      btn.disabled = true;
+      btn.textContent = 'Processing...';
+      frappe.call({
+        method: 'erpextra_website.erpextra_website.doctype.tailored_demo.tailored_demo.create_tailored_demo',
+        args: {
+          email: email,
+          items: selectedModuleNames.join(', '),
+          total_items: window.currentCount,
+          estimated_week: window.currentDuration,
+          estimated_module_price: window.currentModulePrice,
+          estimated_implementation_cost: window.currentImplCost,
+          currency: window.currentCurrency,
+          total: window.currentPrice
+        },
+        callback: function (r) {
+          if (!r.exc) {
+            document.getElementById('erpModalContent').style.display = 'none';
+            document.getElementById('erpSuccessContent').style.display = 'block';
+          } else {
+            alert('Submission failed. Please try again.');
+            btn.disabled = false;
+            btn.textContent = 'Submit Configuration';
+          }
+        }
+      });
+    };
+  })();
+  });
+</script>

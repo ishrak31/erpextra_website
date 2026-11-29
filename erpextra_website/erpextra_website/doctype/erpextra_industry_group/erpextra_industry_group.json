@@ -1,0 +1,116 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "field:slug",
+ "creation": "2026-11-27 01:30:00.000000",
+ "description": "Top-level grouping shown as a column in the Industries mega menu and directory.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "title",
+  "slug",
+  "column_break_main",
+  "sort_order",
+  "tone",
+  "section_description",
+  "description"
+ ],
+ "fields": [
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Group Title",
+   "length": 80,
+   "reqd": 1
+  },
+  {
+   "description": "URL-safe identifier, e.g. manufacturing. Lowercase letters, numbers and single hyphens.",
+   "fieldname": "slug",
+   "fieldtype": "Data",
+   "label": "Slug",
+   "length": 80,
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "column_break_main",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "description": "Lower numbers appear first.",
+   "fieldname": "sort_order",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Sort Order"
+  },
+  {
+   "default": "forest",
+   "description": "Muted accent used only on the group label and divider.",
+   "fieldname": "tone",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Tone",
+   "options": "forest\nteal\nocean\nplum\nclay\namber\nslate\nolive"
+  },
+  {
+   "fieldname": "section_description",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [
+  {
+   "link_doctype": "ERPEXTRA Industry",
+   "link_fieldname": "industry_group"
+  }
+ ],
+ "modified": "2026-11-27 01:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "Erpextra Website",
+ "name": "ERPEXTRA Industry Group",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Website Manager",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "read": 1,
+   "role": "Website Editor",
+   "write": 1
+  }
+ ],
+ "show_title_field_in_link": 1,
+ "sort_field": "sort_order",
+ "sort_order": "ASC",
+ "states": [],
+ "title_field": "title",
+ "track_changes": 1
+}

@@ -1,0 +1,1 @@
+import{F as e,N as t}from"./frappe.js";import{V as n}from"./index.js";function r(r,i=`You have unsaved changes. Leave without saving?`){function a(e){r.value&&(e.preventDefault(),e.returnValue=i)}e(()=>window.addEventListener(`beforeunload`,a)),t(()=>window.removeEventListener(`beforeunload`,a)),n(()=>!r.value||window.confirm(i))}export{r as t};

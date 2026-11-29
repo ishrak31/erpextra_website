@@ -1,0 +1,64 @@
+{
+ "creation": "2026-11-28 17:22:00.000000",
+ "docstatus": 0,
+ "doctype": "Web Template",
+ "fields": [
+  {
+   "fieldname": "section_tag",
+   "fieldtype": "Data",
+   "label": "Section Tag",
+   "reqd": 0
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "reqd": 0
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description",
+   "reqd": 0
+  },
+  {
+   "fieldname": "empty_message",
+   "fieldtype": "Small Text",
+   "label": "Empty Message",
+   "reqd": 0
+  },
+  {
+   "fieldname": "downloads",
+   "fieldtype": "Table Break",
+   "label": "Downloads",
+   "reqd": 0
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Item Title",
+   "reqd": 0
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Item Description",
+   "reqd": 0
+  },
+  {
+   "fieldname": "file_url",
+   "fieldtype": "Data",
+   "label": "File URL",
+   "reqd": 0
+  }
+ ],
+ "idx": 0,
+ "modified": "2026-11-28 17:22:00.000000",
+ "modified_by": "Administrator",
+ "module": "Erpextra Website",
+ "name": "Downloads",
+ "owner": "Administrator",
+ "standard": 1,
+ "template": "",
+ "type": "Section"
+}

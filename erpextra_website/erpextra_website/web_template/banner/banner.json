@@ -1,0 +1,79 @@
+{
+ "__unsaved": 1,
+ "creation": "2026-04-07 09:53:43.016337",
+ "docstatus": 0,
+ "doctype": "Web Template",
+ "fields": [
+  {
+   "fieldname": "badge_text",
+   "fieldtype": "Data",
+   "label": "Badge Text",
+   "reqd": 0
+  },
+  {
+   "fieldname": "title_text",
+   "fieldtype": "Data",
+   "label": "Title Text",
+   "reqd": 0
+  },
+  {
+   "fieldname": "title_highlight",
+   "fieldtype": "Data",
+   "label": "Title Highlight (gradient line)",
+   "reqd": 0
+  },
+  {
+   "fieldname": "title_text_2",
+   "fieldtype": "Data",
+   "label": "Title Text Line 3",
+   "reqd": 0
+  },
+  {
+   "fieldname": "title_desc",
+   "fieldtype": "Small Text",
+   "label": "Description",
+   "reqd": 0
+  },
+  {
+   "fieldname": "primary_btn_text",
+   "fieldtype": "Data",
+   "label": "Primary Button Text",
+   "reqd": 0
+  },
+  {
+   "fieldname": "primary_btn_url",
+   "fieldtype": "Data",
+   "label": "Primary Button URL",
+   "reqd": 0
+  },
+  {
+   "fieldname": "secondary_btn_text",
+   "fieldtype": "Data",
+   "label": "Secondary Button Text",
+   "reqd": 0
+  },
+  {
+   "fieldname": "secondary_btn_url",
+   "fieldtype": "Data",
+   "label": "Secondary Button URL",
+   "reqd": 0
+  },
+  {
+   "__islocal": 1,
+   "__unsaved": 1,
+   "fieldname": "mockup_image",
+   "fieldtype": "Attach Image",
+   "label": "Mock Up Image",
+   "reqd": 0
+  }
+ ],
+ "idx": 1,
+ "modified": "2026-04-12 13:05:43.808588",
+ "modified_by": "Administrator",
+ "module": "Erpextra Website",
+ "name": "Banner",
+ "owner": "Administrator",
+ "standard": 1,
+ "template": "",
+ "type": "Section"
+}

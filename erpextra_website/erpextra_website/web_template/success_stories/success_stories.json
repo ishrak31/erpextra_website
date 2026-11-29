@@ -1,0 +1,88 @@
+{
+ "__unsaved": 1,
+ "creation": "2026-04-08 10:54:54.695989",
+ "docstatus": 0,
+ "doctype": "Web Template",
+ "fields": [
+  {
+   "__islocal": 1,
+   "__unsaved": 1,
+   "fieldname": "section_tag",
+   "fieldtype": "Data",
+   "label": "Section Tag",
+   "reqd": 0
+  },
+  {
+   "__unsaved": 1,
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "reqd": 0
+  },
+  {
+   "__unsaved": 1,
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description",
+   "reqd": 0
+  },
+  {
+   "__unsaved": 1,
+   "fieldname": "client_message_card",
+   "fieldtype": "Table Break",
+   "label": "Client Message Card",
+   "reqd": 0
+  },
+  {
+   "__unsaved": 1,
+   "fieldname": "client_profile_picture",
+   "fieldtype": "Attach Image",
+   "label": "Client Profile Picture",
+   "reqd": 0
+  },
+  {
+   "__unsaved": 1,
+   "fieldname": "client_message",
+   "fieldtype": "Small Text",
+   "label": "Client Message",
+   "reqd": 0
+  },
+  {
+   "__unsaved": 1,
+   "fieldname": "client_name",
+   "fieldtype": "Data",
+   "label": "Client Name",
+   "reqd": 0
+  },
+  {
+   "__unsaved": 1,
+   "fieldname": "client_designation",
+   "fieldtype": "Data",
+   "label": "Client Designation",
+   "reqd": 0
+  },
+  {
+   "__unsaved": 1,
+   "fieldname": "company_name",
+   "fieldtype": "Data",
+   "label": "Company Name",
+   "reqd": 0
+  },
+  {
+   "__unsaved": 1,
+   "fieldname": "industry",
+   "fieldtype": "Data",
+   "label": "Industry",
+   "reqd": 0
+  }
+ ],
+ "idx": 0,
+ "modified": "2026-04-08 10:55:51.562073",
+ "modified_by": "Administrator",
+ "module": "Erpextra Website",
+ "name": "Success Stories",
+ "owner": "Administrator",
+ "standard": 1,
+ "template": "",
+ "type": "Section"
+}

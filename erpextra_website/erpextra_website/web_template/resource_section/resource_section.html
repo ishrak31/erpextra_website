@@ -1,0 +1,75 @@
+<!-- ERPEXTRA Resource Section Web Template -->
+{% set _default_cards = [
+{ 'icon': '', 'card_title': 'Getting Started Guide', 'card_desc': 'Your complete onboarding walkthrough — from first login to your first live transaction.', 'time_to_read': '15 min read', 'level': 'Beginner', 'read_guide_link': '#' },
+{ 'icon': '', 'card_title': 'Finance & Accounting', 'card_desc': 'Master the full accounts module — chart of accounts, journal entries, and financial statements.', 'time_to_read': '45 min read', 'level': 'Intermediate', 'read_guide_link': '#' },
+{ 'icon': '', 'card_title': 'Workflow Automation', 'card_desc': 'Build no-code approval workflows, automated notifications, and escalation rules.', 'time_to_read': '25 min read', 'level': 'Intermediate', 'read_guide_link': '#' },
+{ 'icon': '', 'card_title': 'Custom Reports & Dashboards', 'card_desc': 'Design drag-and-drop reports and build role-specific dashboards from your live data.', 'time_to_read': '30 min read', 'level': 'Advanced', 'read_guide_link': '#' }
+] %}
+
+{% set _cards = card if card else _default_cards %}
+
+{% set _icon_colors = [
+{ 'bg': 'rgba(0, 229, 160, 0.1)', 'border': 'rgba(0, 229, 160, 0.3)', 'color': '#00e5a0' },
+{ 'bg': 'rgba(0, 102, 255, 0.1)', 'border': 'rgba(0, 102, 255, 0.3)', 'color': '#4f8ef7' },
+{ 'bg': 'rgba(124, 58, 237, 0.1)', 'border': 'rgba(124, 58, 237, 0.3)', 'color': '#a78bfa' },
+{ 'bg': 'rgba(255, 159, 67, 0.1)', 'border': 'rgba(255, 159, 67, 0.3)', 'color': '#ff9f43' }
+] %}
+
+<section class="erp-section erp-resource" id="erpResourceSection">
+    <div class="erp-container">
+        <div class="erp-rs-header" id="erpRsHeader" data-reveal>
+            <span class="erp-tag">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                {{ section_tag or 'Resources' }}
+            </span>
+            <h2 class="erp-title">{{ title or 'Guides & Documentation' }}</h2>
+        </div>
+
+        <div class="erp-rs-grid">
+            {% for item in _cards %}
+            {% set _color = _icon_colors[loop.index0 % _icon_colors|length] %}
+            <div class="erp-rs-card" data-reveal data-delay="{{ loop.index0 * 100 }}">
+                <div class="erp-rs-card-header">
+                    <div class="erp-rs-icon" style="background: {{ _color.bg }}; border: 1px solid {{ _color.border }};">
+                        {% if item.icon %}
+                        <img src="{{ item.icon }}" alt="{{ item.card_title }}" style="width: 100%; height: 100%; object-fit: cover;">
+                        {% else %}
+                        <svg viewBox="0 0 24 24" fill="none" stroke="{{ _color.color }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                        </svg>
+                        {% endif %}
+                    </div>
+                    <div>
+                        <h3>{{ item.card_title }}</h3>
+                        <p class="erp-desc" style="font-size: 0.88rem;">{{ item.card_desc }}</p>
+                    </div>
+                </div>
+
+                <div class="erp-rs-meta">
+                    {% if item.time_to_read %}
+                    <span class="erp-rs-meta-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12 6 12 12 16 14"></polyline>
+                        </svg>
+                        {{ item.time_to_read }}
+                    </span>
+                    {% endif %}
+                    {% if item.level %}
+                    <span class="erp-rs-meta-item">{{ item.level }}</span>
+                    {% endif %}
+                </div>
+
+                {% if item.read_guide_link %}
+                <a href="{{ item.read_guide_link }}" class="erp-rs-link">
+                    Read Guide →
+                </a>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+

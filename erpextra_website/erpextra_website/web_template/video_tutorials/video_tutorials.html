@@ -1,0 +1,116 @@
+<!-- ERPEXTRA Video Tutorials Web Template -->
+{% set _default_videos = [
+    {
+        'video_title': 'Platform Overview',
+        'video_tag': 'Getting Started',
+        'video_link': 'https://www.youtube.com/watch?v=dQw4w9WgXcQ'
+    },
+    {
+        'video_title': 'Finance Configuration Walkthrough',
+        'video_tag': 'Finance',
+        'video_link': 'https://www.youtube.com/watch?v=ysz5S6PUM-U'
+    },
+    {
+        'video_title': 'Inventory and Warehouse Flow',
+        'video_tag': 'Inventory',
+        'video_link': 'https://www.youtube.com/watch?v=jNQXAC9IVRw'
+    }
+] %}
+
+{% set _video_rows = video_card if video_card else _default_videos %}
+{% set _unique_tags = [] %}
+{% for row in _video_rows %}
+    {% set _tag = row.video_tag or 'Tutorial' %}
+    {% if _tag not in _unique_tags %}
+        {% set _ = _unique_tags.append(_tag) %}
+    {% endif %}
+{% endfor %}
+
+<section class="erp-vt-section" id="erpVideoTutorials">
+    <div class="erp-vt-shell">
+        {% if section_tag or section_title %}
+        <div class="erp-vt-header">
+            {% if section_tag %}
+            <div class="erp-vt-tagline">{{ section_tag }}</div>
+            {% endif %}
+            {% if section_title %}
+            <h2 class="erp-vt-title">{{ section_title }}</h2>
+            {% endif %}
+        </div>
+        {% endif %}
+
+        {% if _video_rows|length > 1 %}
+        <div class="erp-vt-tabs">
+            <button class="erp-vt-tab active" type="button" data-filter="all">All</button>
+            {% for tag in _unique_tags %}
+            <button class="erp-vt-tab" type="button" data-filter="{{ tag|lower|replace(' ', '-') }}">{{ tag }}</button>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <div class="erp-vt-grid">
+            {% for row in _video_rows %}
+            {% set _url = row.video_link or '' %}
+            {% set _video_id = _url
+                .replace('https://www.youtube.com/watch?v=', '')
+                .replace('http://www.youtube.com/watch?v=', '')
+                .replace('https://youtube.com/watch?v=', '')
+                .replace('http://youtube.com/watch?v=', '')
+                .replace('https://youtu.be/', '')
+                .replace('http://youtu.be/', '')
+                .replace('https://www.youtube.com/shorts/', '')
+                .replace('https://youtube.com/shorts/', '')
+                .replace('https://www.youtube.com/embed/', '')
+                .replace('https://youtube.com/embed/', '')
+                .split('&')[0]
+                .split('?')[0]
+                .split('/')[0]
+            %}
+            {% set _tag = row.video_tag or 'Tutorial' %}
+            {% set _slug = _tag|lower|replace(' ', '-') %}
+            <a
+                class="erp-vt-card"
+                href="{{ _url or '#' }}"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-reveal
+                data-delay="{{ loop.index0 * 100 }}"
+                data-category="{{ _slug }}"
+                data-video-url="{{ _url }}"
+                data-video-id="{{ _video_id[:11] }}"
+            >
+                <div class="erp-vt-thumb">
+                    <img
+                        src="https://i.ytimg.com/vi/{{ _video_id[:11] }}/hqdefault.jpg"
+                        alt="{{ row.video_title or 'Video tutorial' }}"
+                        loading="lazy"
+                    >
+                    <div class="erp-vt-play" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                    </div>
+                </div>
+
+                <div class="erp-vt-content">
+                    <div class="erp-vt-pill">{{ _tag }}</div>
+                    <h3 class="erp-vt-card-title" data-video-title>{{ row.video_title or 'Loading video title...' }}</h3>
+
+                    <div class="erp-vt-meta">
+                        <div class="erp-vt-meta-line">
+                            <span class="erp-vt-meta-dot"></span>
+                            <span data-video-views>Loading views...</span>
+                        </div>
+                        <div class="erp-vt-meta-line">
+                            <span class="erp-vt-meta-dot"></span>
+                            <span data-video-duration>Loading duration...</span>
+                        </div>
+                        <div class="erp-vt-meta-warning" data-video-warning hidden>
+                            YouTube metadata is unavailable right now. Add `youtube_data_api_key` to site config to load live views and duration.
+                        </div>
+                    </div>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+

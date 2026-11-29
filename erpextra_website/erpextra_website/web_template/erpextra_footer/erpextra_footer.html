@@ -1,0 +1,125 @@
+<!-- ERPEXTRA Finalized Footer Web Template -->
+{% set _footer_values = footer_template_values or web_template_values or {} %}
+{% set _navbar_values = navbar_template_values or {} %}
+{% set _light_logo = light_theme_logo or _footer_values.get('light_theme_logo') or dark_theme_logo or
+_footer_values.get('dark_theme_logo') or erpextra_logo or _navbar_values.get('light_mode_log') or
+_navbar_values.get('erpextra_logo') %}
+{% set _dark_logo = dark_theme_logo or _footer_values.get('dark_theme_logo') or light_theme_logo or
+_footer_values.get('light_theme_logo') or erpextra_logo or _navbar_values.get('dark_mode_log') or
+_navbar_values.get('erpextra_logo') %}
+{% set _brand_name = company_name or _footer_values.get('company_name') or brand_name or
+_navbar_values.get('brand_name') or 'ERPEXTRA' %}
+{% set _short_description = short_description or _footer_values.get('short_description') or 'Built for scale. Designed
+for speed. The next generation of enterprise operations.' %}
+{% set _company_email = company_email or _footer_values.get('company_email') or 'info@erpextra.com' %}
+{% set _company_phone = company_phone_number or _footer_values.get('company_phone_number') or '+880 1700 000 000' %}
+{% set _company_address = company_address or _footer_values.get('company_address') or 'Dhaka, Bangladesh' %}
+{% set _privacy_policy_url = privacy_policy_url or _footer_values.get('privacy_policy_url') or '#' %}
+{% set _terms_of_service_url = terms_of_service_url or _footer_values.get('terms_of_service_url') or '#' %}
+{% set _copyright_message = copyright_message or _footer_values.get('copyright_message') or '© 2026 ERPEXTRA. All rights
+reserved.' %}
+
+{# Logic to distribute links into groups based on the provided items #}
+{% set f_links = footer_items or [] %}
+{% set group1 = f_links | selectattr("parent_label", "equalto", "Features") | list %}
+{% if not group1 %}{% set group1 = f_links[:3] %}{% endif %}
+
+{% set group2 = f_links | selectattr("parent_label", "equalto", "Modules") | list %}
+{% if not group2 %}{% set group2 = f_links[3:6] %}{% endif %}
+
+{% set group3 = f_links | selectattr("parent_label", "equalto", "Industries") | list %}
+{% if not group3 %}{% set group3 = f_links[6:9] %}{% endif %}
+
+{# Ensure theme is set before the footer paints — idempotent if navbar already ran #}
+<footer class="erp-footer">
+  <div class="erp-footer-container">
+    <div class="erp-footer-grid">
+      <!-- Brand Column -->
+      <div class="erp-footer-brand">
+        {% if _light_logo or _dark_logo %}
+        {% if _light_logo %}
+        <img src="{{ _light_logo }}" alt="{{ _brand_name }}" class="erp-footer-logo erp-footer-logo--light" height="80" style="height:80px;width:auto;max-height:80px;">
+        {% endif %}
+        {% if _dark_logo %}
+        <img src="{{ _dark_logo }}" alt="{{ _brand_name }}" class="erp-footer-logo erp-footer-logo--dark" height="80" style="height:80px;width:auto;max-height:80px;">
+        {% endif %}
+        {% else %}
+        <div class="erp-footer-logo-text">{{ _brand_name[:3] }}<span>{{ _brand_name[3:] }}</span></div>
+        {% endif %}
+        <p class="erp-footer-desc">
+          {{ _short_description }}
+        </p>
+      </div>
+
+      <!-- Features Column -->
+      <div class="erp-footer-col">
+        <h5>Features</h5>
+        <ul class="erp-footer-links">
+          {% for item in group1 %}
+          <li><a href="{{ item.url }}">{{ item.label }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <!-- Modules Column -->
+      <div class="erp-footer-col">
+        <h5>Modules</h5>
+        <ul class="erp-footer-links">
+          {% for item in group2 %}
+          <li><a href="{{ item.url }}">{{ item.label }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <!-- Industries Column -->
+      <div class="erp-footer-col">
+        <h5>Industries</h5>
+        <ul class="erp-footer-links">
+          {% for item in group3 %}
+          <li><a href="{{ item.url }}">{{ item.label }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <!-- Connect Column -->
+      <div class="erp-footer-col">
+        <h5>Connect</h5>
+        <div class="erp-footer-contact">
+
+          <a href="mailto:{{ _company_email }}" class="erp-footer-item">
+            <!-- Email Icon -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <path d="M3 7l9 6 9-6" />
+            </svg>
+            {{ _company_email }}
+          </a>
+
+          <a href="tel:{{ _company_phone|replace(' ', '') }}" class="erp-footer-item">
+            <!-- Phone Icon -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path
+                d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4 2h3a2 2 0 0 1 2 1.7c.1.8.3 1.6.6 2.3a2 2 0 0 1-.5 2L8 9a16 16 0 0 0 6 6l1-1a2 2 0 0 1 2-.5c.7.3 1.5.5 2.3.6A2 2 0 0 1 22 16.9z" />
+            </svg>
+            {{ _company_phone }}
+          </a>
+
+          <div style="margin-top: 20px;">
+            <a href="/get-started" style="color: var(--erp-accent); font-weight: 700;">
+              Request Demo →
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom -->
+    <div class="erp-footer-bottom">
+      <div>{{ _copyright_message }}</div>
+      <div class="erp-footer-legal">
+        <a href="{{ _privacy_policy_url }}">Privacy Policy</a>
+        <a href="{{ _terms_of_service_url }}">Terms of Service</a>
+      </div>
+    </div>
+  </div>
+</footer>

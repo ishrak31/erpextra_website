@@ -1,0 +1,135 @@
+<!-- Industry Details Web Template -->
+
+<section class="erp-det-section">
+  <div class="erp-det-container" id="industryDetailsContainer">
+    <div class="erp-det-loading">
+      <div style="margin-bottom: 16px;">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="animation: spin 1s linear infinite;">
+          <path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83"></path>
+        </svg>
+      </div>
+      Loading Industry Details...
+    </div>
+  </div>
+</section>
+
+<script>
+(function() {
+  // Extract industry ID from the URL path (e.g. /industries/k67e0ndl79)
+  const pathParts = window.location.pathname.split('/').filter(p => p);
+  const industryId = pathParts[pathParts.length - 1]; 
+  
+  if (!industryId || industryId.toLowerCase() === 'industries' || industryId.toLowerCase() === 'industry_details') {
+    renderError("No industry ID specified in the URL.");
+    return;
+  }
+
+  // Directly fetch the specific industry document using its ID
+  fetch(`/api/resource/ERPEXTRA%20Industry/${encodeURIComponent(industryId)}`)
+  .then(res => {
+    if (!res.ok) throw new Error('Industry not found');
+    return res.json();
+  })
+  .then(res => {
+    if (!res || !res.data) {
+      renderError("Industry not found.");
+      return;
+    }
+    const fullIndustry = res.data;
+    fetchIndustryModules(fullIndustry);
+  })
+  .catch(err => {
+    console.error(err);
+    renderError("Failed to load industry data. Please ensure the URL contains a valid ID.");
+  });
+
+  function fetchIndustryModules(industry) {
+    // Collect the module IDs from the child table
+    const childModules = industry.modules_details || [];
+    const moduleIds = childModules.map(m => m.modules).filter(m => m);
+
+    if (moduleIds.length === 0) {
+      renderPage(industry, []);
+      return;
+    }
+
+    // Fetch ONLY the modules that are linked in the child table
+    const filters = JSON.stringify([["name", "in", moduleIds]]);
+    fetch(`/api/resource/ERPEXTRA%20Modules?fields=["*"]&limit_page_length=100&filters=${encodeURIComponent(filters)}`)
+    .then(res => res.json())
+    .then(res => {
+      renderPage(industry, res.data || []);
+    })
+    .catch(err => {
+      console.error(err);
+      renderError("Failed to load modules.");
+    });
+  }
+
+  function renderPage(industry, modules) {
+    const container = document.getElementById('industryDetailsContainer');
+    
+    let headerHtml = `
+      <div class="erp-det-header erp-animate">
+        <div class="erp-det-tag">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+          </svg>
+          ${industry.market_segment || 'Industry Detail'}
+        </div>
+        <h1 class="erp-det-title">${industry.industry || 'Modules'}</h1>
+        <p class="erp-det-desc">Explore our comprehensive suite of modules designed specifically for the ${industry.industry || 'this'} sector.</p>
+      </div>
+    `;
+
+    let modulesHtml = '';
+    if (modules.length === 0) {
+      modulesHtml = `<div class="erp-det-error">No modules available for this industry yet.</div>`;
+    } else {
+      let gridItems = modules.map((mod, i) => {
+        let statusClass = mod.status ? mod.status.toLowerCase() : 'ready';
+        let iconHtml = mod.module_icon 
+          ? `<img src="${mod.module_icon}" alt="Icon">` 
+          : `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>`;
+
+        let priceText = 'Custom Pricing';
+        if (mod.price && mod.price > 0) {
+          priceText = '$' + mod.price.toFixed(2);
+        } else if (mod.price_bdt && mod.price_bdt > 0) {
+          priceText = '৳' + mod.price_bdt.toFixed(2);
+        } else {
+          priceText = 'Free / Contact Sales';
+        }
+
+        return `
+          <div class="erp-det-card erp-animate" style="animation-delay: ${i * 0.1}s">
+            <div class="erp-det-card-head">
+              <div class="erp-det-card-icon">
+                ${iconHtml}
+              </div>
+              <div class="erp-det-card-status ${statusClass}">${mod.status || 'Ready'}</div>
+            </div>
+            <h3 class="erp-det-card-title">${mod.module_name || 'Module'}</h3>
+            <div class="erp-det-card-intro">${mod.module_intro || mod.module_description || 'No description provided.'}</div>
+            <div class="erp-det-card-footer">
+              <div class="erp-det-card-price">${priceText}</div>
+              ${mod.documentation_link ? `<a href="${mod.documentation_link}" target="_blank" class="erp-det-card-link">Docs <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+      
+      modulesHtml = `<div class="erp-det-grid">${gridItems}</div>`;
+    }
+
+    container.innerHTML = headerHtml + modulesHtml;
+  }
+
+  function renderError(msg) {
+    const container = document.getElementById('industryDetailsContainer');
+    container.innerHTML = `<div class="erp-det-error">${msg}</div>`;
+  }
+
+})();
+</script>

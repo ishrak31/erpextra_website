@@ -1,0 +1,88 @@
+<!-- ERPEXTRA Partnership Tiers Web Template -->
+{% set _default_cards = [
+  {
+    'partnership_type': 'Gold Partner',
+    'card_title': 'Gold Partner',
+    'card_description': 'Our highest-tier partners with deep product expertise, dedicated project delivery teams, and a proven track record of large-scale deployments.',
+    'main_features': '- Dedicated partner success manager\n- Co-branded marketing materials\n- Priority technical support & SLA\n- Revenue sharing up to 25%\n- Early access to new features\n- Annual partner summit invitation',
+    'button_text': 'Apply for Gold →'
+  },
+  {
+    'partnership_type': 'Silver Partner',
+    'card_title': 'Silver Partner',
+    'card_description': 'Certified implementation partners delivering reliable ERPEXTRA deployments across industries with full access to training and support resources.',
+    'main_features': '- Certified partner portal access\n- Full training & certification library\n- Standard technical support\n- Revenue sharing up to 15%\n- Partner directory listing\n- Quarterly product updates',
+    'button_text': 'Apply for Silver →'
+  },
+  {
+    'partnership_type': 'Regional Partner',
+    'card_title': 'Regional Partner',
+    'card_description': 'Local experts with deep market knowledge who resell and implement ERPEXTRA solutions within specific geographies, industries, or verticals.',
+    'main_features': '- Localization & regional support\n- Reseller license rights\n- Introductory sales training\n- Revenue sharing up to 10%\n- Use of ERPEXTRA partner logo\n- Online training resources',
+    'button_text': 'Apply as Regional →'
+  }
+] %}
+
+{% set _cards = card if card else _default_cards %}
+
+<section class="erp-pt-section" id="erpPartnershipTiers">
+  <div class="erp-pt-container">
+    <div class="erp-pt-header" id="erpPtHeader">
+      <div class="erp-pt-tag">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+        {{ section_tag or 'Partnership Tiers' }}
+      </div>
+      <h2>{{ (title or 'Three Levels of <span class="erp-pt-gradient">Partnership Excellence</span>') | safe }}</h2>
+      <p>{{ description or 'Our tiered program is designed to reward commitment and expertise with more resources, co-marketing, and revenue sharing.' }}</p>
+    </div>
+
+    <div class="erp-pt-grid">
+      {% for item in _cards %}
+        {% set _type = (item.partnership_type or 'Regional Partner') %}
+        {% set _variant = 'regional' %}
+        {% if _type == 'Gold Partner' %}
+          {% set _variant = 'gold' %}
+        {% elif _type == 'Silver Partner' %}
+          {% set _variant = 'silver' %}
+        {% endif %}
+        {% set _features = item.main_features or '' %}
+
+        <div class="erp-pt-card {{ _variant }}">
+          <div class="erp-pt-badge {{ _variant }}">
+            {% if _variant == 'gold' or _variant == 'silver' %}
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            {% else %}
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+            {% endif %}
+            {{ _type }}
+          </div>
+
+          <h3>{{ item.card_title or _type }}</h3>
+          <p>{{ item.card_description or 'Add a short description for this partnership tier.' }}</p>
+
+          {% if _features %}
+            <ul class="erp-pt-perks">
+              {% for raw_feature in _features.split('\n') %}
+                {% set feature = raw_feature.strip() %}
+                {% if feature %}
+                  {% if feature.startswith('- ') or feature.startswith('* ') %}
+                    {% set feature_text = feature[2:] %}
+                  {% else %}
+                    {% set feature_text = feature %}
+                  {% endif %}
+                  <li>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    <span>{{ feature_text }}</span>
+                  </li>
+                {% endif %}
+              {% endfor %}
+            </ul>
+          {% endif %}
+
+          <a href="#become-partner" class="erp-pt-btn {{ _variant }}">{{ item.button_text or 'Apply Now →' }}</a>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+

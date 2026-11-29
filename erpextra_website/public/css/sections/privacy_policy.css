@@ -1,0 +1,116 @@
+/* ── privacy_policy ─────────────────────────────────────────────── */
+.erp-legal-section {
+    background: var(--erp-bg);
+    padding: 92px 0;
+    font-family: var(--erp-font-display);
+  }
+
+  .erp-legal-shell {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .erp-legal-card {
+    border: 1px solid var(--erp-border);
+    border-radius: 22px;
+    background: linear-gradient(180deg, var(--erp-surface), transparent);
+    box-shadow: var(--erp-shadow);
+    padding: 34px 34px 40px;
+  }
+
+  .erp-legal-tag {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    padding: 0 12px;
+    border-radius: 999px;
+    background: rgba(0, 229, 160, 0.08);
+    color: var(--erp-accent);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+
+  .erp-legal-title {
+    margin: 0 0 14px;
+    color: var(--erp-text);
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.08;
+    letter-spacing: -0.04em;
+    font-weight: 600;
+  }
+
+  .erp-legal-body {
+    color: var(--erp-text-soft);
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+
+  .erp-legal-body h1,
+  .erp-legal-body h2,
+  .erp-legal-body h3,
+  .erp-legal-body h4 {
+    color: var(--erp-text);
+    line-height: 1.2;
+    margin: 1.8em 0 0.65em;
+    letter-spacing: -0.02em;
+  }
+
+  .erp-legal-body h1:first-child,
+  .erp-legal-body h2:first-child,
+  .erp-legal-body h3:first-child,
+  .erp-legal-body h4:first-child {
+    margin-top: 0;
+  }
+
+  .erp-legal-body p,
+  .erp-legal-body ul,
+  .erp-legal-body ol,
+  .erp-legal-body blockquote {
+    margin: 0 0 1em;
+  }
+
+  .erp-legal-body ul,
+  .erp-legal-body ol {
+    padding-left: 1.4em;
+  }
+
+  .erp-legal-body a {
+    color: var(--erp-accent);
+    text-decoration: none;
+  }
+
+  .erp-legal-body a:hover {
+    text-decoration: underline;
+  }
+
+  .erp-legal-body strong {
+    color: var(--erp-text);
+  }
+
+  .erp-legal-body code {
+    background: var(--erp-surface);
+    border: 1px solid var(--erp-border);
+    border-radius: 8px;
+    padding: 0.12em 0.4em;
+    color: var(--erp-text);
+    font-size: 0.92em;
+  }
+
+  @media (max-width: 640px) {
+    .erp-legal-section {
+      padding: 64px 0;
+    }
+
+    .erp-legal-shell {
+      padding: 0 16px;
+    }
+
+    .erp-legal-card {
+      padding: 24px 20px 28px;
+      border-radius: 18px;
+    }
+  }

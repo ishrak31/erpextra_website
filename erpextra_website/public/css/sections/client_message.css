@@ -1,0 +1,82 @@
+/* ── client_message ─────────────────────────────────────────────── */
+.erp-ct-msg-section { padding: 0 0 100px; background: var(--erp-bg); transition: background 0.4s; font-family: var(--erp-font-body); }
+  .erp-ct-msg-container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+  .erp-ct-msg-header { text-align: center; margin-bottom: 40px; }
+  .erp-ct-msg-header h3 { font-family: var(--erp-font-body); font-size: 1.5rem; font-weight: 700; color: var(--erp-text); margin: 0; }
+
+  .erp-ct-msg-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+
+  .erp-ct-msg-card {
+    background: var(--erp-surface);
+    border: 1px solid var(--erp-border);
+    border-radius: 16px;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+  }
+  .erp-ct-msg-card:hover { border-color: var(--erp-border-2); transform: translateY(-4px) !important; box-shadow: 0 10px 30px rgba(0,0,0,0.08); }
+
+  .erp-ct-msg-quote {
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--erp-text);
+    margin-bottom: 24px;
+    flex: 1;
+    position: relative;
+    padding-left: 20px;
+  }
+  .erp-ct-msg-quote::before {
+    content: '"';
+    position: absolute;
+    left: 0;
+    top: -4px;
+    font-size: 2rem;
+    color: var(--erp-accent);
+    line-height: 1;
+    opacity: 0.6;
+  }
+
+  .erp-ct-msg-author {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-top: 20px;
+    border-top: 1px solid var(--erp-border);
+  }
+
+  .erp-ct-msg-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--erp-accent), #4f8ef7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--erp-font-body);
+    font-weight: 700;
+    color: #000;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+  .erp-ct-msg-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .erp-ct-msg-name { font-family: var(--erp-font-body); font-weight: 600; font-size: 0.9rem; color: var(--erp-text); line-height: 1.3; display: block; }
+  .erp-ct-msg-role { font-size: 0.78rem; color: var(--erp-text-soft); line-height: 1.4; }
+
+  @media (max-width: 1024px) { .erp-ct-msg-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 640px) {
+    .erp-ct-msg-section { padding: 0 0 60px; }
+    .erp-ct-msg-grid { grid-template-columns: 1fr; gap: 16px; }
+    .erp-ct-msg-card { padding: 24px; }
+    .erp-ct-msg-quote { font-size: 0.9rem; line-height: 1.5; margin-bottom: 20px; }
+    .erp-ct-msg-avatar { width: 36px; height: 36px; font-size: 0.75rem; }
+    .erp-ct-msg-name { font-size: 0.85rem; }
+    .erp-ct-msg-role { font-size: 0.72rem; }
+  }

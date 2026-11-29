@@ -1,0 +1,55 @@
+{
+ "__unsaved": 1,
+ "creation": "2026-04-12 17:29:11.037823",
+ "docstatus": 0,
+ "doctype": "Web Template",
+ "fields": [
+  {
+   "fieldname": "card",
+   "fieldtype": "Table Break",
+   "label": "Card",
+   "reqd": 0
+  },
+  {
+   "fieldname": "client_name",
+   "fieldtype": "Data",
+   "label": "Client Name",
+   "reqd": 0
+  },
+  {
+   "fieldname": "client_designation",
+   "fieldtype": "Data",
+   "label": "Client Designation",
+   "reqd": 0
+  },
+  {
+   "fieldname": "company_name",
+   "fieldtype": "Data",
+   "label": "Company Name",
+   "reqd": 0
+  },
+  {
+   "fieldname": "client_message",
+   "fieldtype": "Small Text",
+   "label": "Client Message",
+   "reqd": 0
+  },
+  {
+   "__islocal": 1,
+   "__unsaved": 1,
+   "fieldname": "client_profile_picture",
+   "fieldtype": "Attach Image",
+   "label": "Client Profile Picture",
+   "reqd": 0
+  }
+ ],
+ "idx": 0,
+ "modified": "2026-04-12 18:08:08.446295",
+ "modified_by": "Administrator",
+ "module": "Erpextra Website",
+ "name": "Client Message",
+ "owner": "Administrator",
+ "standard": 1,
+ "template": "",
+ "type": "Section"
+}

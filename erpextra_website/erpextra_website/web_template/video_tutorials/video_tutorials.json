@@ -1,0 +1,53 @@
+{
+ "__unsaved": 1,
+ "creation": "2026-04-11 11:07:16.393264",
+ "docstatus": 0,
+ "doctype": "Web Template",
+ "fields": [
+  {
+   "fieldname": "section_tag",
+   "fieldtype": "Data",
+   "label": "Section Tag",
+   "reqd": 0
+  },
+  {
+   "fieldname": "section_title",
+   "fieldtype": "Small Text",
+   "label": "Section Title",
+   "reqd": 0
+  },
+  {
+   "fieldname": "video_card",
+   "fieldtype": "Table Break",
+   "label": "Video Card",
+   "reqd": 0
+  },
+  {
+   "fieldname": "video_title",
+   "fieldtype": "Data",
+   "label": "Video Title",
+   "reqd": 0
+  },
+  {
+   "fieldname": "video_tag",
+   "fieldtype": "Data",
+   "label": "Video Tag",
+   "reqd": 0
+  },
+  {
+   "fieldname": "video_link",
+   "fieldtype": "Data",
+   "label": "Video Link",
+   "reqd": 0
+  }
+ ],
+ "idx": 0,
+ "modified": "2026-04-16 13:45:21.011314",
+ "modified_by": "Administrator",
+ "module": "Erpextra Website",
+ "name": "Video Tutorials",
+ "owner": "Administrator",
+ "standard": 1,
+ "template": "",
+ "type": "Section"
+}

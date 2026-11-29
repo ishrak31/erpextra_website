@@ -1,0 +1,59 @@
+{
+ "__unsaved": 1,
+ "creation": "2026-04-08 11:55:20.573743",
+ "docstatus": 0,
+ "doctype": "Web Template",
+ "fields": [
+  {
+   "fieldname": "partner_type",
+   "fieldtype": "Data",
+   "label": "Partner Type",
+   "reqd": 0
+  },
+  {
+   "fieldname": "card",
+   "fieldtype": "Table Break",
+   "label": "Card",
+   "reqd": 0
+  },
+  {
+   "fieldname": "partner_type",
+   "fieldtype": "Data",
+   "label": "Partner Type",
+   "reqd": 0
+  },
+  {
+   "fieldname": "partner_name",
+   "fieldtype": "Data",
+   "label": "Partner Name",
+   "reqd": 0
+  },
+  {
+   "fieldname": "partner_desc",
+   "fieldtype": "Small Text",
+   "label": "Partner Description",
+   "reqd": 0
+  },
+  {
+   "fieldname": "partner_logo",
+   "fieldtype": "Attach Image",
+   "label": "Partner Logo",
+   "reqd": 0
+  },
+  {
+   "fieldname": "partner_location",
+   "fieldtype": "Data",
+   "label": "Partner Location",
+   "reqd": 0
+  }
+ ],
+ "idx": 1,
+ "modified": "2026-04-08 15:43:01.244712",
+ "modified_by": "Administrator",
+ "module": "Erpextra Website",
+ "name": "Partners List",
+ "owner": "Administrator",
+ "standard": 1,
+ "template": "",
+ "type": "Section"
+}

@@ -1,0 +1,31 @@
+{# Shared ERPEXTRA section header macros — use in web templates via:
+   {% from "templates/includes/erp_macros.html" import erp_pill_tag, erp_overline, erp_section_header %} #}
+
+{% macro erp_check_icon() -%}
+<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+{%- endmacro %}
+
+{% macro erp_pill_tag(label, class_name='erp-tag') -%}
+<span class="{{ class_name }}">
+	{{ erp_check_icon() }}
+	{{ label }}
+</span>
+{%- endmacro %}
+
+{% macro erp_overline(label) -%}
+<span class="erp-overline">{{ label }}</span>
+{%- endmacro %}
+
+{% macro erp_section_header(tag=None, title=None, desc=None, tag_style='pill', tag_class='erp-tag', header_class='erp-section-header') -%}
+<div class="{{ header_class }}">
+	{%- if tag -%}
+		{%- if tag_style == 'overline' -%}
+			{{ erp_overline(tag) }}
+		{%- else -%}
+			{{ erp_pill_tag(tag, tag_class) }}
+		{%- endif -%}
+	{%- endif -%}
+	{%- if title -%}<h2>{{ title }}</h2>{%- endif -%}
+	{%- if desc -%}<p>{{ desc }}</p>{%- endif -%}
+</div>
+{%- endmacro %}

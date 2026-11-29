@@ -1,0 +1,73 @@
+{
+ "__unsaved": 1,
+ "creation": "2026-04-08 10:37:21.655662",
+ "docstatus": 0,
+ "doctype": "Web Template",
+ "fields": [
+  {
+   "__unsaved": 1,
+   "fieldname": "section_tag",
+   "fieldtype": "Data",
+   "label": "Section Tag",
+   "reqd": 0
+  },
+  {
+   "__unsaved": 1,
+   "fieldname": "main_title",
+   "fieldtype": "Data",
+   "label": "Main Title",
+   "reqd": 0
+  },
+  {
+   "__unsaved": 1,
+   "fieldname": "process_steps",
+   "fieldtype": "Table Break",
+   "label": "Process Steps",
+   "reqd": 0
+  },
+  {
+   "__unsaved": 1,
+   "fieldname": "serial_number",
+   "fieldtype": "Int",
+   "label": "Serial Number",
+   "reqd": 0
+  },
+  {
+   "__unsaved": 1,
+   "fieldname": "process_tags",
+   "fieldtype": "Data",
+   "label": "Process Tags",
+   "reqd": 0
+  },
+  {
+   "__unsaved": 1,
+   "fieldname": "process_title",
+   "fieldtype": "Data",
+   "label": "Process Title",
+   "reqd": 0
+  },
+  {
+   "__unsaved": 1,
+   "fieldname": "process_desc",
+   "fieldtype": "Small Text",
+   "label": "Process Description",
+   "reqd": 0
+  },
+  {
+   "__unsaved": 1,
+   "fieldname": "process_main_points",
+   "fieldtype": "Markdown Editor",
+   "label": "Process Main Points",
+   "reqd": 0
+  }
+ ],
+ "idx": 0,
+ "modified": "2026-04-08 10:39:46.680798",
+ "modified_by": "Administrator",
+ "module": "Erpextra Website",
+ "name": "End to End Process",
+ "owner": "Administrator",
+ "standard": 1,
+ "template": "",
+ "type": "Section"
+}

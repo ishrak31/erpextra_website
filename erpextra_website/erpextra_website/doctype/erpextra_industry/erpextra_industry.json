@@ -1,0 +1,234 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "field:slug",
+ "creation": "2026-11-27 01:30:00.000000",
+ "description": "A sector page on the public website: directory entry, value chain, recommended modules, KPIs and FAQ.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "title",
+  "slug",
+  "industry_group",
+  "column_break_main",
+  "coverage",
+  "published",
+  "sort_order",
+  "section_overview",
+  "tagline",
+  "summary",
+  "synonyms",
+  "section_challenges",
+  "challenges",
+  "section_modules",
+  "modules",
+  "section_flow",
+  "flow_steps",
+  "section_kpis",
+  "kpis",
+  "section_faqs",
+  "faqs",
+  "section_seo",
+  "meta_title",
+  "meta_description"
+ ],
+ "fields": [
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Industry",
+   "length": 100,
+   "reqd": 1
+  },
+  {
+   "description": "URL segment for /industries/&lt;slug&gt;, e.g. rmg-apparel. Lowercase letters, numbers and single hyphens.",
+   "fieldname": "slug",
+   "fieldtype": "Data",
+   "label": "Slug",
+   "length": 80,
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "industry_group",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Industry Group",
+   "options": "ERPEXTRA Industry Group",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_main",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Directory",
+   "description": "Flagship: full page with value chain. Configured: short page with modules. Directory: listed only, links to a consultant.",
+   "fieldname": "coverage",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Coverage",
+   "options": "Directory\nConfigured\nFlagship",
+   "reqd": 1
+  },
+  {
+   "default": "1",
+   "fieldname": "published",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Published"
+  },
+  {
+   "default": "0",
+   "description": "Order within the group. Lower numbers appear first.",
+   "fieldname": "sort_order",
+   "fieldtype": "Int",
+   "label": "Sort Order"
+  },
+  {
+   "fieldname": "section_overview",
+   "fieldtype": "Section Break",
+   "label": "Overview"
+  },
+  {
+   "description": "One line shown in the directory and mega menu.",
+   "fieldname": "tagline",
+   "fieldtype": "Data",
+   "label": "Tagline",
+   "length": 160
+  },
+  {
+   "description": "Short paragraph for the industry page hero.",
+   "fieldname": "summary",
+   "fieldtype": "Small Text",
+   "label": "Summary"
+  },
+  {
+   "description": "Comma-separated words buyers use to find this industry, e.g. garments, apparel, knitwear.",
+   "fieldname": "synonyms",
+   "fieldtype": "Small Text",
+   "label": "Search Synonyms"
+  },
+  {
+   "fieldname": "section_challenges",
+   "fieldtype": "Section Break",
+   "label": "Challenges & Solutions"
+  },
+  {
+   "fieldname": "challenges",
+   "fieldtype": "Table",
+   "label": "Challenges",
+   "options": "ERPEXTRA Industry Challenge"
+  },
+  {
+   "fieldname": "section_modules",
+   "fieldtype": "Section Break",
+   "label": "Recommended Modules"
+  },
+  {
+   "fieldname": "modules",
+   "fieldtype": "Table",
+   "label": "Modules",
+   "options": "ERPEXTRA Industry Module"
+  },
+  {
+   "fieldname": "section_flow",
+   "fieldtype": "Section Break",
+   "label": "Value Chain"
+  },
+  {
+   "fieldname": "flow_steps",
+   "fieldtype": "Table",
+   "label": "Flow Steps",
+   "options": "ERPEXTRA Industry Flow Step"
+  },
+  {
+   "fieldname": "section_kpis",
+   "fieldtype": "Section Break",
+   "label": "KPIs"
+  },
+  {
+   "fieldname": "kpis",
+   "fieldtype": "Table",
+   "label": "KPIs",
+   "options": "ERPEXTRA Industry KPI"
+  },
+  {
+   "fieldname": "section_faqs",
+   "fieldtype": "Section Break",
+   "label": "FAQ"
+  },
+  {
+   "fieldname": "faqs",
+   "fieldtype": "Table",
+   "label": "FAQs",
+   "options": "ERPEXTRA Industry FAQ"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_seo",
+   "fieldtype": "Section Break",
+   "label": "SEO"
+  },
+  {
+   "fieldname": "meta_title",
+   "fieldtype": "Data",
+   "label": "Meta Title",
+   "length": 70
+  },
+  {
+   "fieldname": "meta_description",
+   "fieldtype": "Small Text",
+   "label": "Meta Description"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-27 01:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "Erpextra Website",
+ "name": "ERPEXTRA Industry",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Website Manager",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "read": 1,
+   "role": "Website Editor",
+   "write": 1
+  }
+ ],
+ "search_fields": "industry_group,coverage",
+ "show_title_field_in_link": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "title",
+ "track_changes": 1
+}

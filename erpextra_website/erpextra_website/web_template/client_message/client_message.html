@@ -1,0 +1,43 @@
+<!-- ERPEXTRA Client Message (Testimonials) Web Template -->
+{% set _default_cards = [
+  { 'client_name': 'Rafiq Khan', 'client_designation': 'COO', 'company_name': 'GlobalTex Ltd.', 'client_message': 'ERPEXTRA transformed our entire supply chain. The real-time visibility alone saved us millions in inventory costs.', 'client_profile_picture': '' },
+  { 'client_name': 'Sarah Mahmud', 'client_designation': 'CFO', 'company_name': 'BuildRight Properties', 'client_message': 'We went from 12 disconnected systems to one platform. Our team now works with confidence and our reporting is finally accurate.', 'client_profile_picture': '' },
+  { 'client_name': 'Amit Patel', 'client_designation': 'IT Director', 'company_name': 'UrbanMall Group', 'client_message': 'The customization capabilities are unmatched. We built our entire franchise management system on ERPEXTRA without hiring a developer.', 'client_profile_picture': '' }
+] %}
+
+{% set _cards = card if card else _default_cards %}
+
+<section class="erp-ct-msg-section" id="erpClientMessage">
+  <div class="erp-ct-msg-container">
+    <div class="erp-ct-msg-header" id="erpCmHeader">
+      <h3>{{ title or 'What Our Clients Say' }}</h3>
+    </div>
+
+    <div class="erp-ct-msg-grid">
+      {% for item in _cards %}
+        {% set _name = item.client_name or 'Client' %}
+        {% set _meta = [] %}
+        {% if item.client_designation %}{% set _ = _meta.append(item.client_designation) %}{% endif %}
+        {% if item.company_name %}{% set _ = _meta.append(item.company_name) %}{% endif %}
+        {% set _initials = (_name[:2]|upper) %}
+        <div class="erp-ct-msg-card" data-delay="{{ loop.index0 * 120 }}">
+          <div class="erp-ct-msg-quote">{{ item.client_message or 'Client testimonial goes here.' }}</div>
+          <div class="erp-ct-msg-author">
+            <div class="erp-ct-msg-avatar">
+              {% if item.client_profile_picture %}
+                <img src="{{ item.client_profile_picture }}" alt="{{ _name }}">
+              {% else %}
+                {{ _initials }}
+              {% endif %}
+            </div>
+            <div>
+              <span class="erp-ct-msg-name">{{ _name }}</span>
+              {% if _meta %}<span class="erp-ct-msg-role">{{ _meta | join(', ') }}</span>{% endif %}
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+

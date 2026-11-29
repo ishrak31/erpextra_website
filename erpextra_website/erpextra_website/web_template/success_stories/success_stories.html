@@ -1,0 +1,82 @@
+<!-- ERPEXTRA Success Stories Web Template -->
+{% set _default_stories = [
+  {
+    'client_profile_picture': '',
+    'client_message': 'ERPEXTRA transformed our entire supply chain. The real-time visibility alone saved us millions in inventory costs.',
+    'client_name': 'Rafiq Khan',
+    'client_designation': 'COO',
+    'company_name': 'GlobalTex Ltd.',
+    'industry': 'Textile'
+  },
+  {
+    'client_profile_picture': '',
+    'client_message': 'We went from 12 disconnected systems to one platform. Our team now works with confidence and our reporting is finally accurate.',
+    'client_name': 'Sarah Mahmud',
+    'client_designation': 'CFO',
+    'company_name': 'BuildRight Properties',
+    'industry': 'Real Estate'
+  },
+  {
+    'client_profile_picture': '',
+    'client_message': 'The customization capabilities are unmatched. We built our entire franchise management system on ERPEXTRA without hiring a single developer.',
+    'client_name': 'Amit Patel',
+    'client_designation': 'IT Director',
+    'company_name': 'UrbanMall Group',
+    'industry': 'Retail'
+  }
+] %}
+
+{% set _stories = client_message_card if client_message_card else _default_stories %}
+
+<section class="erp-ss-section" id="erpSuccessStories">
+  <div class="erp-ss-container">
+    <div class="erp-ss-header" id="erpSsHeader">
+      <div class="erp-ss-tag">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+        {{ section_tag or 'Success Stories' }}
+      </div>
+      <h2>{{ title or 'What Our Clients Say' }}</h2>
+      <p>{{ description or 'Trusted by growing businesses that need clarity, control, and a platform that can scale with them.' }}</p>
+    </div>
+
+    <div class="erp-ss-grid">
+      {% for story in _stories %}
+        {% set _client_name = story.client_name or 'Client Name' %}
+        {% set _name_parts = _client_name.split() %}
+        {% set _initials = ((_name_parts[0][0] if _name_parts and _name_parts[0] else 'C') ~ (_name_parts[1][0] if _name_parts|length > 1 and _name_parts[1] else 'L'))|upper %}
+        {% set _meta = '' %}
+        {% if story.client_designation and story.company_name %}
+          {% set _meta = story.client_designation ~ ', ' ~ story.company_name %}
+        {% elif story.client_designation %}
+          {% set _meta = story.client_designation %}
+        {% elif story.company_name %}
+          {% set _meta = story.company_name %}
+        {% endif %}
+
+        <div class="erp-ss-card">
+          <p class="erp-ss-quote">"{{ story.client_message or 'Add a short client success quote here.' }}"</p>
+
+          <div class="erp-ss-author">
+            <div class="erp-ss-avatar">
+              {% if story.client_profile_picture %}
+                <img src="{{ story.client_profile_picture }}" alt="{{ _client_name }}">
+              {% else %}
+                {{ _initials }}
+              {% endif %}
+            </div>
+            <div>
+              <strong>{{ _client_name }}</strong>
+              {% if _meta %}
+                <span class="erp-ss-author-meta">{{ _meta }}</span>
+              {% endif %}
+              {% if story.industry %}
+                <span class="erp-ss-industry">{{ story.industry }}</span>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+

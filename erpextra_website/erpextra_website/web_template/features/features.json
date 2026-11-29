@@ -1,0 +1,71 @@
+{
+ "__unsaved": 1,
+ "creation": "2026-04-07 11:45:00",
+ "docstatus": 0,
+ "doctype": "Web Template",
+ "fields": [
+  {
+   "fieldname": "section_tag",
+   "fieldtype": "Data",
+   "label": "Section Tag",
+   "reqd": 0
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "reqd": 0
+  },
+  {
+   "fieldname": "desc",
+   "fieldtype": "Small Text",
+   "label": "Description",
+   "reqd": 0
+  },
+  {
+   "__unsaved": 1,
+   "fieldname": "card",
+   "fieldtype": "Table Break",
+   "label": "Card",
+   "reqd": 0
+  },
+  {
+   "__unsaved": 1,
+   "fieldname": "feature_type",
+   "fieldtype": "Select",
+   "label": "Feature Type",
+   "options": "\nCustomization\nWorkflow & Automation\nData & Analytics\nCollaboration\nIntegration & API",
+   "reqd": 0
+  },
+  {
+   "__unsaved": 1,
+   "fieldname": "card_title",
+   "fieldtype": "Data",
+   "label": "Card Title",
+   "reqd": 0
+  },
+  {
+   "__unsaved": 1,
+   "fieldname": "card_desc",
+   "fieldtype": "Small Text",
+   "label": "Card Description",
+   "reqd": 0
+  },
+  {
+   "__unsaved": 1,
+   "fieldname": "icon",
+   "fieldtype": "Attach Image",
+   "label": "Icon",
+   "reqd": 0
+  }
+ ],
+ "idx": 0,
+ "modified": "2026-04-12 17:16:36.099828",
+ "modified_by": "Administrator",
+ "module": "Erpextra Website",
+ "name": "Features",
+ "owner": "Administrator",
+ "standard": 1,
+ "template": "",
+ "type": "Section"
+}

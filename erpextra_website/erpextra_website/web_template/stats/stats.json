@@ -1,0 +1,88 @@
+{
+ "creation": "2026-04-07 10:12:42.130797",
+ "docstatus": 0,
+ "doctype": "Web Template",
+ "fields": [
+  {
+   "fieldname": "clients",
+   "fieldtype": "Data",
+   "label": "Clients Count",
+   "reqd": 0
+  },
+  {
+   "fieldname": "clients_label",
+   "fieldtype": "Data",
+   "label": "Clients Label",
+   "reqd": 0
+  },
+  {
+   "fieldname": "clients_desc",
+   "fieldtype": "Small Text",
+   "label": "Clients Description",
+   "reqd": 0
+  },
+  {
+   "fieldname": "industries",
+   "fieldtype": "Data",
+   "label": "Industries Count",
+   "reqd": 0
+  },
+  {
+   "fieldname": "industries_label",
+   "fieldtype": "Data",
+   "label": "Industries Label",
+   "reqd": 0
+  },
+  {
+   "fieldname": "industries_desc",
+   "fieldtype": "Small Text",
+   "label": "Industries Description",
+   "reqd": 0
+  },
+  {
+   "fieldname": "modules",
+   "fieldtype": "Data",
+   "label": "Modules Count",
+   "reqd": 0
+  },
+  {
+   "fieldname": "modules_label",
+   "fieldtype": "Data",
+   "label": "Modules Label",
+   "reqd": 0
+  },
+  {
+   "fieldname": "modules_desc",
+   "fieldtype": "Small Text",
+   "label": "Modules Description",
+   "reqd": 0
+  },
+  {
+   "fieldname": "uptime_sla",
+   "fieldtype": "Data",
+   "label": "Uptime SLA Count",
+   "reqd": 0
+  },
+  {
+   "fieldname": "uptime_label",
+   "fieldtype": "Data",
+   "label": "Uptime Label",
+   "reqd": 0
+  },
+  {
+   "fieldname": "uptime_desc",
+   "fieldtype": "Small Text",
+   "label": "Uptime Description",
+   "reqd": 0
+  }
+ ],
+ "idx": 0,
+ "modified": "2026-04-07 11:27:00.000000",
+ "modified_by": "Administrator",
+ "module": "Erpextra Website",
+ "name": "Stats",
+ "owner": "Administrator",
+ "standard": 1,
+ "template": "",
+ "type": "Section"
+}

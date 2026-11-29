@@ -1,0 +1,57 @@
+<!-- ERPEXTRA Common Questions (FAQ) Web Template -->
+{% set _default_questions = [
+    {
+        'question': 'How long does a typical ERP implementation take?',
+        'answer': 'Implementation timelines vary based on business complexity. A standard implementation for a mid-sized company typically ranges from 4 to 12 weeks, including data migration, configuration, and team training.'
+    },
+    {
+        'question': 'Can I migrate my data from my existing system?',
+        'answer': 'Yes, we provide robust data migration tools and services. You can import customers, suppliers, items, and historical transactions from spreadsheets or directly via our high-speed APIs from systems like Tally, SAP, or Sage.'
+    },
+    {
+        'question': 'Is ERPEXTRA a cloud-based or on-premise solution?',
+        'answer': 'We offer both. Most clients prefer our secure Cloud hosting for ease of access and maintenance, but for organizations with specific regulatory requirements, we provide a full On-Premise deployment option.'
+    },
+    {
+        'question': 'How do you handle security and data backups?',
+        'answer': 'Security is our top priority. We use industry-standard encryption, role-based access controls, and automated daily backups across multiple geographical regions to ensure your data is always safe and recoverable.'
+    },
+    {
+        'question': 'What kind of support do you provide after go-live?',
+        'answer': 'We offer tiered support packages including 24/7 technical assistance, dedicated account managers, and access to our comprehensive knowledge base and community forum to ensure your operations run smoothly.'
+    }
+] %}
+
+{% set _items = cards if (cards and cards|length > 0) else _default_questions %}
+
+<section class="erp-faq-section" id="erpFaqSection">
+    <div class="erp-faq-container">
+        <div class="erp-faq-header" id="erpFaqHeader">
+            <span class="erp-faq-tag">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                {{ section_tag or 'F.A.Q' }}
+            </span>
+            <h2>{{ title or 'Common Questions' }}</h2>
+            <p>{{ desc or 'Everything you need to know about implementing and using ERPEXTRA for your business growth.' }}</p>
+        </div>
+
+        <div class="erp-faq-list">
+            {% for item in _items %}
+            <div class="erp-faq-item">
+                <button class="erp-faq-trigger" type="button" aria-expanded="false">
+                    <h3>{{ item.question or 'Question goes here?' }}</h3>
+                    <div class="erp-faq-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                        </svg>
+                    </div>
+                </button>
+                <div class="erp-faq-content">
+                    <p>{{ item.answer or 'Answer content will be displayed here for the user to read.' }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>

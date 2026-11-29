@@ -1,0 +1,54 @@
+{
+ "__unsaved": 1,
+ "creation": "2026-04-07 15:05:09.091922",
+ "docstatus": 0,
+ "doctype": "Web Template",
+ "fields": [
+  {
+   "fieldname": "section_title",
+   "fieldtype": "Data",
+   "label": "Section Title",
+   "reqd": 0
+  },
+  {
+   "__unsaved": 1,
+   "fieldname": "section_icon",
+   "fieldtype": "Attach Image",
+   "label": "Section Icon",
+   "reqd": 0
+  },
+  {
+   "fieldname": "platform_card_section_one",
+   "fieldtype": "Table Break",
+   "label": "Platform Card Section 1",
+   "reqd": 0
+  },
+  {
+   "fieldname": "title_icon",
+   "fieldtype": "Attach Image",
+   "label": "Title Icon",
+   "reqd": 0
+  },
+  {
+   "fieldname": "Title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "reqd": 0
+  },
+  {
+   "fieldname": "desc",
+   "fieldtype": "Small Text",
+   "label": "Description",
+   "reqd": 0
+  }
+ ],
+ "idx": 12,
+ "modified": "2026-04-15 13:09:10.539336",
+ "modified_by": "Administrator",
+ "module": "Erpextra Website",
+ "name": "Platform Cards",
+ "owner": "Administrator",
+ "standard": 1,
+ "template": "",
+ "type": "Section"
+}

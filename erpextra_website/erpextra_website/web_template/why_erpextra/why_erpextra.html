@@ -1,0 +1,65 @@
+<!-- ERPEXTRA Why ERPExtra Web Template -->
+{% from "templates/includes/erp_macros.html" import erp_section_header %}
+
+{# ── Predefined icon SVGs (cycled by card index) ───────────────────────── #}
+{% set _icons = [
+  '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>',
+  '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>',
+  '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>',
+  '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>',
+  '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+  '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>',
+  '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+  '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>'
+] %}
+
+{# ── Resolve card list: CMS data OR built-in defaults ─────────────────── #}
+{% set _default_cards = [
+  { 'card_title': 'Low-Code / No-Code First',      'card_desc': 'Build forms, workflows, print formats, and dashboards without writing a single line of code. Empower your team to own the system.', 'icon': '' },
+  { 'card_title': 'Open Architecture',              'card_desc': 'Built on an open, extensible core. Integrate any third-party tool, extend any module, and deploy anywhere—cloud or on-premise.', 'icon': '' },
+  { 'card_title': 'Truly Modular',                  'card_desc': 'Start with what you need. Add modules as you grow. Every piece connects seamlessly — no data silos, no integration headaches.', 'icon': '' },
+  { 'card_title': 'Real-Time Intelligence',         'card_desc': 'Drag-and-drop report designer, dynamic dashboards, and live data filters — turn raw data into decisions in seconds.', 'icon': '' },
+  { 'card_title': 'Enterprise-Grade Security',      'card_desc': 'Role-based authorization, granular permissions, audit trails, versioning, and complete document control — built in from day one.', 'icon': '' },
+  { 'card_title': 'Local & Global Ready',           'card_desc': 'Multi-currency, multi-language, multi-company. ERPEXTRA handles local compliance and global scale with equal ease.', 'icon': '' }
+] %}
+
+{% set _card_list = cards if cards else _default_cards %}
+
+<section class="erp-why-section" id="erpWhySection">
+  <div class="erp-why-container">
+
+    <!-- Section Header -->
+    {{ erp_section_header(
+      tag=section_tag or 'Why ERPEXTRA',
+      title=title or 'Built Different. Built Better.',
+      desc=desc or 'Enterprise power meets startup agility. One platform that grows with your ambition.',
+      tag_style='overline',
+      header_class='erp-why-header'
+    ) }}
+
+    <!-- Dynamic Card Grid (columns auto-set by JS) -->
+    <div class="erp-why-grid" id="erpWhyGrid">
+      {%- for card in _card_list -%}
+        {%- set _i = loop.index0 -%}
+        {%- set _ico = _icons[_i % (_icons | length)] -%}
+
+        <div class="erp-why-card" data-card-idx="{{ _i }}" data-delay="{{ _i * 110 }}">
+          <div class="erp-why-icon-box">
+            {%- if card.icon -%}
+              <img src="{{ card.icon }}" alt="{{ card.card_title }}">
+            {%- else -%}
+              {{ _ico }}
+            {%- endif -%}
+          </div>
+
+          <h3>{{ card.card_title }}</h3>
+          <p>{{ card.card_desc }}</p>
+
+          <div class="erp-why-bar"></div>
+        </div>
+      {%- endfor -%}
+    </div>
+
+  </div>
+</section>
+

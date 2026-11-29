@@ -1,0 +1,61 @@
+<!-- ERPEXTRA Client Directory Web Template -->
+{% set _default_companies = [
+  { 'company_logo': '', 'company_name': 'AgriFresh Foods Ltd.', 'industry': 'FMCG', 'country': 'Bangladesh' },
+  { 'company_logo': '', 'company_name': 'GlobalTex Industries', 'industry': 'RMG / Garments', 'country': 'Bangladesh' },
+  { 'company_logo': '', 'company_name': 'UrbanMall Retail Chain', 'industry': 'Retail', 'country': 'Bangladesh' },
+  { 'company_logo': '', 'company_name': 'MediCare Plus', 'industry': 'Healthcare', 'country': 'Malaysia' },
+  { 'company_logo': '', 'company_name': 'BuildRight Properties', 'industry': 'Real Estate', 'country': 'UAE' },
+  { 'company_logo': '', 'company_name': 'HotelPeak Resorts', 'industry': 'Hospitality', 'country': 'Nepal' },
+  { 'company_logo': '', 'company_name': 'TechDist Solutions', 'industry': 'Distribution', 'country': 'India' },
+  { 'company_logo': '', 'company_name': 'Prime Advisory Group', 'industry': 'Services', 'country': 'Bangladesh' }
+] %}
+
+{% set _companies = company_card if company_card else _default_companies %}
+
+<section class="erp-cd-section" id="erpClientDirectory">
+  <div class="erp-cd-container">
+    <div class="erp-cd-header" id="erpCdHeader">
+      <div class="erp-cd-tag">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+        {{ section_tag or 'Client Directory' }}
+      </div>
+      <h2>{{ title or '300+ Companies Running on ERPEXTRA' }}</h2>
+      <p>{{ description or 'Browse businesses by industry to see how widely ERPEXTRA is used across sectors.' }}</p>
+    </div>
+
+    <div class="erp-cd-tabs" id="erpCdTabs">
+      <button class="erp-cd-tab active" data-filter="all">All</button>
+      {% for company in _companies %}
+        {% set _industry = company.industry or 'General' %}
+        <button class="erp-cd-tab" data-filter="{{ _industry|lower|replace(' / ', '-')|replace('/', '-')|replace(' ', '-')|replace('&', 'and') }}">{{ _industry }}</button>
+      {% endfor %}
+    </div>
+
+    <div class="erp-cd-grid" id="erpCdGrid">
+      {% for company in _companies %}
+        {% set _company_name = company.company_name or 'Company Name' %}
+        {% set _name_parts = _company_name.split() %}
+        {% set _initials = ((_name_parts[0][0] if _name_parts and _name_parts[0] else 'C') ~ (_name_parts[1][0] if _name_parts|length > 1 and _name_parts[1] else 'O'))|upper %}
+        {% set _industry_key = (company.industry or 'General')|lower|replace(' / ', '-')|replace('/', '-')|replace(' ', '-')|replace('&', 'and') %}
+        <div class="erp-cd-card" data-industry="{{ _industry_key }}">
+          <div class="erp-cd-logo">
+            {% if company.company_logo %}
+              <img src="{{ company.company_logo }}" alt="{{ _company_name }}">
+            {% else %}
+              {{ _initials }}
+            {% endif %}
+          </div>
+          <div class="erp-cd-name">{{ _company_name }}</div>
+          <div class="erp-cd-industry">{{ company.industry or 'General' }}</div>
+          {% if company.country %}
+            <span class="erp-cd-country">{{ company.country }}</span>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+
+    {% if bottom_text or not company_card %}
+      <p class="erp-cd-note">{{ bottom_text or 'Showing representative clients. The full network of 300+ businesses spans additional sectors and regions.' }}</p>
+    {% endif %}
+  </div>
+</section>

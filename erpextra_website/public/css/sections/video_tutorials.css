@@ -1,0 +1,213 @@
+/* ── video_tutorials ─────────────────────────────────────────────── */
+.erp-vt-section {
+        position: relative;
+        background: var(--erp-bg);
+        padding: 92px 0;
+        font-family: var(--erp-font-display);
+        transition: background 0.35s ease;
+    }
+
+    .erp-vt-shell {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 0 24px;
+    }
+
+    .erp-vt-header {
+        margin-bottom: 34px;
+        max-width: 760px;
+    }
+
+    .erp-vt-tagline {
+        display: inline-block;
+        margin-bottom: 12px;
+        color: var(--erp-accent);
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+    }
+
+    .erp-vt-title {
+        margin: 0;
+        color: var(--erp-text);
+        font-size: clamp(2rem, 3.4vw, 3rem);
+        line-height: 1.08;
+        letter-spacing: -0.04em;
+        font-weight: 600;
+    }
+
+    .erp-vt-tabs {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 28px;
+    }
+
+    .erp-vt-tab {
+        min-height: 40px;
+        padding: 0 16px;
+        border-radius: 999px;
+        border: 1px solid var(--erp-border);
+        background: var(--erp-surface);
+        color: var(--erp-text-soft);
+        font-size: 0.85rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .erp-vt-tab.active {
+        background: var(--erp-accent);
+        border-color: var(--erp-accent);
+        color: var(--erp-on-accent) !important;
+    }
+
+    .erp-vt-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px;
+    }
+
+    .erp-vt-card {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        border: 1px solid var(--erp-border);
+        border-radius: 18px;
+        overflow: hidden;
+        background: linear-gradient(180deg, var(--erp-surface), var(--erp-surface-2));
+        box-shadow: var(--erp-shadow);
+        text-decoration: none !important;
+        transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+
+    .erp-vt-card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(0, 229, 160, 0.22);
+    }
+
+    .erp-vt-thumb {
+        position: relative;
+        aspect-ratio: 16 / 9;
+        background: #0b1220;
+        overflow: hidden;
+    }
+
+    .erp-vt-thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+    .erp-vt-play {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 56px;
+        height: 56px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.94);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 14px 24px rgba(0, 0, 0, 0.18);
+    }
+
+    .erp-vt-play svg {
+        width: 18px;
+        height: 18px;
+        color: var(--erp-accent-2);
+        margin-left: 3px;
+    }
+
+    .erp-vt-content {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        padding: 18px 18px 20px;
+        height: 100%;
+    }
+
+    .erp-vt-pill {
+        display: inline-flex;
+        align-items: center;
+        width: fit-content;
+        min-height: 28px;
+        padding: 0 10px;
+        border-radius: 999px;
+        background: rgba(37, 85, 214, 0.1);
+        color: var(--erp-accent);
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+    }
+
+    .erp-vt-card-title {
+        margin: 0;
+        color: var(--erp-text);
+        font-size: 1.05rem;
+        line-height: 1.35;
+        letter-spacing: -0.02em;
+        font-weight: 600;
+    }
+
+    .erp-vt-meta {
+        display: grid;
+        gap: 6px;
+        margin-top: auto;
+        color: var(--erp-text-soft);
+        font-size: 0.85rem;
+        line-height: 1.55;
+    }
+
+    .erp-vt-meta-line {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .erp-vt-meta-dot {
+        width: 5px;
+        height: 5px;
+        border-radius: 999px;
+        background: var(--erp-accent);
+        flex-shrink: 0;
+    }
+
+    .erp-vt-meta-warning {
+        color: var(--erp-text-soft);
+        font-size: 0.78rem;
+    }
+
+    @media (max-width: 1024px) {
+        .erp-vt-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media (max-width: 640px) {
+        .erp-vt-section {
+            padding: 64px 0;
+        }
+
+        .erp-vt-shell {
+            padding: 0 18px;
+        }
+
+        .erp-vt-grid {
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        .erp-vt-content {
+            padding: 16px;
+        }
+
+        .erp-vt-card-title {
+            font-size: 0.96rem;
+        }
+    }

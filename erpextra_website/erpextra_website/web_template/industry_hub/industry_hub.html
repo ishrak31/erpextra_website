@@ -1,0 +1,11 @@
+<section id="erpIndustryHub" class="erp-ind-hub">
+  <div class="erp-ind-hub-container">
+    {% if section_tag %}
+    <div class="erp-ind-tag">{{ section_tag }}</div>
+    {% endif %}
+    <h2>{{ title or 'Find your sector in seconds' }}</h2>
+    {% if description %}
+    <p>{{ description }}</p>
+    {% endif %}
+  </div>
+</section>

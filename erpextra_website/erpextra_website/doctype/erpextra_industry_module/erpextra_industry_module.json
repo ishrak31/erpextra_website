@@ -1,0 +1,48 @@
+{
+ "actions": [],
+ "creation": "2026-11-27 01:30:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "module",
+  "relevance",
+  "why"
+ ],
+ "fields": [
+  {
+   "fieldname": "module",
+   "fieldtype": "Link",
+   "label": "Module",
+   "options": "EPPEXTRA Modules for Demo",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "relevance",
+   "fieldtype": "Select",
+   "label": "Relevance",
+   "options": "Core\nRecommended\nOptional",
+   "default": "Recommended",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "why",
+   "fieldtype": "Small Text",
+   "label": "Why This Industry Needs It",
+   "in_list_view": 1
+  }
+ ],
+ "istable": 1,
+ "links": [],
+ "modified": "2026-11-27 01:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "Erpextra Website",
+ "name": "ERPEXTRA Industry Module",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

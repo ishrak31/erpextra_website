@@ -1,0 +1,49 @@
+<!-- ERPEXTRA Modules Cards Section Web Template -->
+
+<div class="erp-container erp-section">
+    <div class="erp-mod-cat-wrapper" data-reveal>
+        {% set _cards = section_cards if section_cards else [
+        {'card_title': 'Finance & Accounting', 'card_desc': 'Complete chart of accounts, multi-currency, trial balance, and P&L.', 'card_tags': 'GL, AP/AR, Tax', 'card_icon': '💰'},
+        {'card_title': 'HR & Payroll', 'card_desc': 'Employee life-cycle, attendance, and automated payroll processing.', 'card_tags': 'Attendance, Payroll, ESS', 'card_icon': '👥'},
+        {'card_title': 'Sales & CRM', 'card_desc': 'Lead tracking, pipeline management, and quotation to cash cycle.', 'card_tags': 'CRM, Sales, Pipeline', 'card_icon': '🤝'}
+        ] %}
+
+        <header class="erp-mod-cat-header">
+            <div class="erp-mod-cat-heading-wrap">
+                <span class="erp-mod-cat-kicker">MODULE SUITE</span>
+                <h2 class="erp-mod-cat-title">{{ section_tag or 'Business Modules' }}</h2>
+            </div>
+        </header>
+
+        <div class="erp-mod-grid">
+            {% for card in _cards %}
+            <div class="erp-mod-card" data-reveal data-delay="{{ loop.index0 * 100 }}">
+                <div class="erp-mc-head">
+                    <div class="erp-mc-icon">
+                        {% if card.card_icon and card.card_icon.startswith('/') %}
+                        <img src="{{ card.card_icon }}" alt="icon">
+                        {% elif card.card_icon %}
+                        {{ card.card_icon }}
+                        {% else %}
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="18" height="18" rx="2" />
+                            <path d="M3 9h18M9 21V9" />
+                        </svg>
+                        {% endif %}
+                    </div>
+                    <div class="erp-mc-title">{{ card.card_title }}</div>
+                </div>
+                <div class="erp-mc-desc">{{ card.card_desc }}</div>
+
+                {% if card.card_tags %}
+                <div class="erp-mc-tags">
+                    {% for tag in card.card_tags.split(',') %}
+                    <span class="erp-mc-tag">{{ tag.strip() }}</span>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>

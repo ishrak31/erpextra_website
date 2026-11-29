@@ -1,0 +1,49 @@
+<!-- ERPEXTRA Globar Reach Web Template -->
+{% set _default_countries = [
+  { 'country_name': 'Bangladesh', 'flag': '🇧🇩', 'number_of_clients': '180' },
+  { 'country_name': 'India', 'flag': '🇮🇳', 'number_of_clients': '30' },
+  { 'country_name': 'UAE', 'flag': '🇦🇪', 'number_of_clients': '25' },
+  { 'country_name': 'Singapore', 'flag': '🇸🇬', 'number_of_clients': '10' },
+  { 'country_name': 'Malaysia', 'flag': '🇲🇾', 'number_of_clients': '8' },
+  { 'country_name': 'Nepal', 'flag': '🇳🇵', 'number_of_clients': '12' },
+  { 'country_name': 'Pakistan', 'flag': '🇵🇰', 'number_of_clients': '8' },
+  { 'country_name': 'Maldives', 'flag': '🇲🇻', 'number_of_clients': '5' },
+  { 'country_name': 'United Kingdom', 'flag': '🇬🇧', 'number_of_clients': '6' },
+  { 'country_name': 'USA', 'flag': '🇺🇸', 'number_of_clients': '4' }
+] %}
+
+{% set _countries = country if country else _default_countries %}
+
+<section class="erp-gr-section" id="erpGlobarReach">
+  <div class="erp-gr-container">
+    <div class="erp-gr-header" id="erpGrHeader">
+      <div class="erp-gr-tag">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+        {{ section_tag or 'Global Reach' }}
+      </div>
+      <h2>
+        {{ (title or 'Operating Across {count}+ Countries').replace('{count}', (number_of_countries or 12)|string) | safe }}
+      </h2>
+      <p>{{ description or 'From South Asia to the Middle East, Europe, and beyond, ERPEXTRA powers businesses on every scale.' }}</p>
+    </div>
+
+    <div class="erp-gr-grid">
+      {% for item in _countries %}
+        <div class="erp-gr-item">
+          <div class="erp-gr-flag">
+            {% if item.flag and item.flag.startswith('/') %}
+              <img src="{{ item.flag }}" alt="{{ item.country_name or 'Flag' }}">
+            {% elif item.flag %}
+              {{ item.flag }}
+            {% else %}
+              🌍
+            {% endif %}
+          </div>
+          <div class="erp-gr-country">{{ item.country_name or 'Country' }}</div>
+          <div class="erp-gr-count">+{{ item.number_of_clients or '0' }} Clients</div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+

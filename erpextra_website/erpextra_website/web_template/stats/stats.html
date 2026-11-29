@@ -1,0 +1,63 @@
+<!-- ERPEXTRA Stats Section Web Template -->
+{% set _clients_num = (clients|string|replace('+', '')|replace('%', '')) if clients else '300' %}
+{% set _industries_num = (industries|string|replace('+', '')|replace('%', '')) if industries else '15' %}
+{% set _modules_num = (modules|string|replace('+', '')|replace('%', '')) if modules else '50' %}
+{% set _uptime_num = (uptime_sla|string|replace('+', '')|replace('%', '')) if uptime_sla else '99.9' %}
+
+<section class="erp-stats-section" id="erpStats">
+    <div class="erp-stats-shell">
+        <div class="erp-stats-board">
+            <div class="erp-stats-header">
+                <div>
+                    <span class="erp-stats-overline">Operating Scale</span>
+                    <h2 class="erp-stats-title">Measured performance built for serious business growth.</h2>
+                </div>
+                <div class="erp-stats-note">
+                    ERPExtra combines enterprise control, modular depth, and dependable delivery into one operating environment.
+                </div>
+            </div>
+
+            <div class="erp-stats-grid">
+                <article class="erp-stat-card">
+                    <div class="erp-stat-value">
+                        <span class="erp-stat-counter erp-counter" data-target="{{ _clients_num }}">{{ _clients_num }}</span>
+                        <span class="erp-stat-suffix">+</span>
+                    </div>
+                    <h3 class="erp-stat-label">{{ clients_label or 'Clients' }}</h3>
+                    <p class="erp-stat-description">{{ clients_desc or 'Businesses running on ERPEXTRA across critical workflows.' }}</p>
+                    <div class="erp-stat-line"></div>
+                </article>
+
+                <article class="erp-stat-card">
+                    <div class="erp-stat-value">
+                        <span class="erp-stat-counter erp-counter" data-target="{{ _industries_num }}">{{ _industries_num }}</span>
+                        <span class="erp-stat-suffix">+</span>
+                    </div>
+                    <h3 class="erp-stat-label">{{ industries_label or 'Industries' }}</h3>
+                    <p class="erp-stat-description">{{ industries_desc or 'Operational models supported across multiple sectors and business types.' }}</p>
+                    <div class="erp-stat-line"></div>
+                </article>
+
+                <article class="erp-stat-card">
+                    <div class="erp-stat-value">
+                        <span class="erp-stat-counter erp-counter" data-target="{{ _modules_num }}">{{ _modules_num }}</span>
+                        <span class="erp-stat-suffix">+</span>
+                    </div>
+                    <h3 class="erp-stat-label">{{ modules_label or 'Modules' }}</h3>
+                    <p class="erp-stat-description">{{ modules_desc or 'Integrated capabilities designed to scale with process complexity.' }}</p>
+                    <div class="erp-stat-line"></div>
+                </article>
+
+                <article class="erp-stat-card">
+                    <div class="erp-stat-value">
+                        <span class="erp-stat-counter erp-counter" data-target="{{ _uptime_num }}" data-decimals="1">{{ _uptime_num }}</span>
+                        <span class="erp-stat-suffix">%</span>
+                    </div>
+                    <h3 class="erp-stat-label">{{ uptime_label or 'Uptime SLA' }}</h3>
+                    <p class="erp-stat-description">{{ uptime_desc or 'Reliable platform availability for business-critical execution.' }}</p>
+                    <div class="erp-stat-line"></div>
+                </article>
+            </div>
+        </div>
+    </div>
+</section>

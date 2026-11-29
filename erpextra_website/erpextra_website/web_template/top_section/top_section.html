@@ -1,0 +1,40 @@
+<!-- ERPEXTRA Top Section (Page Hero) Web Template -->
+{% from "templates/includes/erp_macros.html" import erp_pill_tag %}
+
+<section class="erp-top-section" id="erpTopSection">
+    <div class="erp-top-mesh"></div>
+    
+    <div class="erp-top-container" id="erpTopInner">
+        {% if section_tag %}
+        {{ erp_pill_tag(section_tag, 'erp-top-tag') }}
+        {% endif %}
+        
+        <h1 class="erp-top-title">
+            {{ title or 'Everything Your Business Needs, On One Platform' }}
+        </h1>
+        
+        {% if description %}
+        <p class="erp-top-desc">
+            {{ description }}
+        </p>
+        {% endif %}
+
+        {% set _show_btns = show_buttons if show_buttons is defined else (not hide_buttons) %}
+        {% if _show_btns %}
+        <div class="erp-top-actions">
+            {% if primary_button_text %}
+            <a href="{{ primary_button_link or '#' }}" class="erp-top-btn erp-top-btn-primary">
+                {{ primary_button_text }}
+            </a>
+            {% endif %}
+            
+            {% if secondary_button_text %}
+            <a href="{{ secondary_button_link or '#' }}" class="erp-top-btn erp-top-btn-secondary">
+                {{ secondary_button_text }}
+            </a>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+</section>
+

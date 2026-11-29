@@ -1,0 +1,74 @@
+[
+ {
+  "doctype": "ERPEXTRA Industry Group",
+  "name": "manufacturing",
+  "slug": "manufacturing",
+  "title": "Manufacturing",
+  "tone": "forest",
+  "description": "Discrete and process production with costing, BOMs and shop-floor tracking.",
+  "sort_order": 10
+ },
+ {
+  "doctype": "ERPEXTRA Industry Group",
+  "name": "distribution-trade",
+  "slug": "distribution-trade",
+  "title": "Distribution & Trade",
+  "tone": "teal",
+  "description": "Buying, stocking and moving goods across depots, routes and borders.",
+  "sort_order": 20
+ },
+ {
+  "doctype": "ERPEXTRA Industry Group",
+  "name": "retail-commerce",
+  "slug": "retail-commerce",
+  "title": "Retail & Commerce",
+  "tone": "ocean",
+  "description": "Multi-outlet selling with POS, replenishment and online orders.",
+  "sort_order": 30
+ },
+ {
+  "doctype": "ERPEXTRA Industry Group",
+  "name": "construction-real-estate",
+  "slug": "construction-real-estate",
+  "title": "Construction & Real Estate",
+  "tone": "clay",
+  "description": "Projects, sites, units and leases with budget control.",
+  "sort_order": 40
+ },
+ {
+  "doctype": "ERPEXTRA Industry Group",
+  "name": "healthcare",
+  "slug": "healthcare",
+  "title": "Healthcare",
+  "tone": "plum",
+  "description": "Patient billing, pharmacy and clinical stores on one ledger.",
+  "sort_order": 50
+ },
+ {
+  "doctype": "ERPEXTRA Industry Group",
+  "name": "hospitality-food-service",
+  "slug": "hospitality-food-service",
+  "title": "Hospitality & Food Service",
+  "tone": "amber",
+  "description": "Outlets, kitchens and guest billing with food-cost control.",
+  "sort_order": 60
+ },
+ {
+  "doctype": "ERPEXTRA Industry Group",
+  "name": "services",
+  "slug": "services",
+  "title": "Services",
+  "tone": "slate",
+  "description": "Projects, people and contracts for service businesses.",
+  "sort_order": 70
+ },
+ {
+  "doctype": "ERPEXTRA Industry Group",
+  "name": "agro-energy-public",
+  "slug": "agro-energy-public",
+  "title": "Agro, Energy & Public",
+  "tone": "olive",
+  "description": "Agriculture, energy projects, nonprofits and institutions.",
+  "sort_order": 80
+ }
+]

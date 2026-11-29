@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="48" viewBox="0 0 220 48" fill="none">
+  <g transform="translate(2 8.5) scale(0.79)">
+    <path d="M2 0H46V16H38.7V9.7H28.3V17.5H20.3V9.7H10.5V15H2V0Z" fill="#FFFFFF" />
+    <path d="M2 13.4L24 18.2L46 14.5V23.8L31.4 26.2L46 28.4V37.9L24 34.1L2 38.9V29.3L18.2 26.2L2 23.1V13.4Z" fill="#00E5A0" />
+  </g>
+  <text x="50" y="31.5" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif" font-size="22" letter-spacing="-0.55">
+    <tspan font-weight="700" fill="#FFFFFF">ERP</tspan><tspan font-weight="600" fill="#00E5A0">EXTRA</tspan>
+  </text>
+</svg>

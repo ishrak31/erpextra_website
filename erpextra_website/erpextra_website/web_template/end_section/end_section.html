@@ -1,0 +1,27 @@
+<!-- ERPEXTRA End Section (Final CTA) Web Template -->
+
+<section class="erp-end-section" id="erpEndSection">
+    <div class="erp-end-mesh-1"></div>
+    <div class="erp-end-mesh-2"></div>
+    
+    <div class="erp-end-container" id="erpEndInner">
+        <h2 class="erp-end-title">{{ title or 'Ready to Begin?' }}</h2>
+        
+        <p class="erp-end-desc">
+            {{ description or "Every successful ERPEXTRA implementation starts with a conversation. Tell us about your business and we'll show you exactly how we'll take you to go-live." }}
+        </p>
+
+        {% if not hide_buttons %}
+        <div class="erp-end-actions">
+            <a href="{{ primary_button_link or '#' }}" class="erp-end-btn erp-end-primary">
+                {{ primary_text or 'Schedule a Discovery Call' }}
+            </a>
+            
+            <a href="{{ secondary_button_link or '#' }}" class="erp-end-btn erp-end-secondary">
+                {{ secondary_button_text or 'See Client Stories' }} →
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+

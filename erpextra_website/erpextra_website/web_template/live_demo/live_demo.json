@@ -1,0 +1,106 @@
+{
+ "__islocal": true,
+ "__unsaved": 1,
+ "creation": "2026-04-08 18:11:45.902517",
+ "docstatus": 0,
+ "doctype": "Web Template",
+ "fields": [
+  {
+   "__islocal": 1,
+   "__unsaved": 1,
+   "fieldname": "section_title",
+   "fieldtype": "Data",
+   "label": "Section Title",
+   "reqd": 0
+  },
+  {
+   "__islocal": 1,
+   "__unsaved": 1,
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "reqd": 0
+  },
+  {
+   "__islocal": 1,
+   "__unsaved": 1,
+   "fieldname": "description",
+   "fieldtype": "Data",
+   "label": "Description",
+   "reqd": 0
+  },
+  {
+   "__islocal": 1,
+   "__unsaved": 1,
+   "fieldname": "demo_slot_card_title",
+   "fieldtype": "Data",
+   "label": "Demo Slot Card Title",
+   "reqd": 0
+  },
+  {
+   "__islocal": 1,
+   "__unsaved": 1,
+   "fieldname": "demo_slot_card_desc",
+   "fieldtype": "Small Text",
+   "label": "Demo Slot Card Description",
+   "reqd": 0
+  },
+  {
+   "__islocal": 1,
+   "__unsaved": 1,
+   "fieldname": "from_slot",
+   "fieldtype": "Data",
+   "label": "Available Slot From",
+   "reqd": 0
+  },
+  {
+   "__islocal": 1,
+   "__unsaved": 1,
+   "fieldname": "to_slot",
+   "fieldtype": "Data",
+   "label": "Available Slot To",
+   "reqd": 0
+  },
+  {
+   "__islocal": 1,
+   "__unsaved": 1,
+   "fieldname": "demo_slot_card_icon",
+   "fieldtype": "Attach Image",
+   "label": "Demo Slot Card Icon",
+   "reqd": 0
+  },
+  {
+   "__islocal": 1,
+   "__unsaved": 1,
+   "fieldname": "Key Points",
+   "fieldtype": "Table Break",
+   "label": "Key Points",
+   "reqd": 0
+  },
+  {
+   "__islocal": 1,
+   "__unsaved": 1,
+   "fieldname": "key_point_title",
+   "fieldtype": "Data",
+   "label": "Key Point Title",
+   "reqd": 0
+  },
+  {
+   "__islocal": 1,
+   "__unsaved": 1,
+   "fieldname": "key_point_desc",
+   "fieldtype": "Small Text",
+   "label": "Key Point Description",
+   "reqd": 0
+  }
+ ],
+ "idx": 0,
+ "modified": "2026-04-08 18:11:45.902517",
+ "modified_by": "Administrator",
+ "module": "Erpextra Website",
+ "name": "Live Demo",
+ "owner": "Administrator",
+ "standard": 1,
+ "template": "",
+ "type": "Section"
+}

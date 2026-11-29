@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none">
+  <g transform="translate(0 4.5)">
+    <path d="M2 0H46V16H38.7V9.7H28.3V17.5H20.3V9.7H10.5V15H2V0Z" fill="currentColor" />
+    <path d="M2 13.4L24 18.2L46 14.5V23.8L31.4 26.2L46 28.4V37.9L24 34.1L2 38.9V29.3L18.2 26.2L2 23.1V13.4Z" fill="#00E5A0" />
+  </g>
+</svg>

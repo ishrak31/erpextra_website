@@ -1,0 +1,124 @@
+<!-- ERPEXTRA Partners List Web Template -->
+{% set _default_cards = [
+{ 'partner_type': 'Gold Partner', 'partner_name': 'SynergyX Technologies', 'partner_desc': 'ERP Implementation · Digital
+Transformation', 'partner_logo': 'SX', 'partner_location': 'Dhaka, Bangladesh' },
+{ 'partner_type': 'Gold Partner', 'partner_name': 'TechCore Consulting', 'partner_desc': 'Enterprise Systems · Process
+Optimization', 'partner_logo': 'TC', 'partner_location': 'Mumbai, India' },
+{ 'partner_type': 'Gold Partner', 'partner_name': 'Argon Solutions FZCO', 'partner_desc': 'ERP Deployment ·
+Manufacturing Solutions', 'partner_logo': 'AS', 'partner_location': 'Dubai, UAE' },
+{ 'partner_type': 'Gold Partner', 'partner_name': 'InnoVenture Sdn Bhd', 'partner_desc': 'Retail & Distribution ERP',
+'partner_logo': 'IV', 'partner_location': 'Kuala Lumpur, Malaysia' },
+
+{ 'partner_type': 'Silver Partner', 'partner_name': 'NexSolve IT', 'partner_desc': 'Healthcare & Hospital ERP',
+'partner_logo': 'NS', 'partner_location': 'Chittagong, Bangladesh' },
+{ 'partner_type': 'Silver Partner', 'partner_name': 'BridgeIT Solutions', 'partner_desc': 'SME & Mid-Market ERP',
+'partner_logo': 'BI', 'partner_location': 'Colombo, Sri Lanka' },
+{ 'partner_type': 'Silver Partner', 'partner_name': 'DataEvolve Systems', 'partner_desc': 'Analytics & Reporting
+Integration', 'partner_logo': 'DE', 'partner_location': 'Singapore' },
+{ 'partner_type': 'Silver Partner', 'partner_name': 'CloudFirst Technologies', 'partner_desc': 'Cloud Migration ·
+Infrastructure', 'partner_logo': 'CF', 'partner_location': 'Kathmandu, Nepal' },
+{ 'partner_type': 'Silver Partner', 'partner_name': 'QualDev Pakistan', 'partner_desc': 'Manufacturing & Textile ERP',
+'partner_logo': 'QD', 'partner_location': 'Lahore, Pakistan' },
+{ 'partner_type': 'Silver Partner', 'partner_name': 'OmniBuilt Digitals', 'partner_desc': 'Real Estate & Construction
+ERP', 'partner_logo': 'OB', 'partner_location': 'Dhaka, Bangladesh' },
+
+{ 'partner_type': 'Regional Partner', 'partner_name': 'RetailAxis BD', 'partner_desc': 'Retail & POS Specialist',
+'partner_logo': 'RA', 'partner_location': 'Sylhet, Bangladesh' },
+{ 'partner_type': 'Regional Partner', 'partner_name': 'AgroDigital Solutions', 'partner_desc': 'Agro & Food Processing',
+'partner_logo': 'AG', 'partner_location': 'Rajshahi, Bangladesh' },
+{ 'partner_type': 'Regional Partner', 'partner_name': 'MedaERP Iraq', 'partner_desc': 'Healthcare Systems',
+'partner_logo': 'ME', 'partner_location': 'Baghdad, Iraq' },
+{ 'partner_type': 'Regional Partner', 'partner_name': 'VietNet ERP', 'partner_desc': 'Manufacturing & Export',
+'partner_logo': 'VN', 'partner_location': 'Ho Chi Minh City, Vietnam' },
+{ 'partner_type': 'Regional Partner', 'partner_name': 'HospTech ME', 'partner_desc': 'Hospitality & Tourism ERP',
+'partner_logo': 'HO', 'partner_location': 'Muscat, Oman' },
+{ 'partner_type': 'Regional Partner', 'partner_name': 'UniKey Systems', 'partner_desc': 'Education & Services ERP',
+'partner_logo': 'UK', 'partner_location': 'London, UK' }
+] %}
+
+{% set _cards = card if card else _default_cards %}
+{% set _partner_types = ['Gold Partner', 'Silver Partner', 'Regional Partner'] %}
+{% set _section_type = (partner_type or '')|replace(' Partners', ' Partner') %}
+{% set _cards_have_types = _cards | selectattr('partner_type') | list | length > 0 %}
+
+<section class="erp-pl-section" id="erpPartnersList">
+  <div class="erp-pl-container">
+    {% for type_name in _partner_types %}
+      {% if _cards_have_types %}
+        {% set _group = _cards | selectattr('partner_type', 'equalto', type_name) | list %}
+      {% elif _section_type and type_name == _section_type %}
+        {% set _group = _cards %}
+      {% else %}
+        {% set _group = [] %}
+      {% endif %}
+
+      {% if _group %}
+        {% set _variant = 'regional' %}
+        {% if type_name == 'Gold Partner' %}
+        {% set _variant = 'gold' %}
+        {% elif type_name == 'Silver Partner' %}
+        {% set _variant = 'silver' %}
+        {% endif %}
+
+        <div class="erp-pl-group">
+            <div class="erp-pl-group-title">
+                <span class="erp-pl-badge {{ _variant }}">
+                    {% if _variant == 'gold' or _variant == 'silver' %}
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                        <polygon
+                            points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+                        </polygon>
+                    </svg>
+                    {% else %}
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="2" y1="12" x2="22" y2="12"></line>
+                        <path
+                            d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z">
+                        </path>
+                    </svg>
+                    {% endif %}
+                    {{ type_name.replace('Partner', 'Partners') }}
+                </span>
+            </div>
+
+            <div class="erp-pl-grid">
+                {% for item in _group %}
+                {% set _partner_name = item.partner_name or 'Partner Name' %}
+                {% set _name_parts = _partner_name.split() %}
+                {% set _initials = ((_name_parts[0][0] if _name_parts and _name_parts[0] else 'P') ~ (_name_parts[1][0]
+                if _name_parts|length > 1 and _name_parts[1] else 'A'))|upper %}
+                <div class="erp-pl-card {{ _variant }}">
+                    <div class="erp-pl-dot {{ _variant }}"></div>
+                    <div class="erp-pl-logo {{ _variant }}">
+                        {% if item.partner_logo and item.partner_logo.startswith('/') %}
+                        <img src="{{ item.partner_logo }}" alt="{{ _partner_name }}">
+                        {% elif item.partner_logo %}
+                        {{ item.partner_logo }}
+                        {% else %}
+                        {{ _initials }}
+                        {% endif %}
+                    </div>
+                    <div class="erp-pl-info">
+                        <div class="erp-pl-name">{{ _partner_name }}</div>
+                        <div class="erp-pl-spec">{{ item.partner_desc or 'Partner specialization' }}</div>
+                        {% if item.partner_location %}
+                        <div class="erp-pl-loc">
+                            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                            {{ item.partner_location }}
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+        {% endfor %}
+    </div>
+</section>
+

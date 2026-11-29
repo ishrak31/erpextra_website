@@ -1,0 +1,56 @@
+<!-- ERPEXTRA Platform Cards Web Template -->
+{% set _icons = [
+  '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>',
+  '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>',
+  '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>',
+  '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+  '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>',
+  '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>'
+] %}
+
+{% set _default_plat_cards = [
+  { 'title_icon': '', 'Title': 'Custom Print Formats', 'desc': 'Design any document — invoice, quotation, PO, payslip — with a drag-and-drop visual builder. Use conditional logic, dynamic fields, and your brand identity. No developer required.' },
+  { 'title_icon': '', 'Title': 'Drag-and-Drop Report Designer', 'desc': 'Build complex reports with custom grouping, subtotals, pivot tables, and embedded charts. Export to Excel, PDF, or share a live link.' },
+  { 'title_icon': '', 'Title': 'Custom Dashboards', 'desc': 'Every role sees what matters. Drag KPI widgets, charts, and data tables onto a personal or shared dashboard. Real-time refresh keeps numbers current.' },
+  { 'title_icon': '', 'Title': 'Granular Authorization', 'desc': 'Role-based access at the field level. Control who can read, write, export, or delete — per module, per document type, per field. Build custom roles that mirror your org chart.' },
+  { 'title_icon': '', 'Title': 'Form Builder & Custom Fields', 'desc': 'Add new fields to any form — text, number, date, link, table, attachment. Create entirely new document types without touching the codebase.' },
+  { 'title_icon': '', 'Title': 'Saved & Shared Filters', 'desc': 'Build complex, multi-condition filters on any list view and save them with a name. Share your filters with your team for consistent, repeatable data views.' }
+] %}
+
+{% set _plat_cards = platform_card_section_one if platform_card_section_one else _default_plat_cards %}
+
+<section class="erp-pc-section" id="erpPlatformCards">
+  <div class="erp-pc-container">
+    <div class="erp-pc-header">
+      {% if section_icon %}
+      <div class="erp-pc-h-icon">
+        <img src="{{ section_icon }}" alt="Section Icon" style="width: 20px; height: 20px; object-fit: contain;">
+      </div>
+      {% else %}
+      <div class="erp-pc-h-icon">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L6.832 19.82a4.5 4.5 0 01-1.89 1.13l-2.685.8.8-2.685a4.5 4.5 0 011.13-1.89l12.675-12.674z" /></svg>
+      </div>
+      {% endif %}
+      <h2>{{ section_title or 'Customization & Flexibility' }}</h2>
+    </div>
+
+    <div class="erp-pc-grid">
+      {% for card in _plat_cards %}
+        <div class="erp-pc-card">
+          <div class="erp-pc-icon-box">
+            {% if card.title_icon and card.title_icon.startswith('/') %}
+              <img src="{{ card.title_icon }}" alt="Icon">
+            {% else %}
+              {{ _icons[loop.index0 % (_icons|length)] | safe }}
+            {% endif %}
+          </div>
+          <div class="erp-pc-content">
+            <h3>{{ card.Title or card.title }}</h3>
+            <p>{{ card.desc }}</p>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+

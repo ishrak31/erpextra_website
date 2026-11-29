@@ -1,0 +1,115 @@
+{
+ "__islocal": true,
+ "__unsaved": 1,
+ "creation": "2026-04-08 17:38:10.008157",
+ "docstatus": 0,
+ "doctype": "Web Template",
+ "fields": [
+  {
+   "__islocal": 1,
+   "__unsaved": 1,
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "label": "Email",
+   "reqd": 0
+  },
+  {
+   "__islocal": 1,
+   "__unsaved": 1,
+   "fieldname": "phone_or_whatsapp",
+   "fieldtype": "Data",
+   "label": "Phone or Whatsapp",
+   "reqd": 0
+  },
+  {
+   "__islocal": 1,
+   "__unsaved": 1,
+   "fieldname": "live_chat_link",
+   "fieldtype": "Data",
+   "label": "Live Chat Link",
+   "reqd": 0
+  },
+  {
+   "__islocal": 1,
+   "__unsaved": 1,
+   "fieldname": "partner_inquiries",
+   "fieldtype": "Data",
+   "label": "Partner Inquiries",
+   "reqd": 0
+  },
+  {
+   "__islocal": 1,
+   "__unsaved": 1,
+   "fieldname": "contact_card",
+   "fieldtype": "Table Break",
+   "label": "Contact Card",
+   "reqd": 0
+  },
+  {
+   "__islocal": 1,
+   "__unsaved": 1,
+   "fieldname": "query_type",
+   "fieldtype": "Select",
+   "label": "Query Type",
+   "options": "\nGeneral Inquiry\nRequest Demo\nSupport",
+   "reqd": 0
+  },
+  {
+   "__islocal": 1,
+   "__unsaved": 1,
+   "fieldname": "first_name",
+   "fieldtype": "Data",
+   "label": "First Name",
+   "reqd": 0
+  },
+  {
+   "__islocal": 1,
+   "__unsaved": 1,
+   "fieldname": "last_name",
+   "fieldtype": "Data",
+   "label": "Last Name",
+   "reqd": 0
+  },
+  {
+   "__islocal": 1,
+   "__unsaved": 1,
+   "fieldname": "work_email",
+   "fieldtype": "Data",
+   "label": "Work Email",
+   "reqd": 0
+  },
+  {
+   "__islocal": 1,
+   "__unsaved": 1,
+   "fieldname": "company",
+   "fieldtype": "Data",
+   "label": "Company",
+   "reqd": 0
+  },
+  {
+   "__islocal": 1,
+   "__unsaved": 1,
+   "fieldname": "subject",
+   "fieldtype": "Small Text",
+   "label": "Subject",
+   "reqd": 0
+  },
+  {
+   "__islocal": 1,
+   "__unsaved": 1,
+   "fieldname": "message",
+   "fieldtype": "Small Text",
+   "label": "Message",
+   "reqd": 0
+  }
+ ],
+ "idx": 0,
+ "modified": "2026-04-08 17:38:10.008157",
+ "modified_by": "Administrator",
+ "module": "Erpextra Website",
+ "name": "Get in Touch",
+ "owner": "Administrator",
+ "standard": 1,
+ "template": "",
+ "type": "Section"
+}

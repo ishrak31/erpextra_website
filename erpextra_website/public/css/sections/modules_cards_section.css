@@ -1,0 +1,200 @@
+/* ── modules_cards_section ─────────────────────────────────────────────── */
+.erp-mod-cat-wrapper {
+        margin-bottom: 60px;
+    }
+
+    .erp-mod-cat-header {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 24px;
+        margin-bottom: 28px;
+        padding: 0 0 18px;
+        border-bottom: 1px solid var(--erp-border);
+        position: relative;
+    }
+
+    .erp-mod-cat-header::after {
+        content: '';
+        position: absolute;
+        bottom: -1px;
+        left: 0;
+        width: 76px;
+        height: 2px;
+        background: var(--erp-accent-grad);
+        box-shadow: 0 0 16px var(--erp-accent-glow);
+    }
+
+    .erp-mod-cat-heading-wrap {
+        min-width: 0;
+    }
+
+    .erp-mod-cat-kicker {
+        display: block;
+        margin-bottom: 8px;
+        color: var(--erp-accent-2);
+        font-size: 0.68rem;
+        font-weight: 800;
+        letter-spacing: 0.18em;
+        line-height: 1;
+    }
+
+    .erp-mod-cat-title {
+        margin: 0;
+        color: var(--erp-text);
+        font-family: var(--erp-font-display);
+        font-size: clamp(1.45rem, 2.4vw, 2rem);
+        font-weight: 750;
+        letter-spacing: -0.045em;
+        line-height: 1.12;
+    }
+
+    .erp-mod-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+    }
+
+    .erp-mod-card {
+        background: var(--erp-card);
+        border: 1px solid var(--erp-border);
+        border-radius: 12px;
+        padding: 36px;
+        transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .erp-mod-card::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: var(--erp-accent);
+        opacity: 0;
+        transition: opacity 0.4s ease;
+        z-index: 0;
+    }
+
+    .erp-mod-card:hover {
+        border-color: var(--erp-accent);
+        transform: translateY(-5px);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    .erp-mod-card:hover::before {
+        opacity: 0.02;
+    }
+
+    .erp-mod-card > * {
+        position: relative;
+        z-index: 1;
+    }
+
+    .erp-mc-head {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 18px;
+    }
+
+    .erp-mc-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        background: var(--erp-surface);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--erp-accent);
+        flex-shrink: 0;
+        font-size: 1.2rem;
+        border: 1px solid var(--erp-border);
+        transition: all 0.3s ease;
+    }
+
+    .erp-mod-card:hover .erp-mc-icon {
+        border-color: var(--erp-accent);
+        color: var(--erp-accent);
+    }
+
+    .erp-mc-icon img {
+        max-width: 24px;
+        max-height: 24px;
+        object-fit: contain;
+    }
+    [data-erp-theme="light"] .erp-mc-icon img {
+        filter: brightness(0.5) contrast(1.2);
+    }
+    [data-erp-theme="dark"] .erp-mc-icon img {
+        filter: brightness(1.1);
+    }
+
+    .erp-mc-icon svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .erp-mc-title {
+        
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: var(--erp-text);
+        line-height: 1.2;
+    }
+
+    .erp-mc-desc {
+        font-size: 0.95rem;
+        color: var(--erp-text-soft);
+        line-height: 1.6;
+        margin-bottom: 24px;
+        flex-grow: 1;
+    }
+
+    .erp-mc-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: auto;
+    }
+
+    .erp-mc-tag {
+        font-size: 0.7rem;
+        font-weight: 700;
+        color: var(--erp-text-soft);
+        background: var(--erp-surface);
+        border: 1px solid var(--erp-border);
+        padding: 4px 14px;
+        border-radius: 100px;
+        text-transform: uppercase;
+        letter-spacing: 0.02em;
+        transition: all 0.3s ease;
+    }
+
+    .erp-mod-card:hover .erp-mc-tag {
+        border-color: var(--erp-strong);
+        color: var(--erp-text);
+    }
+
+    @media (max-width: 1024px) {
+        .erp-mod-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 768px) {
+        .erp-mod-cat-wrapper { margin-bottom: 40px; }
+    }
+
+    @media (max-width: 640px) {
+        .erp-mod-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+        .erp-mod-cat-header { align-items: flex-start; gap: 12px; margin-bottom: 20px; padding-bottom: 14px; }
+        .erp-mod-cat-kicker { font-size: 0.6rem; margin-bottom: 7px; }
+        .erp-mod-cat-title { font-size: clamp(1.2rem, 5vw, 1.55rem); }
+        .erp-mod-card { padding: 18px 16px; border-radius: 12px; }
+        .erp-mc-head { flex-direction: column; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
+        .erp-mc-icon { width: 36px; height: 36px; border-radius: 8px; font-size: 1rem; }
+        .erp-mc-title { font-size: 0.95rem; line-height: 1.3; }
+        .erp-mc-desc { font-size: 0.75rem; line-height: 1.4; margin-bottom: 16px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+        .erp-mc-tag { font-size: 0.6rem; padding: 2px 8px; border-radius: 6px; }
+    }

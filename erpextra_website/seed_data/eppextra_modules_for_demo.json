@@ -1,0 +1,122 @@
+[
+ {
+  "doctype": "EPPEXTRA Modules for Demo",
+  "implementation_cost": 1600,
+  "implementation_duration": 21,
+  "module_name": "Finance & Accounting",
+  "module_price": 4800,
+  "module_type": "Core Module",
+  "name": "Finance & Accounting",
+  "pricing_currency": "USD"
+ },
+ {
+  "doctype": "EPPEXTRA Modules for Demo",
+  "implementation_cost": 1200,
+  "implementation_duration": 14,
+  "module_name": "HR & Payroll",
+  "module_price": 3600,
+  "module_type": "Core Module",
+  "name": "HR & Payroll",
+  "pricing_currency": "USD"
+ },
+ {
+  "doctype": "EPPEXTRA Modules for Demo",
+  "implementation_cost": 1100,
+  "implementation_duration": 14,
+  "module_name": "Inventory Management",
+  "module_price": 3200,
+  "module_type": "Core Module",
+  "name": "Inventory Management",
+  "pricing_currency": "USD"
+ },
+ {
+  "doctype": "EPPEXTRA Modules for Demo",
+  "implementation_cost": 900,
+  "implementation_duration": 10,
+  "module_name": "Sales & CRM",
+  "module_price": 2800,
+  "module_type": "Core Module",
+  "name": "Sales & CRM",
+  "pricing_currency": "USD"
+ },
+ {
+  "doctype": "EPPEXTRA Modules for Demo",
+  "implementation_cost": 800,
+  "implementation_duration": 10,
+  "module_name": "Purchase Management",
+  "module_price": 2400,
+  "module_type": "Core Module",
+  "name": "Purchase Management",
+  "pricing_currency": "USD"
+ },
+ {
+  "doctype": "EPPEXTRA Modules for Demo",
+  "implementation_cost": 2200,
+  "implementation_duration": 28,
+  "module_name": "Manufacturing",
+  "module_price": 5600,
+  "module_type": "Operational",
+  "name": "Manufacturing",
+  "pricing_currency": "USD"
+ },
+ {
+  "doctype": "EPPEXTRA Modules for Demo",
+  "implementation_cost": 900,
+  "implementation_duration": 14,
+  "module_name": "Project Management",
+  "module_price": 2600,
+  "module_type": "Operational",
+  "name": "Project Management",
+  "pricing_currency": "USD"
+ },
+ {
+  "doctype": "EPPEXTRA Modules for Demo",
+  "implementation_cost": 1500,
+  "implementation_duration": 21,
+  "module_name": "Supply Chain",
+  "module_price": 4000,
+  "module_type": "Operational",
+  "name": "Supply Chain",
+  "pricing_currency": "USD"
+ },
+ {
+  "doctype": "EPPEXTRA Modules for Demo",
+  "implementation_cost": 600,
+  "implementation_duration": 7,
+  "module_name": "Asset Management",
+  "module_price": 1800,
+  "module_type": "Operational",
+  "name": "Asset Management",
+  "pricing_currency": "USD"
+ },
+ {
+  "doctype": "EPPEXTRA Modules for Demo",
+  "implementation_cost": 1100,
+  "implementation_duration": 14,
+  "module_name": "POS & Retail",
+  "module_price": 3000,
+  "module_type": "Industry",
+  "name": "POS & Retail",
+  "pricing_currency": "USD"
+ },
+ {
+  "doctype": "EPPEXTRA Modules for Demo",
+  "implementation_cost": 1800,
+  "implementation_duration": 21,
+  "module_name": "Healthcare",
+  "module_price": 4500,
+  "module_type": "Industry",
+  "name": "Healthcare",
+  "pricing_currency": "USD"
+ },
+ {
+  "doctype": "EPPEXTRA Modules for Demo",
+  "implementation_cost": 1000,
+  "implementation_duration": 14,
+  "module_name": "Real Estate",
+  "module_price": 2700,
+  "module_type": "Industry",
+  "name": "Real Estate",
+  "pricing_currency": "USD"
+ }
+]

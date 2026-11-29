@@ -1,0 +1,377 @@
+/* ==========================================================================
+   ERPExtra Admin Panel — Operational Design Tokens & Base Styles
+   Surface mode: Operate (dense, quiet, crisp 1px borders, tabular numerals)
+   Inherits light/dark semantic tokens from src/style.css
+   ========================================================================== */
+
+.adm-shell {
+  --adm-sidebar-w: 236px;
+  --adm-sidebar-collapsed-w: 64px;
+  --adm-topbar-h: 52px;
+  --adm-bg: var(--erp-bg-alt);
+  --adm-surface: var(--erp-surface);
+  --adm-surface-subtle: var(--erp-bg-alt);
+  --adm-border: var(--erp-border);
+  --adm-border-strong: var(--erp-border-2);
+  --adm-ink: var(--erp-text);
+  --adm-ink-soft: var(--erp-text-soft);
+  --adm-ink-faint: var(--erp-text-faint);
+  --adm-accent: var(--erp-accent);
+  --adm-accent-hover: var(--erp-accent-hover);
+  --adm-on-accent: var(--erp-on-accent);
+  --adm-accent-subtle: var(--erp-tag-bg);
+  --adm-accent-border: var(--erp-tag-border);
+  --adm-radius: 6px;
+  --adm-radius-lg: 8px;
+
+  display: grid;
+  grid-template-columns: var(--adm-sidebar-w) minmax(0, 1fr);
+  min-height: 100dvh;
+  background: var(--adm-bg);
+  color: var(--adm-ink);
+  font-family: var(--erp-font-body);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.adm-shell.is-collapsed {
+  grid-template-columns: var(--adm-sidebar-collapsed-w) minmax(0, 1fr);
+}
+
+.adm-num {
+  font-variant-numeric: tabular-nums;
+}
+
+.adm-mono {
+  font-family: var(--erp-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Visually hidden utility (accessible to screen readers) */
+.adm-sr-only:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Native <dialog> modal scroll containment (MANDATORY per modern-web-guidance/dialog) */
+dialog.adm-dialog:modal,
+dialog.adm-drawer:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.adm-dialog::backdrop,
+dialog.adm-drawer::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(12, 18, 22, 0.45);
+}
+
+/* Buttons */
+.adm-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--adm-border-strong);
+  border-radius: var(--adm-radius);
+  background: var(--adm-surface);
+  color: var(--adm-ink);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 120ms ease-out,
+    border-color 120ms ease-out,
+    color 120ms ease-out;
+}
+
+.adm-btn:hover:not(:disabled) {
+  background: var(--erp-surface-2);
+  border-color: var(--erp-strong);
+}
+
+.adm-btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.adm-btn--primary {
+  border-color: var(--adm-accent);
+  background: var(--adm-accent);
+  color: var(--adm-on-accent);
+}
+
+.adm-btn--primary:hover:not(:disabled) {
+  border-color: var(--adm-accent-hover);
+  background: var(--adm-accent-hover);
+}
+
+.adm-btn--danger {
+  border-color: var(--erp-error);
+  background: var(--erp-error);
+  color: #ffffff;
+}
+
+.adm-btn--danger:hover:not(:disabled) {
+  filter: brightness(0.92);
+}
+
+.adm-btn--danger-ghost {
+  border-color: transparent;
+  background: transparent;
+  color: var(--erp-error);
+}
+
+.adm-btn--danger-ghost:hover:not(:disabled) {
+  border-color: var(--erp-error);
+  background: var(--erp-error-bg);
+}
+
+.adm-btn--ghost {
+  border-color: transparent;
+  background: transparent;
+  color: var(--adm-ink-soft);
+}
+
+.adm-btn--ghost:hover:not(:disabled) {
+  background: var(--erp-surface-2);
+  border-color: transparent;
+  color: var(--adm-ink);
+}
+
+.adm-btn--sm {
+  min-height: 28px;
+  padding: 0 9px;
+  font-size: 12.5px;
+}
+
+.adm-btn--icon {
+  width: 32px;
+  padding: 0;
+}
+
+/* Badges / Status pills */
+.adm-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border: 1px solid var(--adm-border);
+  border-radius: 4px;
+  background: var(--adm-surface-subtle);
+  color: var(--adm-ink-soft);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.adm-badge--success {
+  border-color: transparent;
+  background: var(--erp-success-bg);
+  color: var(--erp-success);
+}
+
+.adm-badge--warning {
+  border-color: transparent;
+  background: var(--erp-warning-bg);
+  color: var(--erp-warning);
+}
+
+.adm-badge--error {
+  border-color: transparent;
+  background: var(--erp-error-bg);
+  color: var(--erp-error);
+}
+
+.adm-badge--accent {
+  border-color: var(--adm-accent-border);
+  background: var(--adm-accent-subtle);
+  color: var(--erp-accent-2);
+}
+
+/* Inputs & validation (using :user-invalid with fallback class) */
+.adm-input,
+.adm-select,
+.adm-textarea {
+  width: 100%;
+  min-height: 34px;
+  padding: 6px 10px;
+  border: 1px solid var(--adm-border-strong);
+  border-radius: var(--adm-radius);
+  background: var(--adm-surface);
+  color: var(--adm-ink);
+  font-size: 13.5px;
+  line-height: 1.4;
+  transition: border-color 120ms ease-out;
+}
+
+.adm-textarea {
+  min-height: 84px;
+  resize: vertical;
+}
+
+.adm-input:focus,
+.adm-select:focus,
+.adm-textarea:focus {
+  outline: none;
+  border-color: var(--erp-accent-2);
+  box-shadow: 0 0 0 2px var(--erp-input-focus-ring);
+}
+
+.adm-input:is(:user-invalid, .adm-is-invalid),
+.adm-select:is(:user-invalid, .adm-is-invalid),
+.adm-textarea:is(:user-invalid, .adm-is-invalid) {
+  border-color: var(--erp-error);
+  background: var(--erp-error-bg);
+}
+
+/* Panels & Page layout */
+.adm-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px 24px 36px;
+  max-width: 1440px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.adm-page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.adm-page-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--adm-ink);
+  letter-spacing: -0.015em;
+}
+
+.adm-page-subtitle {
+  margin: 3px 0 0;
+  font-size: 13px;
+  color: var(--adm-ink-soft);
+}
+
+.adm-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.adm-panel {
+  border: 1px solid var(--adm-border);
+  border-radius: var(--adm-radius-lg);
+  background: var(--adm-surface);
+}
+
+.adm-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--adm-border);
+}
+
+.adm-panel-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--adm-ink);
+}
+
+.adm-panel-body {
+  padding: 16px;
+}
+
+.adm-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--adm-border);
+}
+
+.adm-toolbar-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.adm-tabs {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  border-bottom: 1px solid var(--adm-border);
+}
+
+.adm-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--adm-ink-soft);
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.adm-tab:hover {
+  color: var(--adm-ink);
+}
+
+.adm-tab[aria-selected='true'],
+.adm-tab.is-active {
+  border-bottom-color: var(--erp-accent-2);
+  color: var(--adm-ink);
+  font-weight: 600;
+}
+
+/* Responsive shell breakpoint */
+@media (max-width: 960px) {
+  .adm-shell,
+  .adm-shell.is-collapsed {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .adm-page {
+    padding: 16px 14px 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .adm-btn,
+  .adm-input,
+  .adm-select,
+  .adm-textarea {
+    transition: none;
+  }
+}

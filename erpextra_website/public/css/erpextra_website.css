@@ -1,0 +1,15 @@
+/* ERPEXTRA Website — global stylesheet (tokens & components loaded via hooks) */
+
+/* Prevent Frappe/Bootstrap from overriding ERPExtra web template typography */
+.erp-enterprise-banner h1,
+.erp-enterprise-banner h2,
+.erp-enterprise-banner h3,
+.erp-enterprise-banner p {
+	margin-top: 0;
+}
+
+html,
+body {
+	overflow-x: hidden;
+	width: 100%;
+}

@@ -1,0 +1,54 @@
+{
+ "actions": [],
+ "creation": "2026-11-27 01:30:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "kpi_label",
+  "sample_value",
+  "unit",
+  "description"
+ ],
+ "fields": [
+  {
+   "fieldname": "kpi_label",
+   "fieldtype": "Data",
+   "label": "KPI",
+   "reqd": 1,
+   "in_list_view": 1,
+   "length": 80
+  },
+  {
+   "fieldname": "sample_value",
+   "fieldtype": "Data",
+   "label": "Sample Value",
+   "description": "Illustrative figure. Always shown with a 'Sample data' label on the website.",
+   "in_list_view": 1,
+   "length": 40
+  },
+  {
+   "fieldname": "unit",
+   "fieldtype": "Data",
+   "label": "Unit",
+   "in_list_view": 1,
+   "length": 20
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "What It Measures"
+  }
+ ],
+ "istable": 1,
+ "links": [],
+ "modified": "2026-11-27 01:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "Erpextra Website",
+ "name": "ERPEXTRA Industry KPI",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

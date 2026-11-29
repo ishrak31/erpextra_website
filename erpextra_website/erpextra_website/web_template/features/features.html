@@ -1,0 +1,75 @@
+<!-- ERPEXTRA Features Web Template -->
+{% from "templates/includes/erp_macros.html" import erp_section_header %}
+{% set _default_cards = [
+  { 'feature_type': 'Customization', 'card_title': 'Custom Print Formats', 'card_desc': 'Design any document — invoice, PO, report — with a visual builder. No developer needed.', 'icon': '' },
+  { 'feature_type': 'Customization', 'card_title': 'Custom Dashboards', 'card_desc': 'Every user sees what matters to them. Build role-specific dashboards in minutes.', 'icon': '' },
+  { 'feature_type': 'Customization', 'card_title': 'Form Builder', 'card_desc': 'Add custom fields to any form. Create entirely new doctypes. No code required.', 'icon': '' },
+  { 'feature_type': 'Workflow & Automation', 'card_title': 'Visual Workflow Builder', 'card_desc': 'Map approval chains, escalations, and conditional routing visually. Deploy instantly.', 'icon': '' },
+  { 'feature_type': 'Workflow & Automation', 'card_title': 'Automated Actions', 'card_desc': 'Auto-assign tasks, update records, or trigger external APIs when conditions are met.', 'icon': '' },
+  { 'feature_type': 'Workflow & Automation', 'card_title': 'Multi-Level Approvals', 'card_desc': 'Sequential, parallel, or conditional approvals with full audit trail and SLA tracking.', 'icon': '' },
+  { 'feature_type': 'Data & Analytics', 'card_title': 'Dynamic Filters', 'card_desc': 'Filter any list by any field combination. Save, share, and schedule filtered views.', 'icon': '' },
+  { 'feature_type': 'Data & Analytics', 'card_title': 'Chart Builder', 'card_desc': 'Visualize data with bar, line, pie, and funnel charts directly from any report.', 'icon': '' },
+  { 'feature_type': 'Data & Analytics', 'card_title': 'Audit Trail', 'card_desc': 'Every change tracked. Who changed what, when, and from what value — always.', 'icon': '' },
+  { 'feature_type': 'Integration & API', 'card_title': 'Ready REST API', 'card_desc': 'Every module ships with a complete, documented REST API. Integrate anything.', 'icon': '' },
+  { 'feature_type': 'Integration & API', 'card_title': 'Webhooks', 'card_desc': 'Push real-time events to any external system when records are created or updated.', 'icon': '' },
+  { 'feature_type': 'Integration & API', 'card_title': 'Custom Scripts', 'card_desc': 'Add client-side or server-side scripts for advanced business logic without core changes.', 'icon': '' }
+] %}
+
+{% set _card_list = card if card else _default_cards %}
+
+{# Extract unique feature types for tabs #}
+{% set _types = [] %}
+{% for c in _card_list %}
+  {% if c.feature_type and c.feature_type not in _types %}
+    {% set _ = _types.append(c.feature_type) %}
+  {% endif %}
+{% endfor %}
+
+<section class="erp-ft-section" id="erpFeatures">
+  <div class="erp-ft-container">
+    {{ erp_section_header(
+      tag=section_tag or 'Features',
+      title=title or "Every Feature You'll Ever Need",
+      desc=desc or 'ERPEXTRA packs decades of enterprise wisdom into one intuitive system.',
+      tag_style='overline',
+      header_class='erp-ft-header'
+    ) }}
+
+    <div class="erp-ft-tabs" id="erpFtTabs">
+      {% for t in _types %}
+        <button class="erp-ft-tab {% if loop.first %}active{% endif %}" data-target="{{ t }}">{{ t }}</button>
+      {% endfor %}
+    </div>
+
+    <div class="erp-ft-panels">
+      {% for t in _types %}
+        <div class="erp-ft-panel {% if loop.first %}active{% endif %}" id="panel-{{ t|replace(' & ', '-and-')|replace(' ', '-')|lower }}">
+          <div class="erp-ft-grid">
+            {% for card in _card_list %}
+              {% if card.feature_type == t %}
+                <div class="erp-ft-card">
+                  <div class="erp-ft-icon-box">
+                    {% if card.icon %}
+                      <img src="{{ card.icon }}" alt="{{ card.card_title }}">
+                    {% else %}
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                    {% endif %}
+                  </div>
+                  <div>
+                    <h4>{{ card.card_title }}</h4>
+                    <p>{{ card.card_desc }}</p>
+                  </div>
+                </div>
+              {% endif %}
+            {% endfor %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <div class="erp-ft-cta" id="erpFtCta">
+      <a href="{{ cta_link or '/platform' }}" class="erp-btn-ft">{{ cta_text or 'View All Features →' }}</a>
+    </div>
+  </div>
+</section>
+

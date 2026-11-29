@@ -1,0 +1,47 @@
+<!-- ERPEXTRA Industries Web Template -->
+{% set _default_cards = [
+{ 'label': 'FMCG', 'industry_short_desc': 'Fast-Moving Consumer Goods', 'icon': '' },
+{ 'label': 'RMG', 'industry_short_desc': 'Ready-Made Garments', 'icon': '' },
+{ 'label': 'Real Estate', 'industry_short_desc': 'Construction & Property', 'icon': '' },
+{ 'label': 'Healthcare', 'industry_short_desc': 'Clinics & Hospitals', 'icon': '' },
+{ 'label': 'Retail', 'industry_short_desc': 'Chain Shops & Distribution', 'icon': '' },
+{ 'label': 'Hospitality', 'industry_short_desc': 'Hotels & Restaurants', 'icon': '' },
+{ 'label': 'Agro', 'industry_short_desc': 'Agriculture & Processing', 'icon': '' },
+{ 'label': 'Automobiles', 'industry_short_desc': 'Dealers & Service Centers', 'icon': '' },
+{ 'label': 'Electronics', 'industry_short_desc': 'Manufacturing & Retail', 'icon': '' },
+{ 'label': 'Services', 'industry_short_desc': 'Professional & IT Services', 'icon': '' }
+] %}
+
+{% set _card_list = cards if cards else _default_cards %}
+
+<section class="erp-section erp-industries" id="erpIndustries">
+    <div class="erp-container">
+        <div class="erp-ind-header" id="erpIndHeader" data-reveal>
+            <div class="erp-tag">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                {{ section_tag or 'Industries' }}
+            </div>
+            <h2 class="erp-title">{{ title or 'Built for Every Vertical' }}</h2>
+            <p class="erp-desc">{{ desc or 'From factory floors to front desks — ERPEXTRA powers businesses across every major industry.' }}</p>
+        </div>
+
+        <div class="erp-ind-grid" id="erpIndGrid">
+            {% for card in _card_list %}
+            <div class="erp-ind-card" data-reveal data-delay="{{ loop.index0 * 50 }}">
+                <div class="erp-ind-icon">
+                    {% if card.icon %}
+                    <img src="{{ card.icon }}" alt="{{ card.label }}">
+                    {% else %}
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+                    {% endif %}
+                </div>
+                <div class="erp-ind-text">
+                    <div class="erp-ind-label">{{ card.label }}</div>
+                    <div class="erp-ind-sub">{{ card.industry_short_desc }}</div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+

@@ -1,0 +1,49 @@
+<!-- ERPEXTRA How We Work Web Template -->
+{% set _default_steps = [
+  { 'step_num': '01', 'step_title': 'Discovery & Analysis', 'step_desc': 'We study your business, workflows, and goals before writing a single line of code.' },
+  { 'step_num': '02', 'step_title': 'GAP / BRD', 'step_desc': 'Ready modules get a GAP analysis. Custom builds get a full Business Requirements Document.' },
+  { 'step_num': '03', 'step_title': 'Design & Prototype', 'step_desc': 'UI/UX prototypes and module blueprints reviewed and approved by your team.' },
+  { 'step_num': '04', 'step_title': 'Development', 'step_desc': 'Agile sprints with regular demos. You are always in the loop.' },
+  { 'step_num': '05', 'step_title': 'Testing & UAT', 'step_desc': 'Rigorous QA plus User Acceptance Testing with your actual team.' },
+  { 'step_num': '06', 'step_title': 'Go Live & Support', 'step_desc': 'Smooth launch, data migration, training, and dedicated post-go-live support.' }
+] %}
+
+{% set _step_list = steps if steps else _default_steps %}
+
+<section class="erp-hww-section" id="erpHowWeWork">
+  <div class="erp-hww-container">
+    <div class="erp-hww-header" id="erpHwwHeader">
+      <div class="erp-hww-tag">{{ section_tag or 'Process' }}</div>
+      <h2>{{ title or 'A clear implementation thread from first workshop to post-launch support' }}</h2>
+      <p>{{ desc or 'Every phase is connected, reviewed, and documented so your team always knows what is happening next and why it matters.' }}</p>
+    </div>
+
+    <div class="erp-hww-thread">
+      {% for step in _step_list %}
+      <article class="erp-hww-step">
+        <div class="erp-hww-marker">
+          <span class="erp-hww-badge" aria-hidden="true"></span>
+        </div>
+
+        <div class="erp-hww-card">
+          <div class="erp-hww-card-top">
+            <h3 class="erp-hww-step-title">{{ step.step_title or 'Implementation Step' }}</h3>
+            <div class="erp-hww-step-number">Step {{ step.step_num or ("0" ~ loop.index) }}</div>
+          </div>
+          <p class="erp-hww-step-desc">{{ step.step_desc or 'Add a concise explanation for this step in the implementation thread.' }}</p>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+
+    {% if full_process_text or full_process_url %}
+    <div class="erp-hww-footer" id="erpHwwFooter">
+      <a href="{{ full_process_url or '#' }}" class="erp-hww-link">
+        {{ full_process_text or 'See Full Process' }}
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+    {% endif %}
+  </div>
+</section>
+

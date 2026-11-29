@@ -1,0 +1,83 @@
+<!-- ERPEXTRA Live Demo Web Template -->
+{% set _default_key_points = [
+{ 'key_point_title': 'Personalized to Your Industry', 'key_point_desc': 'We demo the modules and workflows most relevant to your business.' },
+{ 'key_point_title': 'No Commitment Required', 'key_point_desc': 'It is a conversation, not a sales pitch. Come with questions.' },
+{ 'key_point_title': 'Live Q and A with a Specialist', 'key_point_desc': 'Get direct answers to your technical and business questions.' }
+] %}
+
+{% set _key_points = Key_Points if Key_Points else _default_key_points %}
+{% set _from_slot = from_slot or 'Mon – Sat, 9AM' %}
+{% set _to_slot = to_slot or '6PM BST' %}
+
+<section class="erp-section erp-live-demo" id="erpLiveDemo">
+    <div class="erp-container">
+        <div class="erp-ld-card" id="erpLdCard">
+            <div class="erp-ld-content">
+                <!-- Left Column -->
+                <div class="erp-ld-left">
+                    <div class="erp-tag">{{ section_title or 'Live Demo' }}</div>
+                    <h2 class="erp-title">
+                        See ERPEXTRA<br>in <span class="erp-gradient-text">{{ title or 'Action' }}</span>
+                    </h2>
+                    <p class="erp-desc">{{ description or 'Book a personalized 45-minute live walkthrough with one of our product specialists.' }}</p>
+
+                    <div class="erp-ld-points">
+                        {% for point in _key_points %}
+                        <div class="erp-ld-point">
+                            <div class="erp-ld-point-check">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </div>
+                            <div class="erp-ld-point-body">
+                                <h4>{{ point.key_point_title or 'Key Point' }}</h4>
+                                <p>{{ point.key_point_desc or 'Short description here.' }}</p>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Right Column - Demo Slot Card -->
+                <div class="erp-ld-right">
+                    <div class="erp-ld-video-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="23 7 16 12 23 17 23 7"></polygon>
+                            <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+                        </svg>
+                    </div>
+
+                    <h3 class="erp-title" style="font-size: 1.2rem; margin-bottom: 8px;">{{ demo_slot_card_title or '45-Minute Live Demo' }}</h3>
+                    <p class="erp-desc" style="font-size: 0.85rem; margin-bottom: 20px;">{{ demo_slot_card_desc or 'Available weekdays via video call.' }}</p>
+
+                    <div class="erp-ld-slot-info">
+                        <div class="erp-ld-slot-info-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                            Slots: {{ _from_slot }} – {{ _to_slot }}
+                        </div>
+                        <div class="erp-ld-slot-info-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="2" y1="12" x2="22" y2="12"></line>
+                                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                            </svg>
+                            Available for all time zones
+                        </div>
+                    </div>
+
+                    <a href="/book-demo" class="erp-btn erp-btn-primary" style="width: 100%;">
+                        Book My Demo Slot
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width: 16px; height: 16px;">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
