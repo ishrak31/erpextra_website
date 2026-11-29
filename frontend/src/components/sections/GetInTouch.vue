@@ -28,6 +28,7 @@ const contactCards = computed(() => {
 const queryType = ref('general')
 const submitting = ref(false)
 const showSuccess = ref(false)
+const submittedMailtoUrl = ref('')
 const errorMessage = ref('')
 
 const form = ref({
@@ -72,6 +73,7 @@ async function onSubmit(e) {
       { data: formData }
     )
     if (message?.status === 'success') {
+      submittedMailtoUrl.value = message?.mode === 'mailto' ? String(message.mailto_url || '') : ''
       showSuccess.value = true
     } else {
       throw new Error('Something went wrong. Please try again.')
@@ -84,6 +86,7 @@ async function onSubmit(e) {
 
 function resetForm() {
   showSuccess.value = false
+  submittedMailtoUrl.value = ''
   errorMessage.value = ''
   submitting.value = false
   form.value = { first_name: '', last_name: '', work_email: '', company: '', subject: '', message: '' }
@@ -284,8 +287,12 @@ onBeforeUnmount(() => {
 
         <div v-show="showSuccess" id="git-success-msg" class="erp-git-success">
           <div class="erp-git-success-mark" aria-hidden="true">✓</div>
-          <h3>Message Sent</h3>
-          <p>Thank you for reaching out. Our team will respond within 24 hours.</p>
+          <h3>{{ submittedMailtoUrl ? 'Email Draft Ready' : 'Message Sent' }}</h3>
+          <p v-if="submittedMailtoUrl">
+            Your inquiry has been prepared in your email app—click send there, or
+            <a :href="submittedMailtoUrl">open the pre-filled email</a> directly.
+          </p>
+          <p v-else>Thank you for reaching out. Our team will respond within 24 hours.</p>
           <button type="button" class="erp-git-reset-btn" @click="resetForm">Send Another</button>
         </div>
       </div>

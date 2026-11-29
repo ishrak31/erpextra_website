@@ -710,7 +710,7 @@ defineExpose({ selectIndustry })
         <form v-else class="erp-bp-summary-body" @submit.prevent="submitBlueprint" novalidate>
           <div class="erp-bp-summary-head">
             <div class="erp-bp-summary-top-row">
-              <span class="erp-bp-summary-kicker">LIVE BLUEPRINT SUMMARY</span>
+              <span class="erp-bp-summary-kicker">CONDENSED SUMMARY</span>
               <div class="erp-bp-curr-wrap">
                 <label for="erpBpCurrency" class="sr-only">Display currency</label>
                 <select

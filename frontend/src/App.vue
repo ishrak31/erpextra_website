@@ -14,7 +14,7 @@ function handleImageError(event) {
   if (source.origin !== window.location.origin || !source.pathname.startsWith('/files/')) return
 
   image.dataset.fallbackApplied = 'true'
-  image.src = '/assets/erpextra_website/frontend/images/image-placeholder.svg'
+  image.src = `${import.meta.env.BASE_URL}images/image-placeholder.svg`
   console.warn(`CMS image is unavailable: ${source.pathname}`)
 }
 
