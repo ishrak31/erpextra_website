@@ -11,7 +11,6 @@ import {
   RotateCw,
 } from 'lucide-vue-next'
 import IndustryBlueprint from '@/components/industries/IndustryBlueprint.vue'
-import IndustryKpiPreview from '@/components/industries/IndustryKpiPreview.vue'
 import IndustryValueChain from '@/components/industries/IndustryValueChain.vue'
 import UiBadge from '@/components/ui/UiBadge.vue'
 import UiButton from '@/components/ui/UiButton.vue'
@@ -54,7 +53,6 @@ const activeCategoryMeta = computed(() =>
   MODULE_CATEGORIES.find((c) => c.key === activeModuleCat.value) || null
 )
 const flowSteps = computed(() => payload.value?.flow_steps || [])
-const kpis = computed(() => payload.value?.kpis || [])
 const faqs = computed(() => payload.value?.faqs || [])
 const related = computed(() => payload.value?.related || [])
 const groupTone = computed(() => normalizeTone(industry.value?.group?.tone))
@@ -64,7 +62,6 @@ const anchorLinks = computed(() => {
   if (challenges.value.length) links.push({ id: 'challenges', label: 'Challenges' })
   if (flowSteps.value.length) links.push({ id: 'value-chain', label: 'Value Chain' })
   if (modules.value.length) links.push({ id: 'modules', label: 'Modules' })
-  if (kpis.value.length) links.push({ id: 'kpis', label: 'KPIs' })
   links.push({ id: 'blueprint', label: 'Quotation Builder' })
   if (faqs.value.length) links.push({ id: 'faq', label: 'FAQ' })
   return links
@@ -155,9 +152,7 @@ watch(slug, load)
     class="erp-det-page w-full overflow-x-clip"
     :style="{ '--ind-group-tone': `var(--ind-tone-${groupTone})` }"
   >
-    <div class="erp-det-hero-band">
-      <div class="erp-det-hero-grid" aria-hidden="true"></div>
-      <div id="industryDetailsContainer" class="erp-det-container erp-det-top-wrap">
+    <div id="industryDetailsContainer" class="erp-det-container erp-det-top-wrap">
       <!-- Breadcrumb -->
       <nav class="erp-det-crumb" aria-label="Breadcrumb">
         <RouterLink to="/industries" class="erp-det-crumb-link">
@@ -257,14 +252,9 @@ watch(slug, load)
               <dt>Process stages</dt>
               <dd class="erp-mono">{{ flowSteps.length }}</dd>
             </div>
-            <div v-if="kpis.length">
-              <dt>Tracked KPIs</dt>
-              <dd class="erp-mono">{{ kpis.length }}</dd>
-            </div>
           </dl>
         </aside>
       </header>
-      </div>
     </div>
 
     <template v-if="!loading && !error && !notFound && industry">
@@ -333,21 +323,20 @@ watch(slug, load)
           <div class="erp-det-section-head">
             <span class="erp-det-section-kicker">END-TO-END VALUE CHAIN</span>
             <h2>How daily operations flow from start to finish</h2>
-            <p>Watch the end-to-end walkthrough above and follow each operational stage in sequence.</p>
+            <p>See how connected decisions carry work from the first commitment through final delivery.</p>
           </div>
 
           <IndustryValueChain
             :steps="flowSteps"
             :tone="groupTone"
             :industry-title="industry.title"
+            :industry-summary="industry.summary || ''"
             :industry-slug="industry.slug"
-            :video-url="industry.flow_video_url || ''"
-            :video-duration="industry.flow_video_duration || ''"
           />
         </div>
       </section>
 
-      <!-- Section 3: Recommended Modules (Core Modules / Ad-Hoc / Industries) -->
+      <!-- Section 3: Recommended Modules (Core Modules / Add-Ons / Industries) -->
       <section v-if="modules.length" id="modules" class="erp-det-band erp-det-band--alt">
         <div class="erp-det-container">
           <div class="erp-det-section-head erp-det-section-head--row">
@@ -387,7 +376,7 @@ watch(slug, load)
           <UiEmptyState
             v-if="!visibleModuleGroups.length && activeCategoryMeta"
             :title="`No separate ${activeCategoryMeta.label} add-on required`"
-            :description="`Core Modules and Ad-Hoc capabilities cover ${industry.title} natively. You can still add any module in the Blueprint Builder below.`"
+            :description="`Core Modules and Add-Ons cover ${industry.title} natively. You can still add any module in the Blueprint Builder below.`"
           >
             <template #actions>
               <UiButton variant="secondary" @click="activeModuleCat = 'all'">
@@ -458,18 +447,7 @@ watch(slug, load)
         </div>
       </section>
 
-      <!-- Section 4: KPI Preview -->
-      <section v-if="kpis.length" id="kpis" class="erp-det-band">
-        <div class="erp-det-container">
-          <IndustryKpiPreview
-            :kpis="kpis"
-            :industry-title="industry.title"
-            :tone="groupTone"
-          />
-        </div>
-      </section>
-
-      <!-- Section 5: Embedded Quotation Builder -->
+      <!-- Section 4: Embedded Quotation Builder -->
       <section id="blueprint" class="erp-det-band erp-det-band--alt">
         <div class="erp-det-container">
           <div class="erp-det-section-head">
@@ -484,7 +462,7 @@ watch(slug, load)
         </div>
       </section>
 
-      <!-- Section 6: Sector FAQ -->
+      <!-- Section 5: Sector FAQ -->
       <section v-if="faqs.length" id="faq" class="erp-det-band">
         <div class="erp-det-container erp-det-faq-layout">
           <div class="erp-det-section-head">
@@ -570,28 +548,7 @@ watch(slug, load)
   padding: var(--erp-container-pad);
 }
 
-.erp-det-hero-band {
-  position: relative;
-  overflow: hidden;
-  background: color-mix(in srgb, var(--ind-group-tone) 6%, var(--erp-bg));
-  border-bottom: 1px solid color-mix(in srgb, var(--ind-group-tone) 18%, var(--erp-border));
-}
-
-.erp-det-hero-grid {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image:
-    linear-gradient(var(--erp-grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--erp-grid) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(ellipse at 78% 25%, #000 0%, transparent 72%);
-  opacity: 0.7;
-}
-
 .erp-det-top-wrap {
-  position: relative;
-  z-index: 1;
   padding-top: var(--space-10);
   padding-bottom: var(--space-12);
 }
@@ -673,19 +630,16 @@ watch(slug, load)
 
 .erp-det-hero-snapshot {
   min-width: 0;
-  padding: var(--space-6);
-  border: 1px solid var(--erp-forest-panel-border);
-  border-radius: var(--erp-radius-lg);
-  background: var(--erp-forest-panel);
-  box-shadow: var(--erp-shadow-md);
+  padding: var(--space-5);
+  border: 1px solid var(--erp-border);
+  border-radius: var(--erp-radius-md);
+  background: var(--erp-bg-alt);
 }
 
 .erp-det-snap-kicker {
   display: block;
   margin-bottom: var(--space-4);
-  padding-bottom: var(--space-3);
-  border-bottom: 1px solid var(--erp-forest-panel-rule);
-  color: var(--erp-forest-panel-accent);
+  color: var(--erp-text-faint);
   font-family: var(--erp-font-mono);
   font-size: var(--text-xs);
   font-weight: 600;
@@ -695,25 +649,18 @@ watch(slug, load)
 .erp-det-snap-stats {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-3);
+  gap: var(--space-4);
   margin: 0;
 }
 
-.erp-det-snap-stats > div {
-  padding: var(--space-3);
-  border: 1px solid var(--erp-forest-panel-rule);
-  border-radius: var(--erp-radius-sm);
-  background: var(--erp-forest-panel-cell);
-}
-
 .erp-det-snap-stats dt {
-  color: var(--erp-forest-panel-soft);
+  color: var(--erp-text-soft);
   font-size: var(--text-xs);
 }
 
 .erp-det-snap-stats dd {
   margin: var(--space-1) 0 0;
-  color: var(--erp-forest-panel-accent);
+  color: var(--ind-group-tone);
   font-size: var(--text-xl);
   font-weight: 600;
 }
@@ -723,9 +670,9 @@ watch(slug, load)
   position: sticky;
   top: var(--erp-nav-height, 60px);
   z-index: 90;
+  border-top: 1px solid var(--erp-border);
   border-bottom: 1px solid var(--erp-border);
   background: var(--erp-surface);
-  box-shadow: var(--erp-shadow-sm);
 }
 
 .erp-det-subnav-inner {
@@ -893,9 +840,9 @@ watch(slug, load)
   min-width: 26px;
   height: 24px;
   margin-top: 2px;
-  border: 1px solid color-mix(in srgb, var(--ind-group-tone) 32%, var(--erp-border));
+  border: 1px solid var(--erp-border);
   border-radius: var(--erp-radius-sm);
-  background: color-mix(in srgb, var(--ind-group-tone) 10%, var(--erp-surface));
+  background: var(--erp-surface);
   color: var(--ind-group-tone);
   font-size: var(--text-xs);
   font-weight: 600;
@@ -922,7 +869,6 @@ watch(slug, load)
   border-radius: var(--erp-radius-md);
   overflow: hidden;
   background: var(--erp-surface);
-  box-shadow: var(--erp-shadow-sm);
 }
 
 .erp-det-challenge-row {
@@ -943,23 +889,13 @@ watch(slug, load)
 
 .erp-det-challenge-col {
   border-right: 1px solid var(--erp-border);
-  background: var(--erp-friction-bg);
-}
-
-.erp-det-solution-col {
-  background: var(--erp-surface);
-  box-shadow: inset 3px 0 0 var(--ind-group-tone);
-  transition: background-color var(--erp-dur-fast) var(--erp-ease-out);
-}
-
-.erp-det-challenge-row:hover .erp-det-solution-col {
-  background: color-mix(in srgb, var(--ind-group-tone) 3.5%, var(--erp-surface));
+  background: var(--erp-bg-alt);
 }
 
 .erp-det-col-tag {
   display: inline-block;
   margin-bottom: var(--space-2);
-  color: var(--erp-friction-ink);
+  color: var(--erp-text-faint);
   font-size: var(--text-xs);
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -989,28 +925,22 @@ watch(slug, load)
 .erp-det-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1px;
-  border: 1px solid var(--erp-border);
-  border-radius: var(--erp-radius-md);
-  overflow: hidden;
-  background: var(--erp-border);
-  box-shadow: var(--erp-shadow-sm);
+  gap: var(--space-3);
 }
 
 .erp-det-card {
+  border: 1px solid var(--erp-border);
+  border-radius: var(--erp-radius-md);
   display: flex;
   min-width: 0;
   flex-direction: column;
-  padding: var(--space-6) var(--space-6) 0;
+  padding: var(--space-6);
   background: var(--erp-surface);
-  transition:
-    background-color var(--erp-dur-fast) var(--erp-ease-out),
-    box-shadow var(--erp-dur-fast) var(--erp-ease-out);
+  transition: background-color var(--erp-dur-fast) var(--erp-ease-out);
 }
 
 .erp-det-card:hover {
-  background: color-mix(in srgb, var(--ind-group-tone) 3%, var(--erp-surface));
-  box-shadow: inset 0 2px 0 var(--ind-group-tone);
+  background: var(--erp-bg-alt);
 }
 
 .erp-det-card-head {
@@ -1064,10 +994,8 @@ watch(slug, load)
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
-  margin: auto calc(var(--space-6) * -1) 0;
-  padding: var(--space-3) var(--space-6);
+  padding-top: var(--space-4);
   border-top: 1px solid var(--erp-border);
-  background: var(--erp-bg-alt);
 }
 
 .erp-det-card-price {
@@ -1139,14 +1067,12 @@ watch(slug, load)
 .erp-det-related-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1px;
-  border: 1px solid var(--erp-border);
-  border-radius: var(--erp-radius-md);
-  overflow: hidden;
-  background: var(--erp-border);
+  gap: var(--space-3);
 }
 
 .erp-det-related-card {
+  border: 1px solid var(--erp-border);
+  border-radius: var(--erp-radius-md);
   display: flex;
   min-width: 0;
   flex-direction: column;

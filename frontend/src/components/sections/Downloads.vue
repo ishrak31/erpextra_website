@@ -15,7 +15,7 @@ const items = computed(() => (Array.isArray(v.value.downloads) ? v.value.downloa
     <div class="erp-container">
       <div class="erp-dl-header">
         <div>
-          <span class="erp-dl-kicker">// {{ (v.section_tag || 'Downloads').toUpperCase() }}</span>
+          <span class="erp-dl-kicker">{{ (v.section_tag || 'Downloads').toUpperCase() }}</span>
           <h2 class="erp-title">{{ v.title || 'Resources & Downloads' }}</h2>
         </div>
         <p v-if="v.description" class="erp-desc">{{ v.description }}</p>

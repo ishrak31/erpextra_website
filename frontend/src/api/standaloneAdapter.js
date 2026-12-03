@@ -326,12 +326,6 @@ function getIndustry(args = {}) {
       video_url: String(r.video_url || '').trim(),
       video_duration: String(r.video_duration || '').trim(),
     })),
-    kpis: (doc.kpis || []).map((r) => ({
-      label: r.kpi_label,
-      sample_value: r.sample_value || '',
-      unit: r.unit || '',
-      description: r.description || '',
-    })),
     faqs: (doc.faqs || []).map((r) => ({
       question: r.question,
       answer: r.answer,

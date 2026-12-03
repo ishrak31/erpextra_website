@@ -26,32 +26,44 @@
     <div class="erp-cd-tabs" id="erpCdTabs">
       <button class="erp-cd-tab active" data-filter="all">All</button>
       {% for company in _companies %}
-        {% set _industry = company.industry or 'General' %}
+        {% set _industry = company.industry %}
+        {% if _industry %}
         <button class="erp-cd-tab" data-filter="{{ _industry|lower|replace(' / ', '-')|replace('/', '-')|replace(' ', '-')|replace('&', 'and') }}">{{ _industry }}</button>
+        {% endif %}
       {% endfor %}
     </div>
 
-    <div class="erp-cd-grid" id="erpCdGrid">
-      {% for company in _companies %}
-        {% set _company_name = company.company_name or 'Company Name' %}
-        {% set _name_parts = _company_name.split() %}
-        {% set _initials = ((_name_parts[0][0] if _name_parts and _name_parts[0] else 'C') ~ (_name_parts[1][0] if _name_parts|length > 1 and _name_parts[1] else 'O'))|upper %}
-        {% set _industry_key = (company.industry or 'General')|lower|replace(' / ', '-')|replace('/', '-')|replace(' ', '-')|replace('&', 'and') %}
-        <div class="erp-cd-card" data-industry="{{ _industry_key }}">
-          <div class="erp-cd-logo">
-            {% if company.company_logo %}
-              <img src="{{ company.company_logo }}" alt="{{ _company_name }}">
-            {% else %}
-              {{ _initials }}
-            {% endif %}
+    <div class="erp-cd-marquee" id="erpCdGrid">
+      <div class="erp-cd-track">
+        {% for loop in range(4) %}
+          <div class="erp-cd-set" {% if loop > 0 %}aria-hidden="true"{% endif %}>
+            {% for company in _companies %}
+              {% set _company_name = company.company_name or 'Company Name' %}
+              {% set _name_parts = _company_name.split() %}
+              {% set _initials = ((_name_parts[0][0] if _name_parts and _name_parts[0] else 'C') ~ (_name_parts[1][0] if _name_parts|length > 1 and _name_parts[1] else 'O'))|upper %}
+              {% set _industry_key = (company.industry or '')|lower|replace(' / ', '-')|replace('/', '-')|replace(' ', '-')|replace('&', 'and') %}
+              <article class="erp-cd-card" data-industry="{{ _industry_key }}">
+                <div class="erp-cd-logo">
+                  {% if company.company_logo %}
+                    <img src="{{ company.company_logo }}" alt="{{ _company_name }}">
+                  {% else %}
+                    {{ _initials }}
+                  {% endif %}
+                </div>
+                <div class="erp-cd-info">
+                  <div class="erp-cd-name">{{ _company_name }}</div>
+                  {% if company.industry %}
+                    <div class="erp-cd-industry">{{ company.industry }}</div>
+                  {% endif %}
+                </div>
+                {% if company.country %}
+                  <span class="erp-cd-country">{{ company.country }}</span>
+                {% endif %}
+              </article>
+            {% endfor %}
           </div>
-          <div class="erp-cd-name">{{ _company_name }}</div>
-          <div class="erp-cd-industry">{{ company.industry or 'General' }}</div>
-          {% if company.country %}
-            <span class="erp-cd-country">{{ company.country }}</span>
-          {% endif %}
-        </div>
-      {% endfor %}
+        {% endfor %}
+      </div>
     </div>
 
     {% if bottom_text or not company_card %}

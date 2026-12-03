@@ -7,36 +7,67 @@
 
   /* Logos Ticker */
   .erp-ct-logos { overflow: hidden; position: relative; }
-  .erp-ct-logos::before, .erp-ct-logos::after { content: ''; position: absolute; top: 0; bottom: 0; width: 140px; z-index: 1; pointer-events: none; }
-  .erp-ct-logos::before { left: 0; background: var(--erp-fade-left); }
-  .erp-ct-logos::after { right: 0; background: var(--erp-fade-right); }
+  .erp-ct-ticker {
+    overflow: hidden;
+    border-block: 1px solid var(--erp-border);
+    padding-block: 24px;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  }
+  .erp-ct-track {
+    display: flex;
+    align-items: center;
+    width: max-content;
+    animation: erpTicker 46s linear infinite;
+  }
+  .erp-ct-ticker:hover .erp-ct-track { animation-play-state: paused; }
+  .erp-ct-logo-set {
+    display: flex;
+    align-items: center;
+    gap: clamp(24px, 5vw, 48px);
+    padding-inline-end: clamp(24px, 5vw, 48px);
+  }
+  @keyframes erpTicker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-25%); }
+  }
 
-  .erp-ct-ticker { overflow: hidden; }
-  .erp-ct-track { display: flex; gap: 32px; width: max-content; animation: erpTicker 30s linear infinite; }
-  .erp-ct-track:hover { animation-play-state: paused; }
-  @keyframes erpTicker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
-
-  .erp-ct-logo-item { flex-shrink: 0; }
+  .erp-ct-logo-item {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: clamp(96px, 11vw, 128px);
+    height: 52px;
+    flex: none;
+  }
   .erp-ct-logo-ph {
-    display: flex; align-items: center; justify-content: center;
-    height: 80px; min-width: 220px;
-    background: var(--erp-surface); border: 1px solid var(--erp-border); border-radius: 14px;
-    padding: 0 40px;
-    font-family: var(--erp-font-body); font-size: 1.05rem; font-weight: 600; color: var(--erp-text-faint);
-    white-space: nowrap; transition: 0.3s;
+    color: var(--erp-text-faint);
+    font-family: var(--erp-font-body);
+    font-size: 1rem;
+    font-weight: 600;
+    white-space: nowrap;
   }
-  [data-erp-theme="light"] .erp-ct-logo-ph { background: #ffffff; border-color: rgba(37,99,235,0.18); color: #475569; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
   .erp-ct-logo-img {
-    height: 80px; min-width: 220px; border-radius: 14px;
-    border: 1px solid var(--erp-border); object-fit: contain; padding: 16px 24px;
-    background: var(--erp-surface); transition: 0.3s; filter: brightness(1.1);
+    display: block;
+    max-width: 128px;
+    max-height: 36px;
+    object-fit: contain;
+    filter: grayscale(1);
+    opacity: 0.72;
+    transition: filter 0.2s ease, opacity 0.2s ease;
   }
-  [data-erp-theme="light"] .erp-ct-logo-img { filter: none; background: #ffffff; border-color: rgba(37,99,235,0.18); box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
-  .erp-ct-item:hover { border-color: var(--erp-border-2); box-shadow: 0 8px 24px rgba(0,0,0,0.06); }
-  [data-erp-theme="light"] .erp-ct-item:hover { box-shadow: 0 8px 24px rgba(37,99,235,0.12); border-color: rgba(37,99,235,0.3); }
+  .erp-ct-logo-item:hover .erp-ct-logo-img { filter: grayscale(0); opacity: 1; }
 
   @media (max-width: 640px) {
     .erp-ct-section { padding: 60px 0; }
-    .erp-ct-logo-ph { height: 60px; min-width: 160px; font-size: 0.85rem; padding: 0 24px; border-radius: 10px; }
-    .erp-ct-logo-img { height: 60px; min-width: 160px; padding: 12px 16px; border-radius: 10px; }
+    .erp-ct-logo-set { gap: 24px; padding-inline-end: 24px; }
+    .erp-ct-logo-item { min-width: 96px; }
+    .erp-ct-logo-img { max-width: 112px; max-height: 30px; }
+    .erp-ct-logo-ph { font-size: 0.88rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .erp-ct-track { width: auto; animation: none; }
+    .erp-ct-logo-set { display: none; flex-wrap: wrap; justify-content: center; width: 100%; padding: 0; }
+    .erp-ct-logo-set:first-child { display: flex; }
   }

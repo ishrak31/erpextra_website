@@ -71,7 +71,7 @@ function flagMark(item) {
     <div class="erp-gr-container">
       <div class="erp-gr-layout">
         <div class="erp-gr-header" id="erpGrHeader">
-          <span class="erp-gr-kicker">// {{ sectionTag.toUpperCase() }}</span>
+          <span class="erp-gr-kicker">{{ sectionTag.toUpperCase() }}</span>
           <div class="erp-gr-big-num">{{ countryCount }}<span>+</span></div>
           <h2>{{ titleText }}</h2>
           <p>{{ v.description || 'From South Asia to the Middle East, Europe, and beyond, ERPEXTRA powers businesses on every scale.' }}</p>
@@ -168,18 +168,14 @@ function flagMark(item) {
 
 .erp-gr-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  gap: 1px !important;
-  border: 1px solid var(--erp-border);
-  border-radius: var(--erp-radius-lg);
-  overflow: hidden;
-  background: var(--erp-border);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: var(--space-3);
 }
 
 .erp-gr-item {
   padding: 18px 20px !important;
-  border: 0 !important;
-  border-radius: 0 !important;
+  border: 1px solid var(--erp-border) !important;
+  border-radius: var(--erp-radius-md) !important;
   background: var(--erp-bg-alt) !important;
   box-shadow: none !important;
 }

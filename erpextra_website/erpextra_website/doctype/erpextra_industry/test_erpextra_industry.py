@@ -77,9 +77,9 @@ class TestERPEXTRAIndustry(IntegrationTestCase):
 
 			if slug in FLAGSHIP_SLUGS:
 				self.assertEqual(data["industry"]["coverage"], "Flagship")
-				self.assertGreaterEqual(len(data["kpis"]), 4)
 			else:
 				self.assertEqual(data["industry"]["coverage"], "Configured")
+			self.assertNotIn("kpis", data)
 
 			ranks = {"Core": 0, "Recommended": 1, "Optional": 2}
 			observed = [ranks[m["relevance"]] for m in data["modules"]]

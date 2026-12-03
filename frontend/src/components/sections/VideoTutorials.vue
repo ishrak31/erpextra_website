@@ -109,7 +109,7 @@ onBeforeUnmount(() => {
     <div class="erp-vt-shell">
       <div v-if="v.section_tag || v.section_title" class="erp-vt-header">
         <div>
-          <span v-if="v.section_tag" class="erp-vt-tagline">// {{ v.section_tag.toUpperCase() }}</span>
+          <span v-if="v.section_tag" class="erp-vt-tagline">{{ v.section_tag.toUpperCase() }}</span>
           <h2 v-if="v.section_title" class="erp-vt-title">{{ v.section_title }}</h2>
         </div>
 
@@ -188,7 +188,7 @@ onBeforeUnmount(() => {
         </div>
         <div class="erp-vt-modal-frame">
           <iframe
-            :src="`https://www.youtube.com/embed/${videoIdFor(activeModalVideo)}?autoplay=1&rel=0`"
+            :src="`https://www.youtube.com/embed/${videoIdFor(activeModalVideo)}?autoplay=1&mute=1&rel=0`"
             :title="activeModalVideo.video_title"
             allow="autoplay; encrypted-media; picture-in-picture"
             allowfullscreen
@@ -331,23 +331,23 @@ onBeforeUnmount(() => {
   height: 52px;
   place-items: center;
   padding-left: 3px;
-  border: 1px solid var(--erp-accent);
+  border: 1px solid #00e5a0;
   border-radius: 50%;
   background: rgba(5, 6, 5, 0.82);
-  color: var(--erp-accent);
+  color: #00e5a0;
   font-size: 0.9rem;
   transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
 }
 
 .erp-vt-thumb--interactive:hover .erp-vt-play {
-  background: var(--erp-accent);
-  color: var(--erp-on-accent);
+  background: #00e5a0;
+  color: #003d06;
   transform: scale(1.08);
 }
 
 .erp-vt-play--idle {
-  border-color: var(--erp-border-2);
-  color: var(--erp-text-soft);
+  border-color: rgba(255, 255, 255, 0.4);
+  color: rgba(255, 255, 255, 0.75);
 }
 
 .erp-vt-soon-label {

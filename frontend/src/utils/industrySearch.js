@@ -23,9 +23,9 @@ export const MODULE_CATEGORIES = [
   },
   {
     key: 'adhoc',
-    label: 'Ad-Hoc',
-    shortLabel: 'Ad-Hoc',
-    phaseLabel: 'Phase 2 · Ad-Hoc',
+    label: 'Add-Ons',
+    shortLabel: 'Add-Ons',
+    phaseLabel: 'Phase 2 · Add-Ons',
     description: 'Add-on operational capabilities activated on demand as scope grows.',
   },
   {

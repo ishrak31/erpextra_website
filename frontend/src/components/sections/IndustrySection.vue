@@ -114,9 +114,8 @@ watch(inferredSlug, loadOptionalFlow)
           compact
           heading="End-to-End Operational Flow"
           :industry-title="v.section_title || fetchedDetail?.industry?.title || ''"
+          :industry-summary="fetchedDetail?.industry?.summary || v.section_description || ''"
           :industry-slug="inferredSlug"
-          :video-url="v.flow_video_url || fetchedDetail?.industry?.flow_video_url || ''"
-          :video-duration="v.flow_video_duration || fetchedDetail?.industry?.flow_video_duration || ''"
         />
       </div>
     </div>

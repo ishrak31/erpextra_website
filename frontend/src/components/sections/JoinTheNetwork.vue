@@ -27,7 +27,7 @@ const reviewDays = computed(() => v.value.application_review_days || '5')
     <div class="erp-jtn-card" id="erpJtnCard">
       <div class="erp-jtn-content">
         <div class="erp-jtn-left">
-          <div class="erp-jtn-tag">// {{ (v.section_tag || 'Join the Network').toUpperCase() }}</div>
+          <div class="erp-jtn-tag">{{ (v.section_tag || 'Join the Network').toUpperCase() }}</div>
           <h2 class="erp-jtn-title">
             Become an <span class="erp-jtn-title-highlight">ERPEXTRA Partner</span>
           </h2>

@@ -74,7 +74,7 @@ test('matchedSynonym surfaces synonym only when title itself did not match', () 
   assert.equal(matchedSynonym(pharmacy, 'pharmacy'), '')
 })
 
-test('groupModulesByCategory groups modules into Core Modules, Ad-Hoc, and Industries', () => {
+test('groupModulesByCategory groups modules into Core Modules, Add-Ons, and Industries', () => {
   const sample = [
     { name: 'Finance & Accounting', module_type: 'Core Module' },
     { name: 'Supply Chain', module_type: 'Operational' },
@@ -85,7 +85,7 @@ test('groupModulesByCategory groups modules into Core Modules, Ad-Hoc, and Indus
     grouped.map((g) => [g.label, g.modules.map((m) => m.name)]),
     [
       ['Core Modules', ['Finance & Accounting']],
-      ['Ad-Hoc', ['Supply Chain']],
+      ['Add-Ons', ['Supply Chain']],
       ['Industries', ['POS & Retail']],
     ]
   )

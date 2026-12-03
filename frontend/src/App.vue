@@ -27,7 +27,7 @@ onBeforeUnmount(() => document.removeEventListener('error', handleImageError, tr
   <WebsiteLayout v-else>
     <RouterView v-slot="{ Component, route: currentRoute }">
       <Transition name="erp-page" mode="out-in">
-        <component :is="Component" :key="currentRoute.fullPath" />
+        <component :is="Component" :key="currentRoute.path" />
       </Transition>
     </RouterView>
   </WebsiteLayout>

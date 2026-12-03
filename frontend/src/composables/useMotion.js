@@ -1,5 +1,5 @@
 import { onBeforeUnmount, onMounted } from 'vue'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { refreshScrollTrigger } from '@/lib/scrollTriggerRegistry'
 
 /**
  * Keeps ScrollTrigger measurements synchronized after route and DOM changes
@@ -12,7 +12,7 @@ export function useMotion() {
   function scheduleRefresh() {
     cancelAnimationFrame(refreshFrame)
     refreshFrame = requestAnimationFrame(() => {
-      ScrollTrigger.refresh()
+      refreshScrollTrigger()
     })
   }
 

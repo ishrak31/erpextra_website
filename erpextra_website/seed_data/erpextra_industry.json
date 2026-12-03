@@ -126,36 +126,6 @@
     "detail": "Ship against the order and follow up buyer receivables until realised."
    }
   ],
-  "kpis": [
-   {
-    "doctype": "ERPEXTRA Industry KPI",
-    "kpi_label": "Line efficiency",
-    "sample_value": "62",
-    "unit": "%",
-    "description": "Earned minutes as a share of available minutes per line."
-   },
-   {
-    "doctype": "ERPEXTRA Industry KPI",
-    "kpi_label": "On-time shipment",
-    "sample_value": "91",
-    "unit": "%",
-    "description": "Orders shipped on or before the buyer's ex-factory date."
-   },
-   {
-    "doctype": "ERPEXTRA Industry KPI",
-    "kpi_label": "Fabric consumption variance",
-    "sample_value": "2.4",
-    "unit": "%",
-    "description": "Actual fabric used against costed consumption per style."
-   },
-   {
-    "doctype": "ERPEXTRA Industry KPI",
-    "kpi_label": "Cost per standard minute",
-    "sample_value": "6.10",
-    "unit": "BDT",
-    "description": "Factory cost divided by standard minutes produced."
-   }
-  ],
   "faqs": [
    {
     "doctype": "ERPEXTRA Industry FAQ",
@@ -290,7 +260,6 @@
     "detail": "Dispatch rolls or cones by lot number and track mill receivables or export LCs."
    }
   ],
-  "kpis": [],
   "faqs": [
    {
     "doctype": "ERPEXTRA Industry FAQ",
@@ -439,36 +408,6 @@
     "detail": "Bill distributors with batch and expiry printed on every invoice and ledger entry."
    }
   ],
-  "kpis": [
-   {
-    "doctype": "ERPEXTRA Industry KPI",
-    "kpi_label": "Batch yield accuracy",
-    "sample_value": "98.6",
-    "unit": "%",
-    "description": "Actual finished output divided by theoretical BOM yield per batch."
-   },
-   {
-    "doctype": "ERPEXTRA Industry KPI",
-    "kpi_label": "QC turnaround time",
-    "sample_value": "18",
-    "unit": "hrs",
-    "description": "Average elapsed time from batch completion to quality release."
-   },
-   {
-    "doctype": "ERPEXTRA Industry KPI",
-    "kpi_label": "Short-expiry write-offs",
-    "sample_value": "0.7",
-    "unit": "%",
-    "description": "Value of expired stock as a share of annual cost of goods sold."
-   },
-   {
-    "doctype": "ERPEXTRA Industry KPI",
-    "kpi_label": "Depot fill rate",
-    "sample_value": "96",
-    "unit": "%",
-    "description": "Regional pharmacy and distributor orders fulfilled on first dispatch."
-   }
-  ],
   "faqs": [
    {
     "doctype": "ERPEXTRA Industry FAQ",
@@ -603,7 +542,6 @@
     "detail": "Allocate earliest-expiring batches to depot transfers and distributor orders."
    }
   ],
-  "kpis": [],
   "faqs": [
    {
     "doctype": "ERPEXTRA Industry FAQ",
@@ -733,7 +671,6 @@
     "detail": "Ship partial call-off schedules against blanket buyer orders and bill per dispatch."
    }
   ],
-  "kpis": [],
   "faqs": [
    {
     "doctype": "ERPEXTRA Industry FAQ",
@@ -863,7 +800,6 @@
     "detail": "Ship fabricated lots to site or buyer and bill against contract rates."
    }
   ],
-  "kpis": [],
   "faqs": [
    {
     "doctype": "ERPEXTRA Industry FAQ",
@@ -1012,36 +948,6 @@
     "detail": "Review SKU, territory and rep performance against targets."
    }
   ],
-  "kpis": [
-   {
-    "doctype": "ERPEXTRA Industry KPI",
-    "kpi_label": "Order fill rate",
-    "sample_value": "94",
-    "unit": "%",
-    "description": "Ordered quantity delivered in full on the first dispatch."
-   },
-   {
-    "doctype": "ERPEXTRA Industry KPI",
-    "kpi_label": "Days sales outstanding",
-    "sample_value": "28",
-    "unit": "days",
-    "description": "Average time to collect distributor receivables."
-   },
-   {
-    "doctype": "ERPEXTRA Industry KPI",
-    "kpi_label": "Near-expiry stock",
-    "sample_value": "1.8",
-    "unit": "%",
-    "description": "Stock value within 60 days of expiry across depots."
-   },
-   {
-    "doctype": "ERPEXTRA Industry KPI",
-    "kpi_label": "Strike rate",
-    "sample_value": "67",
-    "unit": "%",
-    "description": "Outlets visited that placed an order."
-   }
-  ],
   "faqs": [
    {
     "doctype": "ERPEXTRA Industry FAQ",
@@ -1164,7 +1070,6 @@
     "detail": "Sell landed stock with real margin visibility or bill principals for indenting commission."
    }
   ],
-  "kpis": [],
   "faqs": [
    {
     "doctype": "ERPEXTRA Industry FAQ",
@@ -1288,7 +1193,6 @@
     "detail": "Reconcile bank transfers, post-dated cheques, and volume-target credit notes."
    }
   ],
-  "kpis": [],
   "faqs": [
    {
     "doctype": "ERPEXTRA Industry FAQ",
@@ -1412,7 +1316,6 @@
     "detail": "Invoice goods or cold-storage fees and review net margin after reefer operating cost."
    }
   ],
-  "kpis": [],
   "faqs": [
    {
     "doctype": "ERPEXTRA Industry FAQ",
@@ -1530,7 +1433,6 @@
     "detail": "Dispatch bulk trucks to mills or exporters and reconcile final weight settlements."
    }
   ],
-  "kpis": [],
   "faqs": [
    {
     "doctype": "ERPEXTRA Industry FAQ",
@@ -1648,7 +1550,6 @@
     "detail": "Generate commercial paperwork and track LC/TT proceeds to bank realization."
    }
   ],
-  "kpis": [],
   "faqs": [
    {
     "doctype": "ERPEXTRA Industry FAQ",
@@ -1797,36 +1698,6 @@
     "detail": "Compare gross margin, wastage and inventory turnover across branches."
    }
   ],
-  "kpis": [
-   {
-    "doctype": "ERPEXTRA Industry KPI",
-    "kpi_label": "Inventory turnover",
-    "sample_value": "14.2",
-    "unit": "x/yr",
-    "description": "Annual cost of goods sold divided by average store and depot stock."
-   },
-   {
-    "doctype": "ERPEXTRA Industry KPI",
-    "kpi_label": "Shrinkage rate",
-    "sample_value": "1.1",
-    "unit": "%",
-    "description": "Damaged, expired and unexplained stock loss as a share of retail sales."
-   },
-   {
-    "doctype": "ERPEXTRA Industry KPI",
-    "kpi_label": "On-shelf availability",
-    "sample_value": "96.5",
-    "unit": "%",
-    "description": "Active top-selling SKUs in stock across branches during trading hours."
-   },
-   {
-    "doctype": "ERPEXTRA Industry KPI",
-    "kpi_label": "Shift close variance",
-    "sample_value": "0.08",
-    "unit": "%",
-    "description": "Cashier drawer discrepancy relative to daily checkout collections."
-   }
-  ],
   "faqs": [
    {
     "doctype": "ERPEXTRA Industry FAQ",
@@ -1955,7 +1826,6 @@
     "detail": "Move remaining sizes to high-velocity outlets and review margin per season."
    }
   ],
-  "kpis": [],
   "faqs": [
    {
     "doctype": "ERPEXTRA Industry FAQ",
@@ -2079,7 +1949,6 @@
     "detail": "Validate serial warranty status, log repair or DOA replacement, and track vendor claims."
    }
   ],
-  "kpis": [],
   "faqs": [
    {
     "doctype": "ERPEXTRA Industry FAQ",
@@ -2203,7 +2072,6 @@
     "detail": "Return near-expiry lots for supplier credit and reconcile daily outlet collections."
    }
   ],
-  "kpis": [],
   "faqs": [
    {
     "doctype": "ERPEXTRA Industry FAQ",
@@ -2327,7 +2195,6 @@
     "detail": "Inspect returned items, restock saleable units, and issue customer refunds or replacements."
    }
   ],
-  "kpis": [],
   "faqs": [
    {
     "doctype": "ERPEXTRA Industry FAQ",
@@ -2457,7 +2324,6 @@
     "detail": "Deliver and assemble on site, capture customer sign-off, and settle remaining balance."
    }
   ],
-  "kpis": [],
   "faqs": [
    {
     "doctype": "ERPEXTRA Industry FAQ",
@@ -2598,36 +2464,6 @@
     "module": "Real Estate",
     "documents": "Dues Clearance, Handover Certificate",
     "detail": "Verify zero balance, complete snag checks and issue final handover documents."
-   }
-  ],
-  "kpis": [
-   {
-    "doctype": "ERPEXTRA Industry KPI",
-    "kpi_label": "Instalment collection rate",
-    "sample_value": "89",
-    "unit": "%",
-    "description": "Scheduled buyer dues collected within 30 days of milestone demand."
-   },
-   {
-    "doctype": "ERPEXTRA Industry KPI",
-    "kpi_label": "Project budget variance",
-    "sample_value": "3.1",
-    "unit": "%",
-    "description": "Actual construction and material spend vs approved project estimate."
-   },
-   {
-    "doctype": "ERPEXTRA Industry KPI",
-    "kpi_label": "Unit absorption rate",
-    "sample_value": "78",
-    "unit": "%",
-    "description": "Percentage of launched project inventory booked prior to completion."
-   },
-   {
-    "doctype": "ERPEXTRA Industry KPI",
-    "kpi_label": "Lead-to-booking cycle",
-    "sample_value": "34",
-    "unit": "days",
-    "description": "Average time from initial buyer enquiry to signed allotment."
    }
   ],
   "faqs": [
@@ -2777,36 +2613,6 @@
     "detail": "Release defect-liability retentions and finalize actual margin per contract."
    }
   ],
-  "kpis": [
-   {
-    "doctype": "ERPEXTRA Industry KPI",
-    "kpi_label": "Cost performance index",
-    "sample_value": "0.97",
-    "unit": "ratio",
-    "description": "Earned BOQ budget value divided by actual site cost incurred."
-   },
-   {
-    "doctype": "ERPEXTRA Industry KPI",
-    "kpi_label": "IPC billing cycle",
-    "sample_value": "14",
-    "unit": "days",
-    "description": "Average days from measurement sign-off to client invoice submission."
-   },
-   {
-    "doctype": "ERPEXTRA Industry KPI",
-    "kpi_label": "Material variance vs BOQ",
-    "sample_value": "2.8",
-    "unit": "%",
-    "description": "Actual steel and cement issued compared to theoretical BOQ norms."
-   },
-   {
-    "doctype": "ERPEXTRA Industry KPI",
-    "kpi_label": "Equipment utilisation",
-    "sample_value": "76",
-    "unit": "%",
-    "description": "Active billable hours as a share of available site plant hours."
-   }
-  ],
   "faqs": [
    {
     "doctype": "ERPEXTRA Industry FAQ",
@@ -2929,7 +2735,6 @@
     "detail": "Track tenant ageing, send renewal notices ahead of expiry, or process handover settlement."
    }
   ],
-  "kpis": [],
   "faqs": [
    {
     "doctype": "ERPEXTRA Industry FAQ",
@@ -3041,7 +2846,6 @@
     "detail": "Bill completed stages, account for sub-consultants, and review margin per engagement."
    }
   ],
-  "kpis": [],
   "faqs": [
    {
     "doctype": "ERPEXTRA Industry FAQ",
@@ -3159,7 +2963,6 @@
     "detail": "Clear snag lists, bill progressive and variation milestones, and close project P&L."
    }
   ],
-  "kpis": [],
   "faqs": [
    {
     "doctype": "ERPEXTRA Industry FAQ",
@@ -3283,7 +3086,6 @@
     "detail": "Bill deliveries, track post-dated cheques, and settle periodic dealer incentives."
    }
   ],
-  "kpis": [],
   "faqs": [
    {
     "doctype": "ERPEXTRA Industry FAQ",
@@ -3426,36 +3228,6 @@
     "detail": "Review revenue, consumable cost and margin across OPD, IPD, lab and pharmacy."
    }
   ],
-  "kpis": [
-   {
-    "doctype": "ERPEXTRA Industry KPI",
-    "kpi_label": "Discharge billing time",
-    "sample_value": "24",
-    "unit": "min",
-    "description": "Average elapsed time from clinical discharge sign-off to final bill settlement."
-   },
-   {
-    "doctype": "ERPEXTRA Industry KPI",
-    "kpi_label": "Bed occupancy rate",
-    "sample_value": "81",
-    "unit": "%",
-    "description": "Occupied inpatient bed-days as a share of available licensed beds."
-   },
-   {
-    "doctype": "ERPEXTRA Industry KPI",
-    "kpi_label": "Pharmacy expiry loss",
-    "sample_value": "0.6",
-    "unit": "%",
-    "description": "Expired medicine write-offs relative to annual pharmacy dispensing cost."
-   },
-   {
-    "doctype": "ERPEXTRA Industry KPI",
-    "kpi_label": "Corporate claim recovery",
-    "sample_value": "38",
-    "unit": "days",
-    "description": "Average turnaround from corporate/insurer billing to payment receipt."
-   }
-  ],
   "faqs": [
    {
     "doctype": "ERPEXTRA Industry FAQ",
@@ -3584,7 +3356,6 @@
     "detail": "Release verified reports and reconcile branch cash, MFS, and corporate receivables."
    }
   ],
-  "kpis": [],
   "faqs": [
    {
     "doctype": "ERPEXTRA Industry FAQ",
@@ -3702,7 +3473,6 @@
     "detail": "Disburse visiting-doctor shares and review net contribution per clinic location."
    }
   ],
-  "kpis": [],
   "faqs": [
    {
     "doctype": "ERPEXTRA Industry FAQ",
@@ -3826,7 +3596,6 @@
     "detail": "Track preventive visits, spare parts used, and recurring AMC/CMC contract billing."
    }
   ],
-  "kpis": [],
   "faqs": [
    {
     "doctype": "ERPEXTRA Industry FAQ",
@@ -3944,7 +3713,6 @@
     "detail": "Complete fitting or final sitting, collect balance, and schedule recall check-up."
    }
   ],
-  "kpis": [],
   "faqs": [
    {
     "doctype": "ERPEXTRA Industry FAQ",
@@ -4062,7 +3830,6 @@
     "detail": "Settle owner or commercial-farm account and schedule next vaccination date."
    }
   ],
-  "kpis": [],
   "faqs": [
    {
     "doctype": "ERPEXTRA Industry FAQ",
@@ -4205,36 +3972,6 @@
     "detail": "Compare theoretical vs physical ingredient counts and review net margin per branch."
    }
   ],
-  "kpis": [
-   {
-    "doctype": "ERPEXTRA Industry KPI",
-    "kpi_label": "Food cost percentage",
-    "sample_value": "29.5",
-    "unit": "%",
-    "description": "Actual ingredient and commissary cost as a share of net F&B sales."
-   },
-   {
-    "doctype": "ERPEXTRA Industry KPI",
-    "kpi_label": "Recipe variance",
-    "sample_value": "1.9",
-    "unit": "%",
-    "description": "Difference between physical kitchen stock count and POS theoretical usage."
-   },
-   {
-    "doctype": "ERPEXTRA Industry KPI",
-    "kpi_label": "Commissary on-time dispatch",
-    "sample_value": "97",
-    "unit": "%",
-    "description": "Morning branch replenishments delivered prior to outlet opening."
-   },
-   {
-    "doctype": "ERPEXTRA Industry KPI",
-    "kpi_label": "Aggregator recon lag",
-    "sample_value": "2",
-    "unit": "days",
-    "description": "Time to match delivery platform settlements against outlet sales ledgers."
-   }
-  ],
   "faqs": [
    {
     "doctype": "ERPEXTRA Industry FAQ",
@@ -4363,7 +4100,6 @@
     "detail": "Settle split guest/company folios and post daily room, F&B, and tax revenue to GL."
    }
   ],
-  "kpis": [],
   "faqs": [
    {
     "doctype": "ERPEXTRA Industry FAQ",
@@ -4481,7 +4217,6 @@
     "detail": "Match weekly platform statements and review contribution margin per brand and kitchen."
    }
   ],
-  "kpis": [],
   "faqs": [
    {
     "doctype": "ERPEXTRA Industry FAQ",
@@ -4599,7 +4334,6 @@
     "detail": "Check in returned crockery, log extra plates served, and settle final event or monthly canteen bill."
    }
   ],
-  "kpis": [],
   "faqs": [
    {
     "doctype": "ERPEXTRA Industry FAQ",
@@ -4723,7 +4457,6 @@
     "detail": "Sell at outlets, redeem cake advances, and log end-of-day returns or charity/wastage."
    }
   ],
-  "kpis": [],
   "faqs": [
    {
     "doctype": "ERPEXTRA Industry FAQ",
@@ -4835,7 +4568,6 @@
     "detail": "Settle BSP/consolidator and overseas DMC bills and review net margin per file or group."
    }
   ],
-  "kpis": [],
   "faqs": [
    {
     "doctype": "ERPEXTRA Industry FAQ",
@@ -4953,7 +4685,6 @@
     "detail": "Run engineering payroll and review gross margin by client, product, and practice."
    }
   ],
-  "kpis": [],
   "faqs": [
    {
     "doctype": "ERPEXTRA Industry FAQ",
@@ -5065,7 +4796,6 @@
     "detail": "Follow up debtor ageing by partner portfolio and review realization per service line."
    }
   ],
-  "kpis": [],
   "faqs": [
    {
     "doctype": "ERPEXTRA Industry FAQ",
@@ -5189,7 +4919,6 @@
     "detail": "Generate consolidated freight/3PL invoices and review net earnings per vehicle and contract."
    }
   ],
-  "kpis": [],
   "faqs": [
    {
     "doctype": "ERPEXTRA Industry FAQ",
@@ -5307,7 +5036,6 @@
     "detail": "Bill regular posts plus ad-hoc event/extra shifts and track site-wise margin and receivables."
    }
   ],
-  "kpis": [],
   "faqs": [
    {
     "doctype": "ERPEXTRA Industry FAQ",
@@ -5431,7 +5159,6 @@
     "detail": "Bill base FM retainers plus approved extra works and review profit per client site."
    }
   ],
-  "kpis": [],
   "faqs": [
    {
     "doctype": "ERPEXTRA Industry FAQ",
@@ -5543,7 +5270,6 @@
     "detail": "Settle full-time or visiting faculty fees and clear zero-due students for certification."
    }
   ],
-  "kpis": [],
   "faqs": [
    {
     "doctype": "ERPEXTRA Industry FAQ",
@@ -5673,7 +5399,6 @@
     "detail": "Distribute through regional dealers and track collections and seasonal stock cover."
    }
   ],
-  "kpis": [],
   "faqs": [
    {
     "doctype": "ERPEXTRA Industry FAQ",
@@ -5797,7 +5522,6 @@
     "detail": "Bill dealers and integrators by weight, crate, or bag and review FCR and flock margin."
    }
   ],
-  "kpis": [],
   "faqs": [
    {
     "doctype": "ERPEXTRA Industry FAQ",
@@ -5921,7 +5645,6 @@
     "detail": "Bill supply/commissioning milestones, track retention, and run scheduled O&M visits."
    }
   ],
-  "kpis": [],
   "faqs": [
    {
     "doctype": "ERPEXTRA Industry FAQ",
@@ -6039,7 +5762,6 @@
     "detail": "Produce fund-wise utilization, variance reports, and voucher trails for statutory and donor audits."
    }
   ],
-  "kpis": [],
   "faqs": [
    {
     "doctype": "ERPEXTRA Industry FAQ",
@@ -6163,7 +5885,6 @@
     "detail": "Procure lab/campus supplies within annual budgets and maintain fixed-asset depreciation."
    }
   ],
-  "kpis": [],
   "faqs": [
    {
     "doctype": "ERPEXTRA Industry FAQ",
@@ -6269,7 +5990,6 @@
     "detail": "Publish clean monthly secretariat accounts and audit-ready annual financial statements."
    }
   ],
-  "kpis": [],
   "faqs": [
    {
     "doctype": "ERPEXTRA Industry FAQ",

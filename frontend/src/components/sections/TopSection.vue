@@ -80,13 +80,16 @@ const showBtns = computed(() => {
   return Boolean(v.value.primary_button_text || v.value.secondary_button_text)
 })
 
+const primaryButtonText = computed(() =>
+  route.name === 'industries' ? 'Explore your Industry' : v.value.primary_button_text
+)
+
 const primaryHref = computed(() => normalizeInternalUrl(v.value.primary_button_link) || '/request-a-demo')
 const secondaryHref = computed(() => normalizeInternalUrl(v.value.secondary_button_link) || '/modules')
 </script>
 
 <template>
   <section class="erp-top-section erp-top-editorial" id="erpTopSection">
-    <div class="erp-top-grid-bg" aria-hidden="true"></div>
 
     <div class="erp-top-container" id="erpTopInner">
       <div class="erp-top-layout">
@@ -101,17 +104,17 @@ const secondaryHref = computed(() => normalizeInternalUrl(v.value.secondary_butt
           <p v-if="resolvedDesc" class="erp-top-desc">{{ resolvedDesc }}</p>
 
           <div v-if="showBtns" class="erp-top-actions">
-            <template v-if="v.primary_button_text">
+            <template v-if="primaryButtonText">
               <RouterLink
                 v-if="isInternalRoute(primaryHref)"
                 :to="primaryHref"
                 class="erp-top-btn erp-top-btn-primary"
               >
-                <span>{{ v.primary_button_text }}</span>
+                <span>{{ primaryButtonText }}</span>
                 <span aria-hidden="true">→</span>
               </RouterLink>
               <a v-else :href="primaryHref" class="erp-top-btn erp-top-btn-primary">
-                <span>{{ v.primary_button_text }}</span>
+                <span>{{ primaryButtonText }}</span>
                 <span aria-hidden="true">→</span>
               </a>
             </template>
@@ -213,18 +216,6 @@ const secondaryHref = computed(() => normalizeInternalUrl(v.value.secondary_butt
 .erp-top-editorial::before,
 .erp-top-editorial::after {
   display: none !important;
-}
-
-.erp-top-grid-bg {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image:
-    linear-gradient(var(--erp-grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--erp-grid) 1px, transparent 1px);
-  background-size: 64px 64px;
-  mask-image: radial-gradient(ellipse at 75% 30%, #000 0%, transparent 72%);
-  opacity: 0.65;
 }
 
 .erp-top-container {

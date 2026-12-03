@@ -31,7 +31,7 @@ function toggle(idx) {
     <div class="erp-faq-container">
       <div class="erp-faq-layout">
         <div class="erp-faq-header" id="erpFaqHeader">
-          <span class="erp-faq-tag">// {{ (v.section_tag || 'F.A.Q').toUpperCase() }}</span>
+          <span class="erp-faq-tag">{{ (v.section_tag || 'F.A.Q').toUpperCase() }}</span>
           <h2>{{ v.title || 'Common Questions' }}</h2>
           <p>{{ v.desc || 'Everything you need to know about implementing and using ERPEXTRA for your business growth.' }}</p>
         </div>

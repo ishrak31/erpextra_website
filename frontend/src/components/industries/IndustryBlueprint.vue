@@ -552,7 +552,7 @@ defineExpose({ selectIndustry })
           </div>
         </div>
 
-        <!-- Step 2: Module Stack (Core Modules / Ad-Hoc / Industries) -->
+        <!-- Step 2: Module Stack (Core Modules / Add-Ons / Industries) -->
         <div class="erp-bp-block">
           <div class="erp-bp-step-head erp-bp-step-head--between">
             <div class="erp-bp-step-title-wrap">
@@ -561,7 +561,7 @@ defineExpose({ selectIndustry })
                 <h3>Tailor your module stack</h3>
                 <p>
                   Pre-selected for <strong>{{ activeIndustry?.title || 'your sector' }}</strong>,
-                  organized into Core Modules, Ad-Hoc, and Industries.
+                  organized into Core Modules, Add-Ons, and Industries.
                 </p>
               </div>
             </div>
@@ -954,7 +954,6 @@ defineExpose({ selectIndustry })
   border: 1px solid var(--erp-border);
   border-radius: var(--erp-radius-md);
   background: var(--erp-surface);
-  box-shadow: var(--erp-shadow-sm);
 }
 
 .erp-bp-step-head {
@@ -1247,7 +1246,7 @@ defineExpose({ selectIndustry })
 
 .erp-bp-mod-card.is-selected {
   border-color: var(--erp-accent-2);
-  background: color-mix(in srgb, var(--erp-accent-2) 6%, var(--erp-surface));
+  background: var(--erp-surface);
   box-shadow: inset 0 0 0 1px var(--erp-accent-2);
 }
 
@@ -1305,10 +1304,8 @@ defineExpose({ selectIndustry })
   min-width: 0;
   padding: var(--space-6);
   border: 1px solid var(--erp-border);
-  border-top: 3px solid var(--erp-accent);
   border-radius: var(--erp-radius-md);
   background: var(--erp-surface);
-  box-shadow: var(--erp-shadow-md);
 }
 
 .erp-bp-summary-body,
@@ -1449,19 +1446,17 @@ defineExpose({ selectIndustry })
 
 .erp-bp-ledger-total {
   margin-top: var(--space-2);
-  padding: var(--space-3) var(--space-4);
-  border: 1px solid var(--erp-forest-panel-border);
-  border-radius: var(--erp-radius-sm);
-  background: var(--erp-forest-panel);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--erp-border);
 }
 
 .erp-bp-ledger-total dt {
-  color: var(--erp-forest-panel-ink);
+  color: var(--erp-text);
   font-weight: 600;
 }
 
 .erp-bp-ledger-total dd {
-  color: var(--erp-forest-panel-accent);
+  color: var(--erp-accent-2);
   font-size: var(--text-lg);
   font-weight: 600;
 }
@@ -1532,17 +1527,17 @@ defineExpose({ selectIndustry })
   align-items: baseline;
   justify-content: space-between;
   gap: var(--space-3);
-  padding: var(--space-3) var(--space-4);
-  border: 1px solid var(--erp-forest-panel-border);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--erp-tag-border);
   border-radius: var(--erp-radius-sm);
-  background: var(--erp-forest-panel);
+  background: var(--erp-tag-bg);
   font-size: var(--text-xs);
-  color: var(--erp-forest-panel-ink);
+  color: var(--erp-text-soft);
 }
 
 .erp-bp-mini-total strong {
-  color: var(--erp-forest-panel-accent);
-  font-size: var(--text-base);
+  color: var(--erp-accent-2);
+  font-size: var(--text-sm);
   font-weight: 600;
 }
 

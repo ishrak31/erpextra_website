@@ -189,15 +189,6 @@ def get_industry(slug=None):
 			}
 			for r in doc.flow_steps
 		],
-		"kpis": [
-			{
-				"label": r.kpi_label,
-				"sample_value": r.sample_value or "",
-				"unit": r.unit or "",
-				"description": r.description or "",
-			}
-			for r in doc.kpis
-		],
 		"faqs": [{"question": r.question, "answer": r.answer} for r in doc.faqs],
 		"related": _related_industries(doc),
 	}

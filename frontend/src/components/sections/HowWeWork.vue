@@ -2,6 +2,7 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import { ArrowRight } from 'lucide-vue-next'
 import { gsap } from 'gsap'
+import { registerScrollTrigger } from '@/lib/scrollTriggerRegistry'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import UiBadge from '@/components/ui/UiBadge.vue'
 import UiButton from '@/components/ui/UiButton.vue'
@@ -9,6 +10,7 @@ import UiSectionHeader from '@/components/ui/UiSectionHeader.vue'
 import { formatStepNum, isInternalRoute, normalizeInternalUrl } from './sectionHelpers.js'
 
 gsap.registerPlugin(ScrollTrigger)
+registerScrollTrigger(ScrollTrigger)
 
 const props = defineProps({
   values: { type: Object, default: () => ({}) },
@@ -224,7 +226,7 @@ function setupStack() {
   const trigger = ScrollTrigger.create({
     trigger: section,
     start: () => `top ${getNavOffset()}px`,
-    end: () => `+=${window.innerHeight * (slides.length - 1)}`,
+    end: () => `+=${Math.round(window.innerHeight * 0.6 * (slides.length - 1))}`,
     pin: section,
     pinSpacing: true,
     anticipatePin: 1,

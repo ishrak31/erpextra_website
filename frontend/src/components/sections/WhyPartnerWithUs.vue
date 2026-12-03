@@ -26,7 +26,7 @@ const cards = computed(() => {
     <div class="erp-wpu-container">
       <div class="erp-wpu-layout">
         <div class="erp-wpu-header" id="erpWpuHeader">
-          <span class="erp-wpu-kicker">// {{ (v.section_tag || 'Why Partner With Us').toUpperCase() }}</span>
+          <span class="erp-wpu-kicker">{{ (v.section_tag || 'Why Partner With Us').toUpperCase() }}</span>
           <h2>{{ v.title || 'Benefits of Joining Our Partner Network' }}</h2>
           <p>{{ v.description || 'Everything you need to build a thriving ERP practice, all in one place.' }}</p>
         </div>

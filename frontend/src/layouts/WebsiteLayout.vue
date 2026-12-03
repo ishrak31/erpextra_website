@@ -1,14 +1,14 @@
 <script setup>
-import { onMounted, provide, ref, watch } from 'vue'
+import { defineAsyncComponent, onMounted, provide, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { refreshScrollTrigger } from '@/lib/scrollTriggerRegistry'
 import ErpextraNavbar from '@/components/navbar/ErpextraNavbar.vue'
 import ErpextraFooter from '@/components/footer/ErpextraFooter.vue'
-import ChatbotWidget from '@/components/ChatbotWidget.vue'
 import { getWebsiteShell } from '@/api/frappe'
 import { useTheme } from '@/composables/useTheme'
 import { useMotion } from '@/composables/useMotion'
 
+const ChatbotWidget = defineAsyncComponent(() => import('@/components/ChatbotWidget.vue'))
 const route = useRoute()
 const shell = ref({ navbar: {}, footer: {}, nav_links: [], footer_items: [] })
 const loadingShell = ref(true)
@@ -46,7 +46,7 @@ watch(
     await Promise.resolve()
     requestAnimationFrame(() => {
       syncHeroClass()
-      ScrollTrigger.refresh()
+      refreshScrollTrigger()
     })
     if (!route.hash) {
       window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' })
@@ -58,7 +58,7 @@ watch(
 <template>
   <div class="erp-website-app flex min-h-dvh w-full flex-col overflow-x-clip">
     <ErpextraNavbar :shell="shell" />
-    <main class="erp-website-main page_content w-full flex-1 overflow-x-clip">
+    <main id="main-content" tabindex="-1" class="erp-website-main page_content w-full flex-1 overflow-x-clip">
       <slot />
     </main>
     <ErpextraFooter :shell="shell" />

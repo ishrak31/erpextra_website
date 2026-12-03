@@ -1,15 +1,9 @@
 <!-- ERPEXTRA Client Trust (Logos) Web Template -->
 {% set _default_logos = [
-  { 'logo_name': 'ACME Corp', 'logo_image': '' },
-  { 'logo_name': 'GlobalTex', 'logo_image': '' },
-  { 'logo_name': 'MediCare+', 'logo_image': '' },
-  { 'logo_name': 'AgriPro', 'logo_image': '' },
-  { 'logo_name': 'UrbanMall', 'logo_image': '' },
-  { 'logo_name': 'BuildRight', 'logo_image': '' },
-  { 'logo_name': 'AutoNation', 'logo_image': '' },
-  { 'logo_name': 'FreshFarm', 'logo_image': '' },
-  { 'logo_name': 'TechDist', 'logo_image': '' },
-  { 'logo_name': 'HotelPeak', 'logo_image': '' }
+  { 'logo_name': 'Milano', 'logo_image': '/files/Milano Letter Head.png' },
+  { 'logo_name': 'Madina Group', 'logo_image': '/files/madina_himagar.png' },
+  { 'logo_name': 'Red Coal', 'logo_image': '/files/red_coal.png' },
+  { 'logo_name': 'Marco Polo', 'logo_image': '/files/MarcoPolo Letter Head.png' }
 ] %}
 
 {% set _logos = logos_section if logos_section else _default_logos %}
@@ -27,7 +21,8 @@
     <div class="erp-ct-logos" id="erpCtLogos">
       <div class="erp-ct-ticker">
         <div class="erp-ct-track">
-          {% for i in range(2) %}
+          {% for i in range(4) %}
+            <div class="erp-ct-logo-set" {% if i > 0 %}aria-hidden="true"{% endif %}>
             {% for logo in _logos %}
               <div class="erp-ct-logo-item">
                 {% if logo.logo_image %}
@@ -37,10 +32,10 @@
                 {% endif %}
               </div>
             {% endfor %}
+            </div>
           {% endfor %}
         </div>
       </div>
     </div>
   </div>
 </section>
-

@@ -47,11 +47,20 @@ def _format_view_count(view_count) -> str:
         return ""
 
 
+YOUTUBE_META_CACHE_PREFIX = "erpextra_website:yt_meta:"
+YOUTUBE_META_TTL_SECONDS = 6 * 60 * 60
+
+
 @frappe.whitelist(allow_guest=True)
 def get_youtube_video_metadata(video_url=None, video_id=None):
     resolved_video_id = video_id or _extract_youtube_video_id(video_url)
     if not resolved_video_id:
         return {"ok": False, "error": "invalid_video_url"}
+
+    cache_key = f"{YOUTUBE_META_CACHE_PREFIX}{resolved_video_id}"
+    cached = frappe.cache.get_value(cache_key)
+    if isinstance(cached, dict) and cached.get("ok"):
+        return cached
 
     api_key = (
         getattr(frappe.conf, "youtube_data_api_key", None)
@@ -81,7 +90,7 @@ def get_youtube_video_metadata(video_url=None, video_id=None):
     statistics = item.get("statistics") or {}
     content_details = item.get("contentDetails") or {}
 
-    return {
+    result = {
         "ok": True,
         "video_id": resolved_video_id,
         "title": snippet.get("title"),
@@ -89,6 +98,8 @@ def get_youtube_video_metadata(video_url=None, video_id=None):
         "views": _format_view_count(statistics.get("viewCount")),
         "duration": _format_youtube_duration(content_details.get("duration")),
     }
+    frappe.cache.set_value(cache_key, result, expires_in_sec=YOUTUBE_META_TTL_SECONDS)
+    return result
 
 @frappe.whitelist(allow_guest=True)
 def get_enabled_currencies():

@@ -1,40 +1,47 @@
+import { defineAsyncComponent } from 'vue'
 import Banner from './Banner.vue'
-import Stats from './Stats.vue'
-import WhyERPExtra from './WhyERPExtra.vue'
-import Industries from './Industries.vue'
-import Features from './Features.vue'
-import HowWeWork from './HowWeWork.vue'
-import ClientTrust from './ClientTrust.vue'
-import ClientMessage from './ClientMessage.vue'
-import EndSection from './EndSection.vue'
+import HomeVideo from './HomeVideo.vue'
 import TopSection from './TopSection.vue'
-import PlatformCards from './PlatformCards.vue'
-import BuildYourERP from './BuildYourERP.vue'
-import IndustryBlueprintSection from './IndustryBlueprintSection.vue'
-import IndustryHub from './IndustryHub.vue'
-import IndustryMatrix from './IndustryMatrix.vue'
-import IndustrySection from './IndustrySection.vue'
-import ModulesCardsSection from './ModulesCardsSection.vue'
-import HowWeWorkCards from './HowWeWorkCards.vue'
-import EndToEndProcess from './EndToEndProcess.vue'
-import SuccessStories from './SuccessStories.vue'
-import ClientDirectory from './ClientDirectory.vue'
-import GlobarReach from './GlobarReach.vue'
-import PartnershipTiers from './PartnershipTiers.vue'
-import PartnersList from './PartnersList.vue'
-import WhyPartnerWithUs from './WhyPartnerWithUs.vue'
-import JoinTheNetwork from './JoinTheNetwork.vue'
-import ResourceSection from './ResourceSection.vue'
-import VideoTutorials from './VideoTutorials.vue'
-import Downloads from './Downloads.vue'
-import GetInTouch from './GetInTouch.vue'
-import LiveDemo from './LiveDemo.vue'
-import CommonQuestions from './CommonQuestions.vue'
-import PrivacyPolicy from './PrivacyPolicy.vue'
+
+// Hero + first-fold blocks load eagerly; everything else is split into route-level chunks.
+const lazy = (loader) => defineAsyncComponent({ loader, delay: 0 })
+
+const Stats = lazy(() => import('./Stats.vue'))
+const WhyERPExtra = lazy(() => import('./WhyERPExtra.vue'))
+const Industries = lazy(() => import('./Industries.vue'))
+const Features = lazy(() => import('./Features.vue'))
+const HowWeWork = lazy(() => import('./HowWeWork.vue'))
+const ClientTrust = lazy(() => import('./ClientTrust.vue'))
+const ClientMessage = lazy(() => import('./ClientMessage.vue'))
+const EndSection = lazy(() => import('./EndSection.vue'))
+const PlatformCards = lazy(() => import('./PlatformCards.vue'))
+const BuildYourERP = lazy(() => import('./BuildYourERP.vue'))
+const IndustryBlueprintSection = lazy(() => import('./IndustryBlueprintSection.vue'))
+const IndustryHub = lazy(() => import('./IndustryHub.vue'))
+const IndustryMatrix = lazy(() => import('./IndustryMatrix.vue'))
+const IndustrySection = lazy(() => import('./IndustrySection.vue'))
+const ModulesCardsSection = lazy(() => import('./ModulesCardsSection.vue'))
+const HowWeWorkCards = lazy(() => import('./HowWeWorkCards.vue'))
+const EndToEndProcess = lazy(() => import('./EndToEndProcess.vue'))
+const SuccessStories = lazy(() => import('./SuccessStories.vue'))
+const ClientDirectory = lazy(() => import('./ClientDirectory.vue'))
+const GlobarReach = lazy(() => import('./GlobarReach.vue'))
+const PartnershipTiers = lazy(() => import('./PartnershipTiers.vue'))
+const PartnersList = lazy(() => import('./PartnersList.vue'))
+const WhyPartnerWithUs = lazy(() => import('./WhyPartnerWithUs.vue'))
+const JoinTheNetwork = lazy(() => import('./JoinTheNetwork.vue'))
+const ResourceSection = lazy(() => import('./ResourceSection.vue'))
+const VideoTutorials = lazy(() => import('./VideoTutorials.vue'))
+const Downloads = lazy(() => import('./Downloads.vue'))
+const GetInTouch = lazy(() => import('./GetInTouch.vue'))
+const LiveDemo = lazy(() => import('./LiveDemo.vue'))
+const CommonQuestions = lazy(() => import('./CommonQuestions.vue'))
+const PrivacyPolicy = lazy(() => import('./PrivacyPolicy.vue'))
 
 /** Page Builder block type names → Vue section components */
 export const sectionComponents = {
   Banner,
+  'Home Video': HomeVideo,
   Stats,
   'Why ERPExtra': WhyERPExtra,
   Industries,

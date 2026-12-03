@@ -1,9 +1,11 @@
 <script setup>
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, useId, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { ArrowLeftRight, Check, Layers, PackageCheck, ShieldCheck } from 'lucide-vue-next'
+import { ArrowDown, Check, Layers, PackageCheck, Play, ShieldCheck } from 'lucide-vue-next'
 import { gsap } from 'gsap'
+import { registerScrollTrigger } from '@/lib/scrollTriggerRegistry'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { ScrollToPlugin } from 'gsap/ScrollToPlugin'
 import UiEmptyState from '@/components/ui/UiEmptyState.vue'
 import { formatStepNum } from './sectionHelpers.js'
 import {
@@ -13,7 +15,8 @@ import {
   resolveStepForTrack,
 } from '@/utils/journeyProcess.js'
 
-gsap.registerPlugin(ScrollTrigger)
+gsap.registerPlugin(ScrollTrigger, ScrollToPlugin)
+registerScrollTrigger(ScrollTrigger)
 
 const props = defineProps({
   values: { type: Object, default: () => ({}) },
@@ -28,29 +31,36 @@ const normalizedSteps = computed(() => normalizeJourneySteps(v.value.process_ste
 
 const activeTrack = ref(normalizeTrackId(route?.query?.track))
 const activeStepIdx = ref(0)
-const isStuck = ref(false)
+const journeyVideoUrl = `${import.meta.env.BASE_URL}videos/go-live-journey.mp4`
+const journeyVideoRef = ref(null)
+const journeyVideoPlaying = ref(false)
+const journeyVideoDuration = ref('')
+const journeyVideoError = ref('')
 
-const stickyWrapRef = ref(null)
 const panelsStageRef = ref(null)
 const tabRefs = ref([])
 
 let railCtx = null
 let stepTriggers = []
 let stepObserver = null
-let stickyObserver = null
+let journeyVideoObserver = null
 
 const activeTrackMeta = computed(
   () => JOURNEY_TRACKS.find((t) => t.id === activeTrack.value) || JOURNEY_TRACKS[0]
-)
-
-const oppositeTrackMeta = computed(
-  () => JOURNEY_TRACKS.find((t) => t.id !== activeTrack.value) || JOURNEY_TRACKS[1]
 )
 
 const stepsByTrack = computed(() => ({
   ready: normalizedSteps.value.map((s) => resolveStepForTrack(s, 'ready')),
   custom: normalizedSteps.value.map((s) => resolveStepForTrack(s, 'custom')),
 }))
+
+const sharedOpeningStep = computed(
+  () => normalizedSteps.value.find((step) => step.scope === 'shared' && Number(step.serial_number) === 1) || null
+)
+const sharedClosingStep = computed(
+  () => normalizedSteps.value.find((step) => step.scope === 'shared' && Number(step.serial_number) === 8) || null
+)
+const trackSteps = computed(() => normalizedSteps.value.filter((step) => step.scope === 'track'))
 
 const currentResolvedStep = computed(() => {
   const list = stepsByTrack.value[activeTrack.value] || []
@@ -63,6 +73,69 @@ function tabDomId(trackId) {
 
 function stepDomId(trackId, idx) {
   return `journey-${trackId}-step-${idx + 1}`
+}
+
+function formatVideoDuration(seconds) {
+  if (!Number.isFinite(seconds) || seconds < 0) return ''
+  const totalSeconds = Math.floor(seconds)
+  const minutes = Math.floor(totalSeconds / 60)
+  const remainingSeconds = String(totalSeconds % 60).padStart(2, '0')
+  return `${minutes}:${remainingSeconds}`
+}
+
+function handleJourneyVideoMetadata(event) {
+  journeyVideoDuration.value = formatVideoDuration(event.currentTarget.duration)
+}
+
+function handleJourneyVideoPlay() {
+  journeyVideoError.value = ''
+  journeyVideoPlaying.value = true
+}
+
+async function playJourneyVideo() {
+  const video = journeyVideoRef.value
+  if (!video) return
+
+  journeyVideoError.value = ''
+  if (video.ended) video.currentTime = 0
+  journeyVideoPlaying.value = true
+
+  try {
+    await video.play()
+  } catch (error) {
+    journeyVideoPlaying.value = false
+    journeyVideoError.value = 'Video playback could not start. Please try again.'
+    console.error('Could not start the go-live journey video.', error)
+  }
+}
+
+function handleJourneyVideoEnded() {
+  journeyVideoPlaying.value = false
+  if (journeyVideoRef.value) journeyVideoRef.value.currentTime = 0
+}
+
+function handleJourneyVideoError() {
+  journeyVideoPlaying.value = false
+  journeyVideoError.value = 'The go-live journey video could not be loaded.'
+}
+
+function setupJourneyVideoAutoplay() {
+  const video = journeyVideoRef.value
+  if (!video || typeof IntersectionObserver === 'undefined') return
+
+  journeyVideoObserver = new IntersectionObserver(
+    ([entry]) => {
+      if (!entry?.isIntersecting || !video.paused || video.ended) return
+      video.muted = true
+      video.play().catch((error) => {
+        if (error.name === 'NotAllowedError' || error.name === 'AbortError') return
+        journeyVideoError.value = 'Video playback could not start. Please use the play button to try again.'
+        console.error('Could not autoplay the go-live journey video.', error)
+      })
+    },
+    { threshold: 0.25 }
+  )
+  journeyVideoObserver.observe(video)
 }
 
 function setTabRef(el, idx) {
@@ -84,10 +157,9 @@ async function selectTrack(nextTrack, options = {}) {
   let previousViewportOffset = null
 
   if (options.preserveScroll !== false && panelsStageRef.value) {
-    const currentPanel = panelsStageRef.value.querySelector(
-      `[data-track-panel="${activeTrack.value}"]`
+    const currentStepEl = panelsStageRef.value.querySelector(
+      `[data-step-index="${anchorIndex}"]`
     )
-    const currentStepEl = currentPanel?.querySelectorAll('.erp-etep-step')?.[anchorIndex]
     if (currentStepEl) {
       const rect = currentStepEl.getBoundingClientRect()
       if (rect.bottom > 0 && rect.top < window.innerHeight) {
@@ -102,10 +174,9 @@ async function selectTrack(nextTrack, options = {}) {
   await nextTick()
 
   if (previousViewportOffset !== null && panelsStageRef.value) {
-    const nextPanel = panelsStageRef.value.querySelector(
-      `[data-track-panel="${normalized}"]`
+    const nextStepEl = panelsStageRef.value.querySelector(
+      `[data-step-index="${anchorIndex}"]`
     )
-    const nextStepEl = nextPanel?.querySelectorAll('.erp-etep-step')?.[anchorIndex]
     if (nextStepEl) {
       const nextTop = nextStepEl.getBoundingClientRect().top
       const delta = nextTop - previousViewportOffset
@@ -140,12 +211,25 @@ function handleTabKeydown(event, idx) {
 function scrollToStep(idx) {
   const stage = panelsStageRef.value
   if (!stage) return
-  const panel = stage.querySelector(`[data-track-panel="${activeTrack.value}"]`)
-  const stepEl = panel?.querySelectorAll('.erp-etep-step')?.[idx]
+  const stepEl = stage.querySelector(`[data-step-index="${idx}"]`)
   if (!stepEl) return
   activeStepIdx.value = idx
   const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
-  stepEl.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' })
+  const scrollMargin = Number.parseFloat(getComputedStyle(stepEl).scrollMarginBlockStart) || 0
+  const scrollPadding =
+    Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingBlockStart) || 0
+  const targetY = Math.max(
+    0,
+    window.scrollY + stepEl.getBoundingClientRect().top - scrollMargin - scrollPadding
+  )
+
+  gsap.killTweensOf(window, 'scrollTo')
+  gsap.to(window, {
+    duration: prefersReduced ? 0 : 0.65,
+    ease: 'power2.out',
+    overwrite: 'auto',
+    scrollTo: { y: targetY, autoKill: true },
+  })
 }
 
 function clearStepTracking() {
@@ -162,11 +246,9 @@ function bindActivePanelStepTracking() {
   const stage = panelsStageRef.value
   if (!stage) return
 
-  const panel = stage.querySelector(`[data-track-panel="${activeTrack.value}"]`)
-  if (!panel) return
-  const timelineEl = panel.querySelector('.erp-etep-timeline')
-  const fillEl = panel.querySelector('.erp-etep-rail-fill')
-  const items = Array.from(panel.querySelectorAll('.erp-etep-step'))
+  const timelineEl = stage.querySelector('.erp-etep-journey-flow')
+  const fillEl = stage.querySelector('.erp-etep-rail-fill')
+  const items = Array.from(stage.querySelectorAll('[data-step-index]'))
   if (!items.length) return
 
   const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
@@ -223,29 +305,9 @@ function bindActivePanelStepTracking() {
   })
 }
 
-function setupStickyFallbackObserver() {
-  const stickyEl = stickyWrapRef.value
-  if (!stickyEl || typeof IntersectionObserver === 'undefined') return
-  const topOffset = parseFloat(window.getComputedStyle(stickyEl).top) || 60
-
-  stickyObserver = new IntersectionObserver(
-    ([entry]) => {
-      if (entry) {
-        isStuck.value = entry.intersectionRatio < 1 && entry.boundingClientRect.top <= topOffset + 2
-      }
-    },
-    {
-      threshold: [1],
-      rootMargin: `-${Math.round(topOffset) + 1}px 0px 0px 0px`,
-    }
-  )
-  stickyObserver.observe(stickyEl)
-}
-
 watch(
   () => route?.query?.track,
   (nextQueryTrack) => {
-    if (!nextQueryTrack) return
     const normalized = normalizeTrackId(nextQueryTrack)
     if (normalized !== activeTrack.value) {
       activeTrack.value = normalized
@@ -265,13 +327,13 @@ watch(normalizedSteps, async () => {
 
 onMounted(async () => {
   await nextTick()
-  setupStickyFallbackObserver()
+  setupJourneyVideoAutoplay()
   bindActivePanelStepTracking()
 })
 
 onBeforeUnmount(() => {
   clearStepTracking()
-  stickyObserver?.disconnect()
+  journeyVideoObserver?.disconnect()
 })
 </script>
 
@@ -284,25 +346,78 @@ onBeforeUnmount(() => {
   >
     <div class="erp-etep-container">
       <header id="erpEtepHeader" class="erp-etep-header">
-        <div class="erp-etep-header-copy">
-          <h2>{{ v.main_title || 'Your Journey to Go-Live' }}</h2>
-          <p class="erp-etep-lead">
-            {{
-              v.section_desc ||
-              'Select your implementation track below and scroll through each milestone. Steps 01 and 08 apply to every project; Steps 02 through 07 show the exact deliverables for Ready Modules versus Custom Modules.'
-            }}
-          </p>
+        <div class="erp-etep-header-intro">
+          <div class="erp-etep-header-copy">
+            <span class="erp-etep-eyebrow">Implementation roadmap</span>
+            <h2>{{ v.main_title || 'Your Journey to Go-Live' }}</h2>
+            <p class="erp-etep-lead">
+              {{
+                v.section_desc ||
+                'Follow the shared foundation and ongoing support around two implementation journeys. Compare Ready Modules and Custom Modules milestone by milestone, including each track’s deliverables and outcomes.'
+              }}
+            </p>
+          </div>
+
+          <div class="erp-etep-scope-legend" aria-label="Stage scope breakdown">
+            <span class="erp-etep-legend-item">
+              <span class="erp-etep-legend-swatch erp-etep-legend-swatch--shared" aria-hidden="true"></span>
+              <span><strong>Steps 01 &amp; 08</strong> Shared foundation &amp; support</span>
+            </span>
+            <span class="erp-etep-legend-item">
+              <span class="erp-etep-legend-swatch erp-etep-legend-swatch--track" aria-hidden="true"></span>
+              <span><strong>Steps 02–07</strong> Ready vs. Custom side-by-side</span>
+            </span>
+          </div>
         </div>
 
-        <div class="erp-etep-scope-legend" aria-label="Stage scope breakdown">
-          <span class="erp-etep-legend-item">
-            <span class="erp-etep-legend-swatch erp-etep-legend-swatch--shared" aria-hidden="true"></span>
-            <span><strong>Steps 01 &amp; 08</strong> Shared foundation &amp; support</span>
-          </span>
-          <span class="erp-etep-legend-item">
-            <span class="erp-etep-legend-swatch erp-etep-legend-swatch--track" aria-hidden="true"></span>
-            <span><strong>Steps 02–07</strong> Tailored to {{ activeTrackMeta.label }}</span>
-          </span>
+        <div class="erp-etep-video-card">
+          <div class="erp-etep-video-frame">
+            <video
+              ref="journeyVideoRef"
+              :src="journeyVideoUrl"
+              class="erp-etep-video"
+              :controls="journeyVideoPlaying"
+              width="1280"
+              height="720"
+              preload="metadata"
+              autoplay
+              muted
+              playsinline
+              aria-label="Your Journey to Go-Live video walkthrough"
+              @loadedmetadata="handleJourneyVideoMetadata"
+              @play="handleJourneyVideoPlay"
+              @ended="handleJourneyVideoEnded"
+              @error="handleJourneyVideoError"
+            ></video>
+            <div v-if="!journeyVideoPlaying" class="erp-etep-video-poster">
+              <button
+                type="button"
+                class="erp-etep-video-play"
+                aria-label="Play the go-live journey video"
+                @click="playJourneyVideo"
+              >
+                <span class="erp-etep-video-play-icon" aria-hidden="true">
+                  <Play :size="23" fill="currentColor" />
+                </span>
+              </button>
+              <span class="erp-etep-video-duration">
+                {{ journeyVideoDuration || 'Video walkthrough' }}
+              </span>
+            </div>
+            <p v-if="journeyVideoError" class="erp-etep-video-error" role="alert">
+              {{ journeyVideoError }}
+            </p>
+          </div>
+          <div class="erp-etep-video-caption">
+            <span class="erp-etep-video-caption-title">
+              <span class="erp-etep-video-live-dot" aria-hidden="true"></span>
+              Walkthrough · Ready vs. Custom Go-Live
+            </span>
+            <button type="button" class="erp-etep-video-jump" @click="scrollToStep(0)">
+              Jump to Step 01
+              <ArrowDown :size="14" aria-hidden="true" />
+            </button>
+          </div>
         </div>
       </header>
 
@@ -313,22 +428,18 @@ onBeforeUnmount(() => {
       />
 
       <template v-else>
-        <!-- Sticky single-track switcher + scroll progress readout -->
-        <div
-          ref="stickyWrapRef"
-          class="erp-etep-sticky-wrap"
-          :class="{ 'is-stuck': isStuck }"
-        >
+        <!-- Milestone navigation and responsive track switcher -->
+        <div class="erp-etep-toolbar-wrap">
           <div class="erp-etep-toolbar">
             <div class="erp-etep-toolbar-status" aria-live="polite">
               <div class="erp-etep-status-main">
                 <span class="erp-etep-status-step">
-                  {{ formatStepNum(currentResolvedStep?.serial_number, activeStepIdx) }} /
+                  {{ formatStepNum(normalizedSteps[activeStepIdx]?.serial_number, activeStepIdx) }} /
                   {{ String(normalizedSteps.length).padStart(2, '0') }}
                 </span>
                 <span class="erp-etep-status-divider" aria-hidden="true"></span>
                 <span class="erp-etep-status-title">
-                  {{ currentResolvedStep?.title || 'Discovery & Business Understanding' }}
+                  {{ normalizedSteps[activeStepIdx]?.baseTitle || currentResolvedStep?.title || 'Discovery & Business Understanding' }}
                 </span>
                 <span
                   v-if="currentResolvedStep"
@@ -339,11 +450,16 @@ onBeforeUnmount(() => {
                       : 'erp-etep-status-pill--track'
                   "
                 >
-                  {{
-                    currentResolvedStep.scope === 'shared'
+                  <span class="erp-etep-status-track-desktop">
+                    {{ currentResolvedStep?.scope === 'shared' ? 'Shared Stage' : 'Ready & Custom Modules' }}
+                  </span>
+                  <span class="erp-etep-status-track-mobile">
+                    {{
+                    currentResolvedStep?.scope === 'shared'
                       ? 'Shared Stage'
                       : activeTrackMeta.label
-                  }}
+                    }}
+                  </span>
                 </span>
               </div>
 
@@ -358,9 +474,7 @@ onBeforeUnmount(() => {
                     'is-passed': sIdx < activeStepIdx,
                     'is-shared': stepItem.scope === 'shared',
                   }"
-                  :aria-label="`Jump to Step ${formatStepNum(stepItem.serial_number, sIdx)}: ${
-                    stepsByTrack[activeTrack]?.[sIdx]?.title || stepItem.baseTitle
-                  }`"
+                  :aria-label="`Jump to Step ${formatStepNum(stepItem.serial_number, sIdx)}: ${stepItem.baseTitle}`"
                   :aria-current="sIdx === activeStepIdx ? 'step' : undefined"
                   @click="scrollToStep(sIdx)"
                 >
@@ -384,6 +498,7 @@ onBeforeUnmount(() => {
                 role="tab"
                 class="erp-etep-tab"
                 :data-track="track.id"
+                :aria-controls="`${uid}-journey-track-${track.id}`"
                 :aria-selected="activeTrack === track.id ? 'true' : 'false'"
                 :tabindex="activeTrack === track.id ? 0 : -1"
                 v-bind="activeTrack === track.id ? { focusgroupstart: '' } : {}"
@@ -408,136 +523,195 @@ onBeforeUnmount(() => {
           </div>
         </div>
 
-        <!-- Unified searchable tabpanels: brief + 8-step timeline per track -->
-        <div ref="panelsStageRef" class="erp-etep-panels">
-          <div
-            v-for="track in JOURNEY_TRACKS"
-            :key="track.id"
-            role="tabpanel"
-            class="erp-etep-tabpanel"
-            :data-track-panel="track.id"
-            :aria-labelledby="tabDomId(track.id)"
-            :hidden="activeTrack !== track.id ? 'until-found' : undefined"
-            @beforematch="selectTrack(track.id, { preserveScroll: false })"
+        <div ref="panelsStageRef" class="erp-etep-journey">
+          <article
+            v-if="sharedOpeningStep"
+            :id="stepDomId('shared', 0)"
+            class="erp-etep-step erp-etep-step--shared"
+            :class="{ 'is-reached': activeStepIdx >= 0, 'is-current': activeStepIdx === 0, 'is-shared': true }"
+            :data-step-index="normalizedSteps.indexOf(sharedOpeningStep)"
           >
-            <div class="erp-etep-panel-inner" :class="`erp-etep-panel-inner--${track.id}`">
-              <!-- Track specification overview strip -->
-              <div class="erp-etep-track-brief">
+            <div class="erp-etep-marker">
+              <span class="erp-etep-num">{{ formatStepNum(sharedOpeningStep.serial_number, 0) }}</span>
+              <span class="erp-etep-scope-caption">Shared</span>
+            </div>
+            <div class="erp-etep-body">
+              <div class="erp-etep-step-top">
+                <div class="erp-etep-badges">
+                  <span class="erp-etep-badge erp-etep-badge--shared">{{ sharedOpeningStep.sharedKind }}</span>
+                  <span class="erp-etep-badge erp-etep-badge--meta">Ready &amp; Custom Modules</span>
+                </div>
+              </div>
+              <h3>{{ sharedOpeningStep.baseTitle }}</h3>
+              <p>{{ sharedOpeningStep.desc }}</p>
+              <div v-if="sharedOpeningStep.points.length" class="erp-etep-deliverables">
+                <div class="erp-etep-deliverables-label">Applies to every implementation</div>
+                <ul class="erp-etep-points">
+                  <li v-for="(point, pIdx) in sharedOpeningStep.points" :key="pIdx" class="erp-etep-point">
+                    <span class="erp-etep-point-check" aria-hidden="true">
+                      <Check :size="13" :stroke-width="2.5" />
+                    </span>
+                    <span>{{ point }}</span>
+                  </li>
+                </ul>
+              </div>
+              <div v-if="sharedOpeningStep.gate" class="erp-etep-gate">
+                <ShieldCheck :size="15" class="erp-etep-gate-icon" aria-hidden="true" />
+                <span class="erp-etep-gate-label">Milestone outcome:</span>
+                <span class="erp-etep-gate-value">{{ sharedOpeningStep.gate }}</span>
+              </div>
+            </div>
+          </article>
+
+          <div class="erp-etep-branch">
+            <div class="erp-etep-track-summaries">
+              <article
+                v-for="track in JOURNEY_TRACKS"
+                :id="`${uid}-journey-track-${track.id}`"
+                :key="track.id"
+                class="erp-etep-track-brief"
+                :class="`erp-etep-track-brief--${track.id}`"
+              >
                 <div class="erp-etep-track-brief-head">
                   <div class="erp-etep-track-identity">
                     <span class="erp-etep-track-code">{{ track.code }}</span>
                     <strong class="erp-etep-track-name">{{ track.label }} Journey</strong>
                   </div>
+                  <p class="erp-etep-track-tagline">{{ track.tagline }}</p>
                   <p class="erp-etep-track-summary">{{ track.summary }}</p>
                 </div>
-
                 <dl class="erp-etep-pillars">
-                  <div
-                    v-for="pillar in track.pillars"
-                    :key="pillar.label"
-                    class="erp-etep-pillar"
-                  >
+                  <div v-for="pillar in track.pillars" :key="pillar.label" class="erp-etep-pillar">
                     <dt>{{ pillar.label }}</dt>
                     <dd>{{ pillar.value }}</dd>
                   </div>
                 </dl>
+              </article>
+            </div>
+
+            <div class="erp-etep-column-labels" aria-hidden="true">
+              <span class="erp-etep-column-label erp-etep-column-label--ready">Ready Modules</span>
+              <span class="erp-etep-column-label erp-etep-column-label--custom">Custom Modules</span>
+            </div>
+
+            <div class="erp-etep-journey-flow">
+              <div class="erp-etep-rail" aria-hidden="true">
+                <span class="erp-etep-rail-fill"></span>
               </div>
-
-              <div class="erp-etep-timeline">
-                <div class="erp-etep-rail" aria-hidden="true">
-                  <span class="erp-etep-rail-fill"></span>
-                </div>
-
-                <div class="erp-etep-list">
-                  <article
-                    v-for="(step, idx) in stepsByTrack[track.id]"
-                    :id="activeTrack === track.id ? stepDomId(track.id, idx) : undefined"
-                    :key="`${track.id}-${idx}`"
-                    class="erp-etep-step"
-                    :class="{
-                      'is-reached': idx <= activeStepIdx,
-                      'is-current': idx === activeStepIdx,
-                      'is-shared': step.scope === 'shared',
-                      'is-track': step.scope === 'track',
-                    }"
-                  >
-                    <div class="erp-etep-marker">
-                      <span class="erp-etep-num">{{ formatStepNum(step.serial_number, idx) }}</span>
-                      <span class="erp-etep-scope-caption">
-                        {{ step.scope === 'shared' ? 'Shared' : track.code }}
+              <div
+                v-for="step in trackSteps"
+                :id="stepDomId('paired', normalizedSteps.indexOf(step))"
+                :key="step.serial_number"
+                class="erp-etep-journey-row"
+                :class="{ 'is-reached': normalizedSteps.indexOf(step) <= activeStepIdx }"
+                :data-step-index="normalizedSteps.indexOf(step)"
+              >
+                <article
+                  v-for="track in JOURNEY_TRACKS"
+                  :key="`${track.id}-${step.serial_number}`"
+                  class="erp-etep-step erp-etep-step--track"
+                  :class="[
+                    `erp-etep-step--${track.id}`,
+                    {
+                      'is-track': true,
+                      'is-reached': normalizedSteps.indexOf(step) <= activeStepIdx,
+                      'is-current': normalizedSteps.indexOf(step) === activeStepIdx,
+                    },
+                  ]"
+                >
+                  <div class="erp-etep-step-top">
+                    <div class="erp-etep-badges">
+                      <span class="erp-etep-badge erp-etep-badge--track">
+                        <PackageCheck v-if="track.id === 'ready'" :size="13" aria-hidden="true" />
+                        <Layers v-else :size="13" aria-hidden="true" />
+                        <span>{{ track.label }}</span>
+                      </span>
+                      <span class="erp-etep-badge erp-etep-badge--meta">
+                        {{ stepsByTrack[track.id][normalizedSteps.indexOf(step)].badgeSecondary }}
                       </span>
                     </div>
-
-                    <div class="erp-etep-body">
-                      <div class="erp-etep-step-top">
-                        <div class="erp-etep-badges">
-                          <span
-                            class="erp-etep-badge"
-                            :class="
-                              step.scope === 'shared'
-                                ? 'erp-etep-badge--shared'
-                                : 'erp-etep-badge--track'
-                            "
-                          >
-                            <PackageCheck
-                              v-if="step.scope === 'track' && track.id === 'ready'"
-                              :size="13"
-                              aria-hidden="true"
-                            />
-                            <Layers
-                              v-else-if="step.scope === 'track' && track.id === 'custom'"
-                              :size="13"
-                              aria-hidden="true"
-                            />
-                            <span>{{ step.badgePrimary }}</span>
-                          </span>
-
-                          <span v-if="step.badgeSecondary" class="erp-etep-badge erp-etep-badge--meta">
-                            {{ step.badgeSecondary }}
-                          </span>
-                        </div>
-
-                        <button
-                          v-if="step.scope === 'track'"
-                          type="button"
-                          class="erp-etep-inline-switch"
-                          @click="selectTrack(oppositeTrackMeta.id, { anchorIdx: idx })"
+                  </div>
+                  <div class="erp-etep-body">
+                    <h3>{{ stepsByTrack[track.id][normalizedSteps.indexOf(step)].title }}</h3>
+                    <p>{{ stepsByTrack[track.id][normalizedSteps.indexOf(step)].desc }}</p>
+                    <div
+                      v-if="stepsByTrack[track.id][normalizedSteps.indexOf(step)].points.length"
+                      class="erp-etep-deliverables"
+                    >
+                      <div class="erp-etep-deliverables-label">
+                        {{ stepsByTrack[track.id][normalizedSteps.indexOf(step)].pointsLabel }}
+                      </div>
+                      <ul class="erp-etep-points">
+                        <li
+                          v-for="(point, pIdx) in stepsByTrack[track.id][normalizedSteps.indexOf(step)].points"
+                          :key="pIdx"
+                          class="erp-etep-point"
                         >
-                          <ArrowLeftRight :size="13" aria-hidden="true" />
-                          <span>See {{ oppositeTrackMeta.label }}</span>
-                        </button>
-                      </div>
-
-                      <h3>{{ step.title }}</h3>
-                      <p>{{ step.desc }}</p>
-
-                      <div v-if="step.points.length" class="erp-etep-deliverables">
-                        <div class="erp-etep-deliverables-label">{{ step.pointsLabel }}</div>
-                        <ul class="erp-etep-points">
-                          <li
-                            v-for="(point, pIdx) in step.points"
-                            :key="pIdx"
-                            class="erp-etep-point"
-                          >
-                            <span class="erp-etep-point-check" aria-hidden="true">
-                              <Check :size="13" :stroke-width="2.5" />
-                            </span>
-                            <span>{{ point }}</span>
-                          </li>
-                        </ul>
-                      </div>
-
-                      <div v-if="step.gate" class="erp-etep-gate">
-                        <ShieldCheck :size="15" class="erp-etep-gate-icon" aria-hidden="true" />
-                        <span class="erp-etep-gate-label">Milestone outcome:</span>
-                        <span class="erp-etep-gate-value">{{ step.gate }}</span>
-                      </div>
+                          <span class="erp-etep-point-check" aria-hidden="true">
+                            <Check :size="13" :stroke-width="2.5" />
+                          </span>
+                          <span>{{ point }}</span>
+                        </li>
+                      </ul>
                     </div>
-                  </article>
+                    <div
+                      v-if="stepsByTrack[track.id][normalizedSteps.indexOf(step)].gate"
+                      class="erp-etep-gate"
+                    >
+                      <ShieldCheck :size="15" class="erp-etep-gate-icon" aria-hidden="true" />
+                      <span class="erp-etep-gate-label">Milestone outcome:</span>
+                      <span class="erp-etep-gate-value">
+                        {{ stepsByTrack[track.id][normalizedSteps.indexOf(step)].gate }}
+                      </span>
+                    </div>
+                  </div>
+                </article>
+
+                <div class="erp-etep-spine-node" aria-hidden="true">
+                  {{ formatStepNum(step.serial_number, normalizedSteps.indexOf(step)) }}
                 </div>
               </div>
             </div>
           </div>
+
+          <article
+            v-if="sharedClosingStep"
+            :id="stepDomId('shared', 7)"
+            class="erp-etep-step erp-etep-step--shared"
+            :class="{ 'is-reached': activeStepIdx >= 7, 'is-current': activeStepIdx === 7, 'is-shared': true }"
+            :data-step-index="normalizedSteps.indexOf(sharedClosingStep)"
+          >
+            <div class="erp-etep-marker">
+              <span class="erp-etep-num">{{ formatStepNum(sharedClosingStep.serial_number, 7) }}</span>
+              <span class="erp-etep-scope-caption">Ongoing</span>
+            </div>
+            <div class="erp-etep-body">
+              <div class="erp-etep-step-top">
+                <div class="erp-etep-badges">
+                  <span class="erp-etep-badge erp-etep-badge--shared">{{ sharedClosingStep.sharedKind }}</span>
+                  <span class="erp-etep-badge erp-etep-badge--meta">Ready &amp; Custom Modules</span>
+                </div>
+              </div>
+              <h3>{{ sharedClosingStep.baseTitle }}</h3>
+              <p>{{ sharedClosingStep.desc }}</p>
+              <div v-if="sharedClosingStep.points.length" class="erp-etep-deliverables">
+                <div class="erp-etep-deliverables-label">Applies to every implementation</div>
+                <ul class="erp-etep-points">
+                  <li v-for="(point, pIdx) in sharedClosingStep.points" :key="pIdx" class="erp-etep-point">
+                    <span class="erp-etep-point-check" aria-hidden="true">
+                      <Check :size="13" :stroke-width="2.5" />
+                    </span>
+                    <span>{{ point }}</span>
+                  </li>
+                </ul>
+              </div>
+              <div v-if="sharedClosingStep.gate" class="erp-etep-gate">
+                <ShieldCheck :size="15" class="erp-etep-gate-icon" aria-hidden="true" />
+                <span class="erp-etep-gate-label">Milestone outcome:</span>
+                <span class="erp-etep-gate-value">{{ sharedClosingStep.gate }}</span>
+              </div>
+            </div>
+          </article>
         </div>
       </template>
     </div>
@@ -552,6 +726,7 @@ onBeforeUnmount(() => {
   --etep-track-border: var(--erp-tag-border);
 
   overflow-anchor: none;
+  scroll-margin-block-start: calc(var(--erp-nav-height, 60px) + 0.75rem);
   background: var(--erp-bg-alt);
   border-block-start: 1px solid var(--erp-border);
   border-block-end: 1px solid var(--erp-border);
@@ -559,30 +734,48 @@ onBeforeUnmount(() => {
 }
 
 .erp-etep-section--custom {
-  --etep-track-accent: var(--ind-tone-ocean);
-  --etep-track-accent-ink: var(--ind-tone-ocean);
-  --etep-track-tint: color-mix(in srgb, var(--ind-tone-ocean) 9%, var(--erp-surface));
-  --etep-track-border: color-mix(in srgb, var(--ind-tone-ocean) 28%, var(--erp-border));
+  --etep-active-track-accent: var(--ind-tone-ocean);
 }
 
 .erp-etep-container {
-  max-inline-size: var(--erp-container-max);
+  max-inline-size: 1280px;
   margin-inline: auto;
   padding-inline: var(--erp-container-pad-x);
 }
 
 /* Header */
 .erp-etep-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: var(--space-6);
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: center;
+  gap: clamp(2rem, 4vw, 2.5rem);
   margin-block-end: var(--space-8);
 }
 
+.erp-etep-header-intro {
+  display: grid;
+  gap: var(--space-5);
+  min-inline-size: 0;
+}
+
 .erp-etep-header-copy {
-  max-inline-size: 64ch;
+  max-inline-size: 48ch;
+}
+
+.erp-etep-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  margin-block-end: var(--space-3);
+  padding: 0.4rem 0.7rem;
+  border: 1px solid var(--erp-tag-border);
+  border-radius: 999px;
+  background: var(--erp-tag-bg);
+  color: var(--erp-accent-2);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  line-height: 1;
+  text-transform: uppercase;
 }
 
 .erp-etep-header h2 {
@@ -606,12 +799,9 @@ onBeforeUnmount(() => {
 
 .erp-etep-scope-legend {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3) var(--space-5);
-  padding: var(--space-3) var(--space-4);
-  border: 1px solid var(--erp-border);
-  border-radius: var(--erp-radius-md);
-  background: var(--erp-surface);
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
   font-size: var(--text-xs);
   color: var(--erp-text-soft);
 }
@@ -644,15 +834,155 @@ onBeforeUnmount(() => {
   transition: background-color var(--erp-dur-base) var(--erp-ease-out);
 }
 
-/* Sticky Track Switcher & Scroll Readout */
-.erp-etep-sticky-wrap {
-  position: sticky;
-  inset-block-start: var(--erp-nav-height, 60px);
-  z-index: 20;
-  container-type: scroll-state;
-  container-name: etep-sticky;
+.erp-etep-video-card {
+  min-inline-size: 0;
+  padding: var(--space-2);
+  border: 1px solid color-mix(in srgb, var(--erp-accent-2) 12%, var(--erp-border));
+  border-radius: var(--erp-radius-xl, 1.25rem);
+  background: var(--erp-surface);
+  box-shadow: var(--erp-shadow-md);
+}
+
+.erp-etep-video-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--erp-radius-lg);
+  background: #062b22;
+  isolation: isolate;
+}
+
+.erp-etep-video {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.erp-etep-video-poster {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, rgb(3 23 19 / 20%), rgb(3 23 19 / 50%));
+}
+
+.erp-etep-video-play {
+  display: grid;
+  place-items: center;
+  inline-size: clamp(3.75rem, 6vw, 4.75rem);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / 70%);
+  border-radius: 50%;
+  background: var(--erp-accent);
+  box-shadow: 0 0 0 8px rgb(255 255 255 / 15%), 0 12px 32px rgb(0 0 0 / 28%);
+  color: #fff;
+  cursor: pointer;
+  transition:
+    transform var(--erp-dur-base) var(--erp-ease-out),
+    box-shadow var(--erp-dur-base) var(--erp-ease-out),
+    background-color var(--erp-dur-base) var(--erp-ease-out);
+}
+
+.erp-etep-video-play:hover {
+  transform: scale(1.07);
+  box-shadow: 0 0 0 11px rgb(255 255 255 / 18%), 0 16px 38px rgb(0 0 0 / 32%);
+}
+
+.erp-etep-video-play:focus-visible,
+.erp-etep-video-jump:focus-visible {
+  outline: 3px solid var(--erp-accent);
+  outline-offset: 3px;
+}
+
+.erp-etep-video-play-icon {
+  display: grid;
+  place-items: center;
+  margin-inline-start: 3px;
+}
+
+.erp-etep-video-duration {
+  position: absolute;
+  inset-inline-end: var(--space-3);
+  inset-block-end: var(--space-3);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid rgb(255 255 255 / 22%);
+  border-radius: 999px;
+  background: rgb(5 26 21 / 65%);
+  color: #fff;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  backdrop-filter: blur(8px);
+}
+
+.erp-etep-video-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-block-size: 2.75rem;
+  padding-inline: var(--space-2);
+}
+
+.erp-etep-video-caption-title {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-inline-size: 0;
+  color: var(--erp-text-soft);
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+.erp-etep-video-live-dot {
+  inline-size: 7px;
+  block-size: 7px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--erp-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--erp-accent) 15%, transparent);
+}
+
+.erp-etep-video-jump {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  flex: none;
+  padding: var(--space-2);
+  border: 0;
+  border-radius: var(--erp-radius-sm);
+  background: transparent;
+  color: var(--erp-accent-2);
+  font: inherit;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    color var(--erp-dur-fast) var(--erp-ease-out),
+    background-color var(--erp-dur-fast) var(--erp-ease-out);
+}
+
+.erp-etep-video-jump:hover {
+  background: var(--erp-tag-bg);
+  color: var(--erp-text);
+}
+
+.erp-etep-video-error {
+  position: absolute;
+  inset-inline: var(--space-3);
+  inset-block-end: var(--space-3);
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--erp-radius-sm);
+  background: rgb(80 20 20 / 88%);
+  color: #fff;
+  font-size: var(--text-xs);
+}
+
+/* Milestone Navigation & Responsive Track Switcher */
+.erp-etep-toolbar-wrap {
   margin-block-end: var(--space-6);
-  padding-block: var(--space-2);
 }
 
 .erp-etep-toolbar {
@@ -668,18 +998,6 @@ onBeforeUnmount(() => {
   transition:
     box-shadow var(--erp-dur-base) var(--erp-ease-out),
     border-color var(--erp-dur-base) var(--erp-ease-out);
-}
-
-@container etep-sticky scroll-state(stuck: top) {
-  .erp-etep-toolbar {
-    border-color: var(--etep-track-border);
-    box-shadow: var(--erp-shadow-md);
-  }
-}
-
-.erp-etep-sticky-wrap.is-stuck .erp-etep-toolbar {
-  border-color: var(--etep-track-border);
-  box-shadow: var(--erp-shadow-md);
 }
 
 .erp-etep-toolbar-status {
@@ -745,11 +1063,17 @@ onBeforeUnmount(() => {
   color: var(--etep-track-accent-ink);
 }
 
+.erp-etep-status-track-mobile {
+  display: none;
+}
+
 /* Step Jump Dots (wide viewports) */
 .erp-etep-step-dots {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 3px;
+  min-inline-size: min(100%, 248px);
 }
 
 .erp-etep-step-jump {
@@ -779,7 +1103,7 @@ onBeforeUnmount(() => {
 }
 
 .erp-etep-step-jump:focus-visible {
-  outline: 2px solid var(--etep-track-accent);
+  outline: 2px solid var(--etep-active-track-accent, var(--etep-track-accent));
   outline-offset: 1px;
 }
 
@@ -788,9 +1112,9 @@ onBeforeUnmount(() => {
 }
 
 .erp-etep-step-jump.is-current {
-  background: var(--etep-track-tint);
-  border-color: var(--etep-track-border);
-  color: var(--etep-track-accent-ink);
+  background: var(--erp-tag-bg);
+  border-color: var(--erp-tag-border);
+  color: var(--erp-accent-2);
 }
 
 .erp-etep-step-jump.is-shared.is-current {
@@ -799,9 +1123,9 @@ onBeforeUnmount(() => {
   color: var(--erp-text);
 }
 
-/* Segmented Single-Row Tablist */
+/* Track switcher is reserved for tablet and mobile layouts */
 .erp-etep-tablist {
-  display: flex;
+  display: none;
   align-items: center;
   gap: var(--space-1);
   padding: 3px;
@@ -846,7 +1170,7 @@ onBeforeUnmount(() => {
 }
 
 .erp-etep-tab:focus-visible {
-  outline: 2px solid var(--etep-track-accent);
+  outline: 2px solid var(--etep-active-track-accent, var(--etep-track-accent));
   outline-offset: 1px;
 }
 
@@ -868,24 +1192,55 @@ onBeforeUnmount(() => {
   flex: none;
 }
 
-/* Stacked Tabpanels (hidden="until-found" safe: zero box styles on [role="tabpanel"]) */
-.erp-etep-panels {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
+.erp-etep-tab[data-track='custom'] {
+  --etep-track-accent: var(--ind-tone-ocean);
+  --etep-track-accent-ink: var(--ind-tone-ocean);
+  --etep-track-tint: color-mix(in srgb, var(--ind-tone-ocean) 9%, var(--erp-surface));
+  --etep-track-border: color-mix(in srgb, var(--ind-tone-ocean) 30%, var(--erp-border));
 }
 
-.erp-etep-tabpanel {
-  grid-area: 1 / 1;
-  min-inline-size: 0;
+/* Shared → paired tracks → shared */
+.erp-etep-journey {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8);
+}
+
+.erp-etep-branch {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+}
+
+.erp-etep-track-summaries {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6);
 }
 
 /* Track Brief Strip */
 .erp-etep-track-brief {
-  margin-block-end: var(--space-8);
+  min-inline-size: 0;
   border: 1px solid var(--etep-track-border);
   border-radius: var(--erp-radius-lg);
   background: var(--erp-surface);
   overflow: clip;
+}
+
+.erp-etep-track-brief--custom,
+.erp-etep-step--custom {
+  --etep-track-accent: var(--ind-tone-ocean);
+  --etep-track-accent-ink: var(--ind-tone-ocean);
+  --etep-track-tint: color-mix(in srgb, var(--ind-tone-ocean) 9%, var(--erp-surface));
+  --etep-track-border: color-mix(in srgb, var(--ind-tone-ocean) 30%, var(--erp-border));
+}
+
+.erp-etep-track-brief--custom .erp-etep-track-brief-head {
+  background: color-mix(in srgb, var(--ind-tone-ocean) 9%, var(--erp-surface));
+}
+
+.erp-etep-track-brief--custom .erp-etep-track-code {
+  color: var(--ind-tone-ocean);
 }
 
 .erp-etep-track-brief-head {
@@ -934,10 +1289,55 @@ onBeforeUnmount(() => {
   line-height: var(--leading-normal);
 }
 
+.erp-etep-track-tagline {
+  margin: 0;
+  color: var(--erp-text);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: var(--leading-normal);
+}
+
 .erp-etep-pillars {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   margin: 0;
+}
+
+.erp-etep-column-labels {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 56px minmax(0, 1fr);
+  gap: 0;
+}
+
+.erp-etep-column-label {
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--erp-tag-border);
+  border-radius: var(--erp-radius-sm);
+  background: var(--erp-tag-bg);
+  color: var(--erp-accent-2);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.erp-etep-column-label--ready {
+  grid-column: 1;
+}
+
+.erp-etep-column-label--custom {
+  grid-column: 3;
+  border-color: color-mix(in srgb, var(--ind-tone-ocean) 30%, var(--erp-border));
+  background: color-mix(in srgb, var(--ind-tone-ocean) 9%, var(--erp-surface));
+  color: var(--ind-tone-ocean);
+}
+
+.erp-etep-journey-flow {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
 }
 
 .erp-etep-pillar {
@@ -964,20 +1364,22 @@ onBeforeUnmount(() => {
   line-height: var(--leading-snug);
 }
 
-/* Vertical Timeline */
-.erp-etep-timeline {
-  --etep-gutter: clamp(28px, 4vw, 48px);
-  position: relative;
-  padding-inline-start: var(--etep-gutter);
+/* Paired milestone rows and their center spine */
+.erp-etep-journey-flow .erp-etep-rail {
+  position: absolute;
+  inset-block: var(--space-4);
+  inset-inline-start: 50%;
+  inline-size: 2px;
+  transform: translateX(-50%);
 }
 
-.erp-etep-rail {
-  position: absolute;
-  inset-block: 20px;
-  inset-inline-start: 7px;
-  inline-size: 2px;
-  background: var(--erp-border);
-  overflow: clip;
+.erp-etep-journey-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 56px minmax(0, 1fr);
+  align-items: stretch;
+  gap: 0;
+  scroll-margin-block-start: calc(var(--erp-nav-height, 60px) + 1.5rem);
 }
 
 .erp-etep-rail-fill {
@@ -989,15 +1391,32 @@ onBeforeUnmount(() => {
   transition: background-color var(--erp-dur-base) var(--erp-ease-out);
 }
 
-.erp-etep-list {
+.erp-etep-spine-node {
+  position: relative;
+  z-index: 1;
+  grid-column: 2;
+  grid-row: 1;
+  place-self: start center;
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-5);
+  place-items: center;
+  inline-size: 40px;
+  block-size: 40px;
+  margin-block-start: var(--space-5);
+  border: 1px solid var(--erp-border-2);
+  border-radius: 50%;
+  background: var(--erp-surface);
+  box-shadow: var(--erp-shadow-sm);
+  color: var(--erp-text);
+  font-family: var(--erp-font-mono);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 
 .erp-etep-step {
   position: relative;
-  scroll-margin-block-start: calc(var(--erp-nav-height, 60px) + 5.75rem);
+  min-inline-size: 0;
+  scroll-margin-block-start: calc(var(--erp-nav-height, 60px) + 1.5rem);
   display: grid;
   grid-template-columns: 76px minmax(0, 1fr);
   gap: clamp(1rem, 2.5vw, 2rem);
@@ -1010,24 +1429,50 @@ onBeforeUnmount(() => {
     background-color var(--erp-dur-base) var(--erp-ease-out);
 }
 
-.erp-etep-step.is-shared {
-  background: var(--erp-bg);
+.erp-etep-step--shared {
+  grid-template-columns: 76px minmax(0, 1fr);
+  background: var(--erp-surface);
 }
 
-/* Rail node dot */
-.erp-etep-step::before {
-  position: absolute;
-  inset-block-start: 30px;
-  inset-inline-start: calc(-1 * var(--etep-gutter) + 1px);
-  inline-size: 14px;
-  block-size: 14px;
-  content: '';
-  border: 2px solid var(--erp-border-2);
-  border-radius: 50%;
-  background: var(--erp-bg-alt);
-  transition:
-    border-color var(--erp-dur-base) var(--erp-ease-out),
-    background-color var(--erp-dur-base) var(--erp-ease-out);
+.erp-etep-step--track {
+  grid-column: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  block-size: 100%;
+  padding: clamp(1.25rem, 2vw, 1.75rem);
+}
+
+.erp-etep-step--track.erp-etep-step--custom {
+  grid-column: 3;
+}
+
+.erp-etep-step--track .erp-etep-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.erp-etep-step--track .erp-etep-body h3 {
+  font-size: clamp(1.1rem, 1.55vw, 1.35rem);
+}
+
+.erp-etep-step--track .erp-etep-body p {
+  max-inline-size: none;
+}
+
+.erp-etep-step--track .erp-etep-points {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.erp-etep-step--track .erp-etep-gate {
+  margin-block-start: auto;
+  padding-block-start: var(--space-4);
+}
+
+.erp-etep-step:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--erp-shadow-sm);
 }
 
 .erp-etep-step.is-track.is-reached {
@@ -1036,16 +1481,6 @@ onBeforeUnmount(() => {
 
 .erp-etep-step.is-shared.is-reached {
   border-color: var(--erp-border-2);
-}
-
-.erp-etep-step.is-track.is-reached::before {
-  border-color: var(--etep-track-accent);
-  background: var(--etep-track-accent);
-}
-
-.erp-etep-step.is-shared.is-reached::before {
-  border-color: var(--erp-text-soft);
-  background: var(--erp-surface);
 }
 
 /* Step Number Marker */
@@ -1088,6 +1523,11 @@ onBeforeUnmount(() => {
 /* Step Body */
 .erp-etep-body {
   min-inline-size: 0;
+}
+
+.erp-etep-step--shared .erp-etep-body {
+  display: flex;
+  flex-direction: column;
 }
 
 .erp-etep-step-top {
@@ -1135,37 +1575,6 @@ onBeforeUnmount(() => {
   border-color: var(--erp-border);
   color: var(--erp-text-soft);
   font-weight: 500;
-}
-
-.erp-etep-inline-switch {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-block-size: 28px;
-  padding: 3px var(--space-2);
-  border: 1px solid var(--erp-border);
-  border-radius: var(--erp-radius-sm);
-  background: var(--erp-bg-alt);
-  color: var(--erp-text-soft);
-  font-family: var(--erp-font-body);
-  font-size: var(--text-xs);
-  font-weight: 500;
-  cursor: pointer;
-  transition:
-    color var(--erp-dur-fast) var(--erp-ease-out),
-    border-color var(--erp-dur-fast) var(--erp-ease-out),
-    background-color var(--erp-dur-fast) var(--erp-ease-out);
-}
-
-.erp-etep-inline-switch:hover {
-  border-color: var(--erp-border-2);
-  background: var(--erp-surface-2);
-  color: var(--erp-text);
-}
-
-.erp-etep-inline-switch:focus-visible {
-  outline: 2px solid var(--etep-track-accent);
-  outline-offset: 1px;
 }
 
 .erp-etep-body h3 {
@@ -1240,7 +1649,7 @@ onBeforeUnmount(() => {
   flex-wrap: wrap;
   align-items: center;
   gap: 6px var(--space-2);
-  margin-block-start: var(--space-4);
+  margin-block-start: auto;
   padding-block-start: var(--space-3);
   border-block-start: 1px dashed var(--erp-border);
   font-size: var(--text-xs);
@@ -1266,8 +1675,74 @@ onBeforeUnmount(() => {
 }
 
 /* Responsive Breakpoints */
-@media (max-width: 1020px) {
-  .erp-etep-step-dots {
+@media (max-width: 1023px) {
+  .erp-etep-header {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+  }
+
+  .erp-etep-header-intro {
+    gap: var(--space-4);
+  }
+
+  .erp-etep-header-copy {
+    max-inline-size: 64ch;
+  }
+
+  .erp-etep-video-card {
+    inline-size: 100%;
+  }
+
+  .erp-etep-toolbar-status {
+    flex-basis: 100%;
+    justify-content: space-between;
+  }
+
+  .erp-etep-tablist {
+    display: flex;
+  }
+
+  .erp-etep-status-track-desktop {
+    display: none;
+  }
+
+  .erp-etep-status-track-mobile {
+    display: inline;
+  }
+
+  .erp-etep-track-summaries {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .erp-etep-section--custom .erp-etep-track-brief--ready,
+  .erp-etep-section--ready .erp-etep-track-brief--custom {
+    display: none;
+  }
+
+  .erp-etep-column-labels {
+    display: none;
+  }
+
+  .erp-etep-journey-flow {
+    gap: var(--space-5);
+  }
+
+  .erp-etep-journey-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .erp-etep-journey-flow .erp-etep-rail,
+  .erp-etep-spine-node {
+    display: none;
+  }
+
+  .erp-etep-step--track,
+  .erp-etep-step--track.erp-etep-step--custom {
+    grid-column: 1;
+  }
+
+  .erp-etep-section--ready .erp-etep-step--custom,
+  .erp-etep-section--custom .erp-etep-step--ready {
     display: none;
   }
 
@@ -1286,12 +1761,38 @@ onBeforeUnmount(() => {
 }
 
 @media (max-width: 780px) {
+  .erp-etep-scope-legend {
+    gap: var(--space-2);
+  }
+
+  .erp-etep-video-caption {
+    align-items: flex-start;
+    padding-block: var(--space-2);
+  }
+
+  .erp-etep-video-caption-title {
+    line-height: var(--leading-snug);
+  }
+
   .erp-etep-toolbar {
     padding: var(--space-2) var(--space-3);
   }
 
   .erp-etep-toolbar-status {
     flex-basis: 100%;
+    gap: var(--space-2);
+  }
+
+  .erp-etep-status-main {
+    inline-size: 100%;
+  }
+
+  .erp-etep-step-dots {
+    inline-size: 100%;
+  }
+
+  .erp-etep-status-pill {
+    margin-inline-start: auto;
   }
 
   .erp-etep-tablist {
@@ -1303,7 +1804,7 @@ onBeforeUnmount(() => {
     justify-content: center;
   }
 
-  .erp-etep-step {
+  .erp-etep-step--shared {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-3);
   }
@@ -1316,6 +1817,12 @@ onBeforeUnmount(() => {
 
   .erp-etep-points {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .erp-etep-column-labels {
+    margin-block-end: calc(var(--space-2) * -1);
   }
 }
 </style>

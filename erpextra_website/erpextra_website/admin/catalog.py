@@ -274,15 +274,6 @@ def _serialize_industry(doc) -> dict:
 			}
 			for r in doc.flow_steps or []
 		],
-		"kpis": [
-			{
-				"kpi_label": r.kpi_label or "",
-				"sample_value": r.sample_value or "",
-				"unit": r.unit or "",
-				"description": r.description or "",
-			}
-			for r in doc.kpis or []
-		],
 		"faqs": [{"question": r.question or "", "answer": r.answer or ""} for r in doc.faqs or []],
 		"modified": str(doc.modified),
 		"modified_by": doc.modified_by or "",
@@ -402,22 +393,6 @@ def save_industry(name: str | None = None, data=None, modified: str | None = Non
 					"detail": str(r.get("detail") or "").strip(),
 					"video_url": step_video,
 					"video_duration": step_dur,
-				},
-			)
-
-	if isinstance(payload.get("kpis"), list):
-		doc.set("kpis", [])
-		for r in payload["kpis"]:
-			lbl = str(r.get("kpi_label") or "").strip()
-			if not lbl:
-				continue
-			doc.append(
-				"kpis",
-				{
-					"kpi_label": lbl,
-					"sample_value": str(r.get("sample_value") or "").strip(),
-					"unit": str(r.get("unit") or "").strip(),
-					"description": str(r.get("description") or "").strip(),
 				},
 			)
 

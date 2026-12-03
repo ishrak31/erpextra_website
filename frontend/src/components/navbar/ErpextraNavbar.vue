@@ -293,6 +293,7 @@ onBeforeUnmount(() => {
     :class="{ 'erp-nav-scrolled': scrolled }"
     :style="{ '--erp-scroll-progress': scrollProgress / 100 }"
   >
+    <a href="#main-content" class="erp-skip-link">Skip to content</a>
     <nav class="erp-nav-bar" aria-label="Primary">
       <RouterLink
         to="/"
@@ -341,6 +342,7 @@ onBeforeUnmount(() => {
             }"
             :aria-expanded="activeMegaMenu === menu.key ? 'true' : 'false'"
             :aria-controls="`erp-mega-${menu.key}`"
+            :aria-current="isCurrent(menu.url) ? 'page' : undefined"
             @focus="onTriggerFocus(menu.key, menu.isIndustries)"
             @keydown="onTriggerKeydown($event, menu)"
             @click="closeMenu"

@@ -27,7 +27,7 @@ const form = ref(null)
 const savedSnapshot = ref('')
 const groups = ref([])
 const demoModules = ref([])
-const activeTab = ref('overview') // overview | challenges | modules | flow | kpis | faqs | seo
+const activeTab = ref('overview') // overview | challenges | modules | flow | faqs | seo
 
 const isDirty = computed(() => form.value && JSON.stringify(form.value) !== savedSnapshot.value)
 useUnsavedGuard(isDirty)
@@ -172,7 +172,6 @@ onMounted(loadAll)
               { id: 'challenges', label: `Challenges (${form.challenges.length})` },
               { id: 'modules', label: `Modules (${form.modules.length})` },
               { id: 'flow', label: `Value Chain (${form.flow_steps.length})` },
-              { id: 'kpis', label: `KPIs (${form.kpis.length})` },
               { id: 'faqs', label: `FAQs (${form.faqs.length})` },
               { id: 'seo', label: 'SEO' },
             ]"
@@ -393,29 +392,6 @@ onMounted(loadAll)
                   <template #default="{ inputId }"><input :id="inputId" v-model="row.detail" class="adm-input" /></template>
                 </AdminField>
               </div>
-            </div>
-          </div>
-
-          <!-- KPIs -->
-          <div v-else-if="activeTab === 'kpis'" class="adm-rep-wrap">
-            <div class="adm-rep-head">
-              <p class="adm-muted">Sample industry KPIs showcased on Flagship blueprints.</p>
-              <button type="button" class="adm-btn adm-btn--sm" @click="form.kpis.push({ kpi_label: '', sample_value: '', unit: '', description: '' })">
-                <Plus :size="13" aria-hidden="true" />
-                <span>Add KPI</span>
-              </button>
-            </div>
-            <div v-for="(row, idx) in form.kpis" :key="idx" class="adm-rep-card">
-              <div class="adm-rep-card-top">
-                <span class="adm-badge adm-num">#{{ idx + 1 }}</span>
-                <button type="button" class="adm-btn adm-btn--sm adm-btn--danger-ghost" @click="form.kpis.splice(idx, 1)"><Trash2 :size="13" /></button>
-              </div>
-              <div class="adm-grid-3">
-                <AdminField label="KPI Label"><template #default="{ inputId }"><input :id="inputId" v-model="row.kpi_label" class="adm-input" /></template></AdminField>
-                <AdminField label="Sample Value"><template #default="{ inputId }"><input :id="inputId" v-model="row.sample_value" class="adm-input adm-mono" /></template></AdminField>
-                <AdminField label="Unit"><template #default="{ inputId }"><input :id="inputId" v-model="row.unit" class="adm-input" /></template></AdminField>
-              </div>
-              <AdminField label="Description"><template #default="{ inputId }"><input :id="inputId" v-model="row.description" class="adm-input" /></template></AdminField>
             </div>
           </div>
 

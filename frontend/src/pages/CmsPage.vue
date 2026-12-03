@@ -36,13 +36,57 @@ const LEGACY_INDUSTRIES_HOME_TEMPLATES = new Set([
   'End Section',
 ])
 
+// The home page's CMS record predates the Product Overview video, so insert it
+// right after the hero unless an editor has already added a 'Home Video' block.
+function withHomeVideo(blocks) {
+  if (blocks.some((block) => block?.web_template === 'Home Video')) return blocks
+  const bannerIdx = blocks.findIndex((block) => block?.web_template === 'Banner')
+  if (bannerIdx === -1) return blocks
+  const next = [...blocks]
+  next.splice(bannerIdx + 1, 0, { web_template: 'Home Video', values: {} })
+  return next
+}
+
 const visibleBlocks = computed(() => {
   const rawBlocks = page.value?.blocks || []
+  if (resolvedRoute.value === 'erpextra') return withHomeVideo(rawBlocks)
   if (resolvedRoute.value === 'industries' && !props.isPreview) {
     return rawBlocks.filter((block) => !LEGACY_INDUSTRIES_HOME_TEMPLATES.has(block?.web_template))
   }
   return rawBlocks
 })
+
+function setMeta(attr, key, content) {
+  if (!content) return
+  let meta = document.querySelector(`meta[${attr}="${key}"]`)
+  if (!meta) {
+    meta = document.createElement('meta')
+    meta.setAttribute(attr, key)
+    document.head.appendChild(meta)
+  }
+  meta.setAttribute('content', content)
+}
+
+function syncSeo(payload) {
+  const title = payload.meta_title || payload.title || 'ERPExtra'
+  document.title = title
+  setMeta('name', 'description', payload.meta_description)
+  setMeta('property', 'og:title', title)
+  setMeta('property', 'og:description', payload.meta_description)
+  setMeta('name', 'twitter:title', title)
+  setMeta('name', 'twitter:description', payload.meta_description)
+  if (!props.isPreview) {
+    const path = route.path === '/' ? '/' : route.path.replace(/\/+$/, '')
+    let link = document.querySelector('link[rel="canonical"]')
+    if (!link) {
+      link = document.createElement('link')
+      link.setAttribute('rel', 'canonical')
+      document.head.appendChild(link)
+    }
+    link.setAttribute('href', window.location.origin + path)
+    setMeta('property', 'og:url', window.location.origin + path)
+  }
+}
 
 async function loadPage() {
   loading.value = true
@@ -50,16 +94,7 @@ async function loadPage() {
   page.value = null
   try {
     page.value = await getWebPage(resolvedRoute.value, previewToken.value)
-    document.title = page.value.meta_title || page.value.title || 'ERPExtra'
-    if (page.value.meta_description) {
-      let meta = document.querySelector('meta[name="description"]')
-      if (!meta) {
-        meta = document.createElement('meta')
-        meta.setAttribute('name', 'description')
-        document.head.appendChild(meta)
-      }
-      meta.setAttribute('content', page.value.meta_description)
-    }
+    syncSeo(page.value)
     await nextTick()
     initCounters()
   } catch (err) {

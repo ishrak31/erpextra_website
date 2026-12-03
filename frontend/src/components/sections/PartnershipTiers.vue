@@ -34,7 +34,7 @@ function variant(type) {
     <div class="erp-pt-container">
       <div class="erp-pt-header" id="erpPtHeader">
         <div>
-          <span class="erp-pt-kicker">// {{ (v.section_tag || 'Partnership Tiers').toUpperCase() }}</span>
+          <span class="erp-pt-kicker">{{ (v.section_tag || 'Partnership Tiers').toUpperCase() }}</span>
           <h2 v-html="cleanTitle"></h2>
         </div>
         <p>{{ v.description || 'Our tiered program is designed to reward commitment and expertise with more resources, co-marketing, and revenue sharing.' }}</p>
@@ -125,7 +125,7 @@ function variant(type) {
 
 .erp-pt-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)) !important;
   gap: 16px !important;
 }
 

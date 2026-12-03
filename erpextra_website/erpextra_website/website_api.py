@@ -88,9 +88,7 @@ def _get_site_settings():
 		return defaults
 
 
-@frappe.whitelist(allow_guest=True)
-def get_website_shell():
-	"""Navbar, footer, nav links, and site settings from Website Settings (with defaults)."""
+def _build_website_shell():
 	settings = frappe.get_cached_doc("Website Settings")
 
 	nav_links = []
@@ -127,6 +125,12 @@ def get_website_shell():
 		"copyright": settings.copyright,
 		"site_settings": _get_site_settings(),
 	}
+
+
+@frappe.whitelist(allow_guest=True)
+def get_website_shell():
+	"""Navbar, footer, nav links, and site settings from Website Settings (cached)."""
+	return frappe.cache.get_value(WEBSITE_SHELL_CACHE_KEY, generator=_build_website_shell)
 
 
 @frappe.whitelist(allow_guest=True)

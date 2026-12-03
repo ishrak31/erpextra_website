@@ -22,7 +22,9 @@ const DEFAULT_CONTACT_CARDS = [
 const v = computed(() => props.values || {})
 const contactCards = computed(() => {
   const list = v.value.contact_card
-  return Array.isArray(list) && list.length ? list : DEFAULT_CONTACT_CARDS
+  const cards = Array.isArray(list) && list.length ? list : DEFAULT_CONTACT_CARDS
+  // Hide the seeded placeholder number until a real one is configured in the CMS.
+  return cards.filter((c) => String(c?.value || c?.link || '').replace(/\D/g, '') !== '8801700000000')
 })
 
 const queryType = ref('general')
@@ -157,7 +159,7 @@ onBeforeUnmount(() => {
     <div class="erp-git-container">
       <div class="erp-git-left" id="erpGitLeft">
         <div class="erp-git-left-intro">
-          <span class="erp-git-kicker">// DIRECT CHANNELS</span>
+          <span class="erp-git-kicker">DIRECT CHANNELS</span>
           <h2>Talk directly with our implementation architects.</h2>
           <p>Reach out by email, phone, or submit your project brief to schedule a tailored walkthrough.</p>
         </div>

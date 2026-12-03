@@ -292,7 +292,7 @@ onBeforeUnmount(() => {
     <div class="erp-bld-container">
       <div v-if="v.section_tag || v.section_title || v.section_desc" class="erp-bld-header">
         <div>
-          <span v-if="v.section_tag" class="erp-bld-tag">// {{ v.section_tag.toUpperCase() }}</span>
+          <span v-if="v.section_tag" class="erp-bld-tag">{{ v.section_tag.toUpperCase() }}</span>
           <h2 v-if="v.section_title">{{ v.section_title }}</h2>
         </div>
         <p v-if="v.section_desc">{{ v.section_desc }}</p>
@@ -423,7 +423,7 @@ onBeforeUnmount(() => {
       </button>
 
       <div v-show="!modalSuccess" id="erpModalContent">
-        <span class="erp-modal-kicker">// CONFIGURATION SUMMARY</span>
+        <span class="erp-modal-kicker">CONFIGURATION SUMMARY</span>
         <h3 id="erpBuildModalTitle">Your Custom ERP Stack</h3>
 
         <div id="erpModalList" class="erp-modal-chips">

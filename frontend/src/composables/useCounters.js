@@ -20,15 +20,23 @@ function animateCounter(el) {
   const suffix = el.getAttribute('data-suffix') || ''
   const prefix = el.getAttribute('data-prefix') || ''
   const decimals = parseInt(el.getAttribute('data-decimals') || '0', 10)
-  const duration = 1400
+  const format = (v) => prefix + (decimals > 0 ? v.toFixed(decimals) : String(Math.round(v))) + suffix
+  const reduced =
+    typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+  if (reduced) {
+    el.textContent = format(target)
+    return
+  }
+  // Short ease-out from 85% so the exact figure is readable almost immediately.
+  const duration = 420
+  const from = target * 0.85
   let start = null
 
   function tick(now) {
     if (!start) start = now
     const progress = Math.min((now - start) / duration, 1)
-    const value = target * (1 - Math.pow(1 - progress, 3))
-    el.textContent =
-      prefix + (decimals > 0 ? value.toFixed(decimals) : Math.floor(value)) + suffix
+    const value = from + (target - from) * (1 - Math.pow(1 - progress, 3))
+    el.textContent = progress >= 1 ? format(target) : format(value)
     if (progress < 1) requestAnimationFrame(tick)
   }
 

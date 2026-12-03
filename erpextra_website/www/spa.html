@@ -6,15 +6,41 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 	{% if is_admin_route %}
 	<meta name="robots" content="noindex, nofollow">
+	{% else %}
+	<meta name="robots" content="index, follow">
 	{% endif %}
-	<title>{% if is_admin_route %}ERPExtra Admin{% else %}ERPExtra{% endif %}</title>
-	<link rel="icon" href="/assets/erpextra_website/frontend/favicon.ico?v=57" sizes="any">
-	<link rel="icon" type="image/png" href="/assets/erpextra_website/frontend/favicon.png?v=57">
-	<link rel="apple-touch-icon" href="/assets/erpextra_website/frontend/apple-touch-icon.png?v=57">
+	<title>{{ (seo and seo.title) or ("ERPExtra Admin" if is_admin_route else "ERPExtra") }}</title>
+	{% if seo and seo.description %}
+	<meta name="description" content="{{ seo.description }}">
+	{% endif %}
+	{% if seo and seo.canonical_url %}
+	<link rel="canonical" href="{{ seo.canonical_url }}">
+	{% endif %}
+	{% if not is_admin_route and seo %}
+	<meta property="og:site_name" content="ERPExtra">
+	<meta property="og:type" content="{{ seo.og_type or 'website' }}">
+	<meta property="og:title" content="{{ seo.title }}">
+	{% if seo.description %}<meta property="og:description" content="{{ seo.description }}">{% endif %}
+	{% if seo.canonical_url %}<meta property="og:url" content="{{ seo.canonical_url }}">{% endif %}
+	{% if seo.og_image %}<meta property="og:image" content="{{ seo.og_image }}">{% endif %}
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:title" content="{{ seo.title }}">
+	{% if seo.description %}<meta name="twitter:description" content="{{ seo.description }}">{% endif %}
+	{% if seo.og_image %}<meta name="twitter:image" content="{{ seo.og_image }}">{% endif %}
+	{% endif %}
+	<link rel="icon" href="/assets/erpextra_website/frontend/favicon.ico?v={{ asset_version or '1' }}" sizes="any">
+	<link rel="icon" type="image/png" href="/assets/erpextra_website/frontend/favicon.png?v={{ asset_version or '1' }}">
+	<link rel="apple-touch-icon" href="/assets/erpextra_website/frontend/apple-touch-icon.png?v={{ asset_version or '1' }}">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
-	<link rel="stylesheet" href="/assets/erpextra_website/frontend/assets/index.css?v=57">
+	<link rel="preload" href="/assets/erpextra_website/frontend/assets/index.css?v={{ asset_version or '1' }}" as="style">
+	<link rel="stylesheet" href="/assets/erpextra_website/frontend/assets/index.css?v={{ asset_version or '1' }}">
+	<link rel="modulepreload" href="/assets/erpextra_website/frontend/assets/index.js?v={{ asset_version or '1' }}">
+	{% if json_ld %}
+	<script type="application/ld+json">{{ json_ld | safe }}</script>
+	{% endif %}
+	<script id="erpextra-boot" type="application/json">{{ (boot_json or '{}') | safe }}</script>
 	<script>
 		window.csrf_token = "{{ csrf_token or '' }}";
 		(function () {
@@ -34,6 +60,6 @@
 </head>
 <body>
 	<div id="app"></div>
-	<script type="module" src="/assets/erpextra_website/frontend/assets/index.js?v=57"></script>
+	<script type="module" src="/assets/erpextra_website/frontend/assets/index.js?v={{ asset_version or '1' }}"></script>
 </body>
 </html>

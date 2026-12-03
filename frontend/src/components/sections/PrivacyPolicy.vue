@@ -16,7 +16,7 @@ const bodyHtml = computed(() => simpleMarkdown(v.value.privacy_and_policy_in_det
   <section class="erp-legal-section">
     <div class="erp-legal-shell">
       <article class="erp-legal-card">
-        <div v-if="sectionTag" class="erp-legal-tag">// {{ sectionTag.toUpperCase() }}</div>
+        <div v-if="sectionTag" class="erp-legal-tag">{{ sectionTag.toUpperCase() }}</div>
         <h1 class="erp-legal-title">{{ title }}</h1>
         <div class="erp-legal-body" v-html="bodyHtml"></div>
       </article>

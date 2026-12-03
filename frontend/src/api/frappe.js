@@ -82,11 +82,66 @@ export async function post(method, args = {}) {
   return parseJsonResponse(res)
 }
 
+function normalizeBootRoute(route) {
+  const clean = String(route || '').trim().replace(/^\/+|\/+$/g, '')
+  return !clean || clean === 'index' || clean === 'spa' ? 'erpextra' : clean
+}
+
+let bootCache = null
+let bootParsed = false
+
+function readBootPayload() {
+  if (bootParsed) return bootCache
+  bootParsed = true
+  if (STANDALONE_MODE || typeof document === 'undefined') return null
+  const el = document.getElementById('erpextra-boot')
+  if (!el) return null
+  try {
+    const raw = (el.textContent || '').trim()
+    bootCache = raw ? JSON.parse(raw) : null
+  } catch {
+    bootCache = null
+  }
+  return bootCache
+}
+
+export function consumeBootWebsiteShell() {
+  const boot = readBootPayload()
+  if (!boot?.website_shell) return null
+  const value = boot.website_shell
+  boot.website_shell = null
+  return value
+}
+
+export function consumeBootWebPage(route) {
+  const boot = readBootPayload()
+  const key = normalizeBootRoute(route)
+  if (!boot?.web_page || !(key in boot.web_page)) return null
+  const value = boot.web_page[key]
+  delete boot.web_page[key]
+  return value
+}
+
+export function consumeBootIndustry(slug) {
+  const boot = readBootPayload()
+  const key = String(slug || '').trim().toLowerCase()
+  if (!boot?.industry || !(key in boot.industry)) return null
+  const value = boot.industry[key]
+  delete boot.industry[key]
+  return value
+}
+
 export function getWebsiteShell() {
+  const booted = consumeBootWebsiteShell()
+  if (booted) return Promise.resolve(booted)
   return call('erpextra_website.erpextra_website.website_api.get_website_shell')
 }
 
 export function getWebPage(route, previewToken = '') {
+  if (!previewToken) {
+    const booted = consumeBootWebPage(route)
+    if (booted) return Promise.resolve(booted)
+  }
   const args = { route }
   if (previewToken) args.preview_token = previewToken
   return call('erpextra_website.erpextra_website.website_api.get_web_page', args)
@@ -97,6 +152,8 @@ export function getIndustryCatalog() {
 }
 
 export function getIndustry(slug) {
+  const booted = consumeBootIndustry(slug)
+  if (booted) return Promise.resolve(booted)
   return call('erpextra_website.erpextra_website.industry_api.get_industry', { slug })
 }
 

@@ -34,7 +34,7 @@ function bookDemoSlot() {
       <div class="erp-ld-card" id="erpLdCard">
         <div class="erp-ld-content">
           <div class="erp-ld-left">
-            <span class="erp-ld-tag">// {{ (v.section_title || 'Live Demo').toUpperCase() }}</span>
+            <span class="erp-ld-tag">{{ (v.section_title || 'Live Demo').toUpperCase() }}</span>
             <h2 class="erp-title">
               See ERPEXTRA in <span>{{ v.title || 'Action' }}</span>
             </h2>

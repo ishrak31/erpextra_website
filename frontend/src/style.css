@@ -152,17 +152,6 @@
   --ind-tone-amber: #8a5208;
   --ind-tone-slate: #3b4b59;
   --ind-tone-olive: #475e1c;
-
-  /* Sector Page Contrast Surfaces */
-  --erp-forest-panel: #07230d;
-  --erp-forest-panel-border: rgba(0, 229, 160, 0.24);
-  --erp-forest-panel-cell: rgba(255, 255, 255, 0.04);
-  --erp-forest-panel-rule: rgba(255, 255, 255, 0.12);
-  --erp-forest-panel-ink: #f4f7f5;
-  --erp-forest-panel-soft: #bdd2c4;
-  --erp-forest-panel-accent: #00e5a0;
-  --erp-friction-bg: #faf6f2;
-  --erp-friction-ink: #9a3f26;
 }
 
 /* Optional Dark Theme */
@@ -233,17 +222,6 @@
   --ind-tone-amber: #fbbf24;
   --ind-tone-slate: #94a3b8;
   --ind-tone-olive: #a3e635;
-
-  /* Sector Page Contrast Surfaces */
-  --erp-forest-panel: #0d1f14;
-  --erp-forest-panel-border: rgba(0, 229, 160, 0.28);
-  --erp-forest-panel-cell: rgba(0, 229, 160, 0.04);
-  --erp-forest-panel-rule: rgba(255, 255, 255, 0.1);
-  --erp-forest-panel-ink: #f4f7f5;
-  --erp-forest-panel-soft: #a7b5ac;
-  --erp-forest-panel-accent: #00e5a0;
-  --erp-friction-bg: #171412;
-  --erp-friction-ink: #fb923c;
 }
 
 @media (max-width: 768px) {
@@ -257,6 +235,41 @@
 
 /* Base reset & sticky-safe overflow (layered so Tailwind utilities always take precedence) */
 @layer base {
+  html {
+    caret-color: var(--erp-accent-2);
+    scrollbar-width: thin;
+    scrollbar-color: var(--erp-border-2) transparent;
+  }
+
+  .erp-website-app h1,
+  .erp-website-app h2 {
+    text-wrap: balance;
+  }
+
+  .erp-skip-link {
+    position: fixed;
+    top: var(--space-2);
+    left: var(--space-2);
+    z-index: 200;
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--erp-radius-md);
+    background: #003d06;
+    color: #fff;
+    font-weight: 600;
+    font-size: 14px;
+    transform: translateY(-200%);
+  }
+
+  .erp-skip-link:focus-visible {
+    transform: none;
+    outline: 2px solid var(--erp-accent-2);
+    outline-offset: 2px;
+  }
+
+  #main-content:focus {
+    outline: none;
+  }
+
   *,
   *::before,
   *::after {

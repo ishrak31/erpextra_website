@@ -44,6 +44,11 @@ def ensure_web_page_permissions():
 	for ptype, val in (("read", 1), ("write", 1), ("create", 1), ("delete", 1)):
 		update_permission_property("File", "Website Manager", 0, ptype, val, validate=False)
 
+	# Tailored Demo: Sales Rep can read, write, export, report (matching Contact Us)
+	add_permission("Tailored Demo", "Sales Rep", permlevel=0, ptype="read")
+	for ptype, val in (("read", 1), ("write", 1), ("create", 0), ("delete", 0), ("export", 1), ("report", 1)):
+		update_permission_property("Tailored Demo", "Sales Rep", 0, ptype, val, validate=False)
+
 
 def backfill_lead_status():
 	for dt in ("Contact Us", "Tailored Demo"):

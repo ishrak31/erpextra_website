@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref } from 'vue'
+import { computed, nextTick, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ArrowDown, CheckCircle2, Layers, PackageCheck } from 'lucide-vue-next'
 import { normalizeTrackId } from '@/utils/journeyProcess.js'
@@ -7,6 +7,13 @@ import { normalizeTrackId } from '@/utils/journeyProcess.js'
 const props = defineProps({
   values: { type: Object, default: () => ({}) },
 })
+
+const LEGACY_STOCK_ICON_FILES = new Set([
+  'square-check-regular.png',
+  'pen-solid.png',
+  'bolt-solid.png',
+  'bullseye-solid.png',
+])
 
 const route = useRoute()
 const router = useRouter()
@@ -47,7 +54,9 @@ function cardTrackId(item, idx) {
 }
 
 function useImage(icon) {
-  return icon && String(icon).startsWith('/') && !failedIcons.value.has(icon)
+  if (!icon || !String(icon).startsWith('/') || failedIcons.value.has(icon)) return false
+  const filename = String(icon).split('/').pop().split('?')[0].toLowerCase()
+  return !LEGACY_STOCK_ICON_FILES.has(filename)
 }
 
 function markFailed(src) {
@@ -61,9 +70,10 @@ function cleanText(value) {
   return String(value || '').replace(/\s+/g, ' ').trim()
 }
 
-function openTrackInJourney(trackId) {
-  if (router && route) {
-    router.replace({ query: { ...route.query, track: trackId } }).catch(() => {})
+async function openTrackInJourney(trackId) {
+  if (router && route && route.query?.track !== trackId) {
+    await router.replace({ query: { ...route.query, track: trackId } }).catch(() => {})
+    await nextTick()
   }
   const target = document.getElementById('erpEndToEndProcess')
   if (target) {

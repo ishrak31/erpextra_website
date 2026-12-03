@@ -775,7 +775,7 @@ onBeforeUnmount(() => {
               <iframe
                 v-else-if="activeYoutubeId"
                 class="erp-ws-media-el"
-                :src="`https://www.youtube.com/embed/${activeYoutubeId}?rel=0`"
+                :src="`https://www.youtube.com/embed/${activeYoutubeId}?autoplay=1&mute=1&rel=0`"
                 :title="showcase.media.title"
                 allow="encrypted-media; picture-in-picture"
                 allowfullscreen
@@ -786,6 +786,8 @@ onBeforeUnmount(() => {
                 :src="showcase.media.videoUrl"
                 :poster="showcase.media.poster || undefined"
                 controls
+                autoplay
+                muted
                 playsinline
               ></video>
             </div>

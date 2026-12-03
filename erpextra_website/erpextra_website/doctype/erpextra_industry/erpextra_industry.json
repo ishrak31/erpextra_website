@@ -3,7 +3,7 @@
  "allow_rename": 0,
  "autoname": "field:slug",
  "creation": "2026-11-27 01:30:00.000000",
- "description": "A sector page on the public website: directory entry, value chain, recommended modules, KPIs and FAQ.",
+ "description": "A sector page on the public website: directory entry, value chain, recommended modules and FAQ.",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
@@ -26,8 +26,6 @@
   "flow_video_url",
   "flow_video_duration",
   "flow_steps",
-  "section_kpis",
-  "kpis",
   "section_faqs",
   "faqs",
   "section_seo",
@@ -161,17 +159,6 @@
    "fieldtype": "Table",
    "label": "Flow Steps",
    "options": "ERPEXTRA Industry Flow Step"
-  },
-  {
-   "fieldname": "section_kpis",
-   "fieldtype": "Section Break",
-   "label": "KPIs"
-  },
-  {
-   "fieldname": "kpis",
-   "fieldtype": "Table",
-   "label": "KPIs",
-   "options": "ERPEXTRA Industry KPI"
   },
   {
    "fieldname": "section_faqs",

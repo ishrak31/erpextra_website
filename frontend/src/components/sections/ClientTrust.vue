@@ -15,16 +15,10 @@ function markFailed(src) {
 }
 
 const DEFAULT_LOGOS = [
-  { logo_name: 'ACME Corp', logo_image: '' },
-  { logo_name: 'GlobalTex', logo_image: '' },
-  { logo_name: 'MediCare+', logo_image: '' },
-  { logo_name: 'AgriPro', logo_image: '' },
-  { logo_name: 'UrbanMall', logo_image: '' },
-  { logo_name: 'BuildRight', logo_image: '' },
-  { logo_name: 'AutoNation', logo_image: '' },
-  { logo_name: 'FreshFarm', logo_image: '' },
-  { logo_name: 'TechDist', logo_image: '' },
-  { logo_name: 'HotelPeak', logo_image: '' },
+  { logo_name: 'Milano', logo_image: '/files/Milano Letter Head.png' },
+  { logo_name: 'Madina Group', logo_image: '/files/madina_himagar.png' },
+  { logo_name: 'Red Coal', logo_image: '/files/red_coal.png' },
+  { logo_name: 'Marco Polo', logo_image: '/files/MarcoPolo Letter Head.png' },
 ]
 
 const v = computed(() => props.values || {})
@@ -32,7 +26,7 @@ const logos = computed(() => {
   const list = v.value.logos_section
   return Array.isArray(list) && list.length ? list : DEFAULT_LOGOS
 })
-const tickerLoops = [0, 1]
+const tickerLoops = [0, 1, 2, 3]
 </script>
 
 <template>
@@ -47,15 +41,17 @@ const tickerLoops = [0, 1]
       <div class="erp-ct-ticker">
         <div class="erp-ct-track">
           <template v-for="loop in tickerLoops" :key="loop">
-            <div v-for="(logo, idx) in logos" :key="`${loop}-${idx}`" class="erp-ct-logo-item">
-              <img
-                v-if="logo.logo_image && !failed.has(logo.logo_image)"
-                class="erp-ct-logo-img"
-                :src="logo.logo_image"
-                :alt="logo.logo_name || 'Client logo'"
-                @error="markFailed(logo.logo_image)"
-              />
-              <span v-else class="erp-ct-logo-ph">{{ logo.logo_name || 'Client' }}</span>
+            <div class="erp-ct-logo-set" :aria-hidden="loop > 0 ? 'true' : undefined">
+              <div v-for="(logo, idx) in logos" :key="`${loop}-${idx}`" class="erp-ct-logo-item">
+                <img
+                  v-if="logo.logo_image && !failed.has(logo.logo_image)"
+                  class="erp-ct-logo-img"
+                  :src="logo.logo_image"
+                  :alt="logo.logo_name || 'Client logo'"
+                  @error="markFailed(logo.logo_image)"
+                />
+                <span v-else class="erp-ct-logo-ph">{{ logo.logo_name || 'Client' }}</span>
+              </div>
             </div>
           </template>
         </div>
@@ -95,6 +91,7 @@ const tickerLoops = [0, 1]
   border-top: 1px solid var(--erp-border);
   border-bottom: 1px solid var(--erp-border);
   padding: var(--space-6) 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
   mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
 }
 
@@ -102,20 +99,27 @@ const tickerLoops = [0, 1]
   display: flex;
   align-items: center;
   width: max-content;
-  gap: var(--space-12);
-  animation: erp-ticker-scroll 34s linear infinite;
+  animation: erp-ticker-scroll 46s linear infinite;
 }
 
 .erp-ct-ticker:hover .erp-ct-track {
   animation-play-state: paused;
 }
 
+.erp-ct-logo-set {
+  display: flex;
+  align-items: center;
+  gap: clamp(2rem, 5vw, var(--space-12));
+  padding-inline-end: clamp(2rem, 5vw, var(--space-12));
+}
+
 .erp-ct-logo-item {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 112px;
+  min-width: clamp(96px, 11vw, 128px);
   height: 44px;
+  flex: none;
 }
 
 .erp-ct-logo-img {
@@ -145,16 +149,26 @@ const tickerLoops = [0, 1]
     transform: translateX(0);
   }
   to {
-    transform: translateX(-50%);
+    transform: translateX(-25%);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .erp-ct-track {
     animation: none;
-    flex-wrap: wrap;
     width: auto;
-    gap: var(--space-6);
+  }
+
+  .erp-ct-logo-set {
+    display: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+    padding: 0;
+  }
+
+  .erp-ct-logo-set:first-child {
+    display: flex;
   }
 }
 </style>

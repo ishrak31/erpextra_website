@@ -61,3 +61,7 @@ jspm_packages/
 # Vue frontend
 frontend/node_modules/
 frontend/dist/
+.vercel
+.env*
+# Build-output copy of public videos (source lives in frontend/public/videos)
+erpextra_website/public/frontend/videos/

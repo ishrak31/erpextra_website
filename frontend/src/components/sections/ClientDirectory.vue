@@ -29,7 +29,8 @@ const industryTabs = computed(() => {
   const seen = new Set()
   const tabs = []
   for (const c of companies.value) {
-    const industry = c.industry || 'General'
+    const industry = c.industry?.trim()
+    if (!industry) continue
     const key = industryFilterKey(industry)
     if (!seen.has(key)) {
       seen.add(key)
@@ -43,6 +44,8 @@ const filteredCompanies = computed(() => {
   if (activeFilter.value === 'all') return companies.value
   return companies.value.filter((c) => industryFilterKey(c.industry) === activeFilter.value)
 })
+
+const tickerLoops = [0, 1, 2, 3]
 
 const showNote = computed(() => v.value.bottom_text || !v.value.company_card)
 
@@ -65,7 +68,7 @@ function markLogo(src) {
     <div class="erp-cd-container">
       <div class="erp-cd-header" id="erpCdHeader">
         <div>
-          <span class="erp-cd-kicker">// {{ (v.section_tag || 'Client Directory').toUpperCase() }}</span>
+          <span class="erp-cd-kicker">{{ (v.section_tag || 'Client Directory').toUpperCase() }}</span>
           <h2>{{ v.title || '300+ Companies Running on ERPEXTRA' }}</h2>
         </div>
         <p>{{ v.description || 'Browse businesses by industry to see how widely ERPEXTRA is used across sectors.' }}</p>
@@ -96,27 +99,36 @@ function markLogo(src) {
         </button>
       </div>
 
-      <div class="erp-cd-grid" id="erpCdGrid">
-        <article
-          v-for="(company, idx) in filteredCompanies"
-          :key="`${company.company_name}-${idx}`"
-          class="erp-cd-card"
-        >
-          <div class="erp-cd-logo">
-            <img
-              v-if="useLogo(company.company_logo)"
-              :src="company.company_logo"
-              :alt="company.company_name"
-              @error="markLogo(company.company_logo)"
-            />
-            <template v-else>{{ personInitials(company.company_name, 'O') }}</template>
+      <div class="erp-cd-marquee" id="erpCdGrid">
+        <div class="erp-cd-track">
+          <div
+            v-for="loop in tickerLoops"
+            :key="loop"
+            class="erp-cd-set"
+            :aria-hidden="loop > 0 ? 'true' : undefined"
+          >
+            <article
+              v-for="(company, idx) in filteredCompanies"
+              :key="`${loop}-${company.company_name}-${idx}`"
+              class="erp-cd-card"
+            >
+              <div class="erp-cd-logo">
+                <img
+                  v-if="useLogo(company.company_logo)"
+                  :src="company.company_logo"
+                  :alt="company.company_name"
+                  @error="markLogo(company.company_logo)"
+                />
+                <template v-else>{{ personInitials(company.company_name, 'O') }}</template>
+              </div>
+              <div class="erp-cd-info">
+                <div class="erp-cd-name">{{ company.company_name || 'Company Name' }}</div>
+                <div v-if="company.industry" class="erp-cd-industry">{{ company.industry }}</div>
+              </div>
+              <span v-if="company.country" class="erp-cd-country">{{ company.country }}</span>
+            </article>
           </div>
-          <div class="erp-cd-info">
-            <div class="erp-cd-name">{{ company.company_name || 'Company Name' }}</div>
-            <div class="erp-cd-industry">{{ company.industry || 'General' }}</div>
-          </div>
-          <span v-if="company.country" class="erp-cd-country">{{ company.country }}</span>
-        </article>
+        </div>
       </div>
 
       <p v-if="showNote" class="erp-cd-note">
@@ -208,32 +220,59 @@ function markLogo(src) {
   color: var(--erp-on-accent) !important;
 }
 
-.erp-cd-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  gap: 1px !important;
-  border: 1px solid var(--erp-border);
-  border-radius: var(--erp-radius-lg);
+.erp-cd-marquee {
+  position: relative;
   overflow: hidden;
-  background: var(--erp-border);
+  border-block: 1px solid var(--erp-border);
+  padding-block: var(--space-4);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+
+.erp-cd-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  animation: erp-cd-marquee 46s linear infinite;
+}
+
+.erp-cd-marquee:hover .erp-cd-track {
+  animation-play-state: paused;
+}
+
+.erp-cd-set {
+  display: flex;
+  align-items: stretch;
+  gap: var(--space-4);
+  padding-inline-end: var(--space-4);
 }
 
 .erp-cd-card {
+  min-width: clamp(240px, 28vw, 320px);
+  flex: none;
+  border: 1px solid var(--erp-border) !important;
+  border-radius: var(--erp-radius-lg);
   display: flex !important;
   align-items: center !important;
-  gap: 16px !important;
-  padding: 18px 22px !important;
-  border: 0 !important;
-  border-radius: 0 !important;
+  gap: var(--space-4) !important;
+  padding: var(--space-4) var(--space-5) !important;
   background: var(--erp-surface) !important;
-  box-shadow: none !important;
+  box-shadow: var(--erp-shadow-sm) !important;
   text-align: left !important;
-  transition: background 0.2s ease !important;
+  transition:
+    border-color var(--erp-dur-fast) var(--erp-ease-out),
+    background-color var(--erp-dur-fast) var(--erp-ease-out),
+    transform var(--erp-dur-fast) var(--erp-ease-out) !important;
 }
 
 .erp-cd-card:hover {
+  border-color: var(--erp-border-2) !important;
   background: var(--erp-surface-2) !important;
-  transform: none !important;
+  transform: translateY(-2px) !important;
+}
+
+.erp-cd-card[data-hidden='true'] {
+  display: none !important;
 }
 
 .erp-cd-logo {
@@ -295,10 +334,45 @@ function markLogo(src) {
   text-align: left !important;
 }
 
+@keyframes erp-cd-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-25%);
+  }
+}
+
 @media (max-width: 860px) {
-  .erp-cd-header,
-  .erp-cd-grid {
+  .erp-cd-header {
     grid-template-columns: 1fr !important;
+  }
+
+  .erp-cd-card {
+    min-width: clamp(240px, 62vw, 300px);
+  }
+
+  .erp-cd-country {
+    font-size: 0.62rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .erp-cd-track {
+    width: auto;
+    animation: none;
+  }
+
+  .erp-cd-set {
+    display: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+    padding: 0;
+  }
+
+  .erp-cd-set:first-child {
+    display: flex;
   }
 }
 </style>

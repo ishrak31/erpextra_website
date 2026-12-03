@@ -42,7 +42,7 @@ function markPhoto(src) {
     <div class="erp-ss-container">
       <div class="erp-ss-header" id="erpSsHeader">
         <div>
-          <span class="erp-ss-kicker">// {{ (v.section_tag || 'Success Stories').toUpperCase() }}</span>
+          <span class="erp-ss-kicker">{{ (v.section_tag || 'Success Stories').toUpperCase() }}</span>
           <h2>{{ v.title || 'What Our Clients Say' }}</h2>
         </div>
         <p>{{ v.description || 'Trusted by growing businesses that need clarity, control, and a platform that can scale with them.' }}</p>

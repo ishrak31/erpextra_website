@@ -30,7 +30,7 @@ function guideHref(item) {
     <div class="erp-container">
       <div class="erp-rs-header" id="erpRsHeader">
         <div>
-          <span class="erp-rs-kicker">// {{ (v.section_tag || 'Resources').toUpperCase() }}</span>
+          <span class="erp-rs-kicker">{{ (v.section_tag || 'Resources').toUpperCase() }}</span>
           <h2 class="erp-title">{{ v.title || 'Guides & Documentation' }}</h2>
         </div>
         <span class="erp-rs-count">{{ cards.length }} curated guides</span>

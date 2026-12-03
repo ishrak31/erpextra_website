@@ -1,8 +1,9 @@
 <script setup>
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { ArrowRight, ExternalLink, Play, Video } from 'lucide-vue-next'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { ArrowRight, Play } from 'lucide-vue-next'
 import UiButton from '@/components/ui/UiButton.vue'
-import { normalizeTone, parseVideoSource } from '@/utils/industrySearch'
+import { buildWalkthroughNarrative } from '@/utils/industryWalkthrough'
+import { normalizeTone } from '@/utils/industrySearch'
 
 const props = defineProps({
   steps: { type: Array, default: () => [] },
@@ -10,34 +11,26 @@ const props = defineProps({
   compact: { type: Boolean, default: false },
   heading: { type: String, default: '' },
   industryTitle: { type: String, default: '' },
+  industrySummary: { type: String, default: '' },
   industrySlug: { type: String, default: '' },
-  videoUrl: { type: String, default: '' },
-  videoDuration: { type: String, default: '' },
 })
 
-const embedPlaying = ref(false)
+const localWalkthroughVideoUrl = `${import.meta.env.BASE_URL}videos/demo-walkthrough.mp4`
 const videoElRef = ref(null)
-let mediaObserver = null
+const videoPlaying = ref(false)
+const videoDuration = ref('')
+const playbackError = ref('')
+let videoAutoplayObserver = null
 
 const resolvedTone = computed(() => normalizeTone(props.tone))
 
-const fallbackStepWithVideo = computed(
-  () => props.steps.find((s) => parseVideoSource(s?.video_url).kind !== 'none') || null
+const narrative = computed(() =>
+  buildWalkthroughNarrative({
+    summary: props.industrySummary,
+    steps: props.steps,
+    industryTitle: props.industryTitle,
+  })
 )
-
-const effectiveVideoUrl = computed(
-  () =>
-    String(props.videoUrl || '').trim() ||
-    String(fallbackStepWithVideo.value?.video_url || '').trim()
-)
-
-const effectiveVideoDuration = computed(
-  () =>
-    String(props.videoDuration || '').trim() ||
-    String(fallbackStepWithVideo.value?.video_duration || '').trim()
-)
-
-const videoSource = computed(() => parseVideoSource(effectiveVideoUrl.value))
 
 const walkthroughLabel = computed(() =>
   props.industryTitle
@@ -52,81 +45,71 @@ const liveDemoHref = computed(() => {
   return '/request-a-demo'
 })
 
-function disconnectMediaObserver() {
-  if (mediaObserver) {
-    mediaObserver.disconnect()
-    mediaObserver = null
+function formatDuration(seconds) {
+  if (!Number.isFinite(seconds) || seconds < 0) return ''
+  const totalSeconds = Math.floor(seconds)
+  const minutes = Math.floor(totalSeconds / 60)
+  const remainingSeconds = String(totalSeconds % 60).padStart(2, '0')
+  return `${minutes}:${remainingSeconds}`
+}
+
+function handleVideoMetadata(event) {
+  videoDuration.value = formatDuration(event.currentTarget.duration)
+}
+
+function handleVideoPlay() {
+  playbackError.value = ''
+  videoPlaying.value = true
+}
+
+async function playWalkthrough() {
+  const video = videoElRef.value
+  if (!video) return
+
+  playbackError.value = ''
+  if (video.ended) video.currentTime = 0
+  videoPlaying.value = true
+
+  try {
+    await video.play()
+  } catch (error) {
+    videoPlaying.value = false
+    playbackError.value = 'Video playback could not start. Please try again or request a live walkthrough.'
+    console.error('Could not start the local walkthrough video.', error)
   }
 }
 
-function setupLazyFileVideoFallback() {
-  disconnectMediaObserver()
-  if (
-    typeof window === 'undefined' ||
-    typeof HTMLMediaElement === 'undefined' ||
-    typeof IntersectionObserver === 'undefined'
-  ) {
-    return
-  }
+function handleVideoEnded() {
+  videoPlaying.value = false
+  if (videoElRef.value) videoElRef.value.currentTime = 0
+}
 
-  const media = videoElRef.value
-  if (!media || Object.hasOwn(HTMLMediaElement.prototype, 'loading')) {
-    return
-  }
+function handleVideoError() {
+  videoPlaying.value = false
+  playbackError.value = 'The walkthrough video could not be loaded. Please try again or request a live walkthrough.'
+}
 
-  const targetSrc = videoSource.value.kind === 'file' ? videoSource.value.src : ''
-  if (!targetSrc) return
+function setupVideoAutoplay() {
+  const video = videoElRef.value
+  if (!video || typeof IntersectionObserver === 'undefined') return
 
-  media.dataset.preload = 'metadata'
-  media.dataset.src = targetSrc
-  media.removeAttribute('src')
-  media.preload = 'none'
-
-  mediaObserver = new IntersectionObserver(
-    (entries, observer) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue
-        const el = entry.target
-        if (el.dataset.preload) {
-          el.preload = el.dataset.preload
-          delete el.dataset.preload
-        }
-        if (el.dataset.src) {
-          el.src = el.dataset.src
-          delete el.dataset.src
-        }
-        el.load()
-        observer.unobserve(el)
-      }
+  videoAutoplayObserver = new IntersectionObserver(
+    ([entry]) => {
+      if (!entry?.isIntersecting || !video.paused || video.ended) return
+      video.muted = true
+      video.play().catch((error) => {
+        if (error.name === 'NotAllowedError' || error.name === 'AbortError') return
+        playbackError.value = 'Video playback could not start. Please use the play button to try again.'
+        console.error('Could not autoplay the industry walkthrough video.', error)
+      })
     },
-    { rootMargin: '200px 0px' }
+    { threshold: 0.25 }
   )
-
-  mediaObserver.observe(media)
+  videoAutoplayObserver.observe(video)
 }
 
-watch(
-  () => [effectiveVideoUrl.value, props.industrySlug],
-  async () => {
-    embedPlaying.value = false
-    await nextTick()
-    if (videoSource.value.kind === 'file') {
-      setupLazyFileVideoFallback()
-    } else {
-      disconnectMediaObserver()
-    }
-  }
-)
-
-onMounted(() => {
-  if (videoSource.value.kind === 'file') {
-    setupLazyFileVideoFallback()
-  }
-})
-
-onBeforeUnmount(() => {
-  disconnectMediaObserver()
-})
+onMounted(setupVideoAutoplay)
+onBeforeUnmount(() => videoAutoplayObserver?.disconnect())
 </script>
 
 <template>
@@ -138,107 +121,21 @@ onBeforeUnmount(() => {
   >
     <div v-if="heading" class="erp-vc-topbar">
       <span class="erp-vc-kicker">{{ heading }}</span>
-      <span class="erp-vc-count erp-mono">
-        {{ String(steps.length).padStart(2, '0') }} stages
-      </span>
     </div>
 
-    <!-- Single Top End-to-End Walkthrough Video -->
-    <div class="erp-vc-video-card">
-      <div class="erp-vc-video-head">
-        <div class="erp-vc-video-meta">
-          <span class="erp-vc-video-tag erp-mono">END-TO-END WALKTHROUGH</span>
-          <span v-if="industryTitle" class="erp-vc-video-sep" aria-hidden="true">·</span>
-          <span v-if="industryTitle" class="erp-vc-video-sector">{{ industryTitle }}</span>
+    <section class="erp-vc-showcase" :aria-label="walkthroughLabel">
+      <div class="erp-vc-showcase-copy">
+        <div class="erp-vc-showcase-eyebrow">
+          <span class="erp-vc-live-dot" aria-hidden="true"></span>
+          <span class="erp-mono">INTERACTIVE WALKTHROUGH</span>
         </div>
-
-        <div class="erp-vc-video-right">
-          <span v-if="effectiveVideoDuration" class="erp-vc-video-dur erp-mono">
-            {{ effectiveVideoDuration }}
-          </span>
-          <span class="erp-vc-video-count erp-mono">
-            01–{{ String(steps.length).padStart(2, '0') }}
-          </span>
-          <a
-            v-if="videoSource.watchUrl"
-            :href="videoSource.watchUrl"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="erp-vc-ext-link"
-          >
-            <span>Open video source</span>
-            <ExternalLink :size="13" aria-hidden="true" />
-          </a>
-        </div>
-      </div>
-
-      <!-- YouTube / Vimeo Embed (Click-to-Play to avoid eager third-party iframe weight) -->
-      <div
-        v-if="videoSource.kind === 'youtube' || videoSource.kind === 'vimeo'"
-        class="erp-vc-player-frame"
-      >
-        <iframe
-          v-if="embedPlaying"
-          :key="videoSource.embedUrl"
-          :src="videoSource.embedUrl"
-          :title="walkthroughLabel"
-          class="erp-vc-player-embed"
-          allow="autoplay; encrypted-media; picture-in-picture"
-          allowfullscreen
-        ></iframe>
-
-        <div v-else class="erp-vc-poster">
-          <button
-            type="button"
-            class="erp-vc-play-btn"
-            @click="embedPlaying = true"
-          >
-            <span class="erp-vc-play-circle" aria-hidden="true">
-              <Play :size="20" />
-            </span>
-            <span class="erp-vc-play-copy">
-              <strong>Watch {{ walkthroughLabel }}</strong>
-              <span class="erp-mono">
-                {{ effectiveVideoDuration ? `${effectiveVideoDuration} · ` : '' }}Covers all {{ steps.length }} stages
-              </span>
-            </span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Direct MP4 / WebM Video File -->
-      <div v-else-if="videoSource.kind === 'file'" class="erp-vc-player-frame">
-        <video
-          ref="videoElRef"
-          :key="videoSource.src"
-          :src="videoSource.src"
-          class="erp-vc-player-embed"
-          controls
-          loading="lazy"
-          width="1280"
-          height="720"
-          preload="metadata"
-          playsinline
-        ></video>
-      </div>
-
-      <!-- Honest Walkthrough Stage When Recording URL Is Not Set Yet -->
-      <div v-else class="erp-vc-standby">
-        <div class="erp-vc-standby-main">
-          <span class="erp-vc-standby-icon" aria-hidden="true">
-            <Video :size="20" />
-          </span>
-          <div class="erp-vc-standby-copy">
-            <p class="erp-vc-standby-title">
-              {{ industryTitle ? `${industryTitle} end-to-end walkthrough` : 'End-to-end operational walkthrough' }}
-            </p>
-            <p class="erp-vc-standby-desc">
-              Walk through all {{ steps.length }} operational stages below in one connected ERPExtra session tailored to your workflows.
-            </p>
-          </div>
-        </div>
-
-        <div class="erp-vc-standby-actions">
+        <p class="erp-vc-showcase-title">
+          {{ industryTitle ? `See how ${industryTitle} operations connect` : 'See your operations connect' }}
+        </p>
+        <p class="erp-vc-showcase-desc">
+          Explore how work moves from the first commitment through execution and final delivery—with every handoff visible in ERPExtra.
+        </p>
+        <div class="erp-vc-showcase-actions">
           <UiButton variant="inverse" size="sm" :to="liveDemoHref">
             <span>Request Live Walkthrough</span>
             <ArrowRight :size="15" aria-hidden="true" />
@@ -248,22 +145,69 @@ onBeforeUnmount(() => {
           </UiButton>
         </div>
       </div>
-    </div>
 
-    <!-- Minimal Line-by-Line Operational Stages -->
-    <ol class="erp-vc-list" role="list">
-      <li
-        v-for="(step, idx) in steps"
-        :key="`${step.title}-${idx}`"
-        class="erp-vc-row"
-      >
-        <span class="erp-vc-row-num erp-mono">
-          {{ String(idx + 1).padStart(2, '0') }}
-        </span>
-        <h3 class="erp-vc-row-title">{{ step.title }}</h3>
-        <p v-if="step.detail" class="erp-vc-row-desc">{{ step.detail }}</p>
-      </li>
-    </ol>
+      <div class="erp-vc-preview-shell">
+        <div class="erp-vc-preview-topline">
+          <div class="erp-vc-video-meta">
+            <span class="erp-vc-video-tag erp-mono">END-TO-END</span>
+            <span v-if="industryTitle" class="erp-vc-video-sep" aria-hidden="true">·</span>
+            <span v-if="industryTitle" class="erp-vc-video-sector">{{ industryTitle }}</span>
+          </div>
+          <div class="erp-vc-video-right">
+          </div>
+        </div>
+
+        <div class="erp-vc-player-frame">
+          <video
+            ref="videoElRef"
+            :src="localWalkthroughVideoUrl"
+            class="erp-vc-player-embed"
+            :controls="videoPlaying"
+            width="1280"
+            height="720"
+            preload="metadata"
+            autoplay
+            muted
+            playsinline
+            :aria-label="walkthroughLabel"
+            @loadedmetadata="handleVideoMetadata"
+            @play="handleVideoPlay"
+            @ended="handleVideoEnded"
+            @error="handleVideoError"
+          ></video>
+          <div v-if="!videoPlaying" class="erp-vc-poster">
+            <button type="button" class="erp-vc-play-btn" @click="playWalkthrough">
+              <span class="erp-vc-play-circle" aria-hidden="true">
+                <Play :size="20" />
+              </span>
+              <span class="erp-vc-play-copy">
+                <strong>Play walkthrough</strong>
+                <span class="erp-mono">
+                  {{ videoDuration ? `${videoDuration} · ` : '' }}{{ steps.length }} connected stages
+                </span>
+              </span>
+            </button>
+          </div>
+          <span v-if="videoDuration" class="erp-vc-frame-duration erp-mono">{{ videoDuration }}</span>
+          <p v-if="playbackError" class="erp-vc-playback-error" role="alert">{{ playbackError }}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="erp-vc-narrative" aria-label="Operational workflow narrative">
+      <div class="erp-vc-narrative-lead">
+        <span class="erp-vc-narrative-kicker erp-mono">CONNECTED WORKFLOW</span>
+        <p>From the first commitment to measurable outcomes.</p>
+      </div>
+      <div class="erp-vc-narrative-copy">
+        <p v-for="(paragraph, idx) in narrative" :key="idx">
+          <template v-for="(part, partIdx) in paragraph" :key="partIdx">
+            <strong v-if="part.emphasis">{{ part.text }}</strong>
+            <template v-else>{{ part.text }}</template>
+          </template>
+        </p>
+      </div>
+    </section>
   </div>
 </template>
 
@@ -272,18 +216,16 @@ onBeforeUnmount(() => {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   min-inline-size: 0;
-  gap: var(--space-8);
+  gap: clamp(var(--space-6), 4vw, var(--space-10));
 }
 
 .erp-vc--compact {
-  gap: var(--space-6);
+  gap: clamp(var(--space-5), 3vw, var(--space-8));
 }
 
 .erp-vc-topbar {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
+  align-items: flex-start;
 }
 
 .erp-vc-kicker {
@@ -294,29 +236,24 @@ onBeforeUnmount(() => {
   text-transform: uppercase;
 }
 
-.erp-vc-count {
-  color: var(--erp-text-faint);
-  font-size: var(--text-xs);
-  font-variant-numeric: tabular-nums;
-}
-
-/* Single Top Video Card */
-.erp-vc-video-card {
-  border: 1px solid var(--erp-border);
-  border-radius: var(--erp-radius-lg);
-  overflow: hidden;
-  background: var(--erp-surface);
-}
-
-.erp-vc-video-head {
-  display: flex;
-  flex-wrap: wrap;
+.erp-vc-showcase {
+  display: grid;
+  grid-template-columns: minmax(15rem, 0.78fr) minmax(0, 1.22fr);
   align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-  padding: var(--space-3) var(--space-5);
-  border-block-end: 1px solid var(--erp-border);
-  background: var(--erp-bg-alt);
+  gap: clamp(var(--space-6), 5vw, var(--space-12));
+  min-inline-size: 0;
+  padding: clamp(var(--space-6), 5vw, var(--space-12));
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: var(--erp-radius-lg);
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(0, 229, 160, 0.18), transparent 42%),
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    #003d06;
+  background-size: auto, 40px 40px, 40px 40px, 100% 100%;
+  box-shadow: 0 24px 60px rgba(0, 31, 5, 0.18);
+  color: #ffffff;
 }
 
 .erp-vc-video-meta {
@@ -328,55 +265,119 @@ onBeforeUnmount(() => {
 }
 
 .erp-vc-video-tag {
-  color: var(--ind-group-tone);
+  color: #83f5c5;
   font-size: var(--text-xs);
   font-weight: 600;
   letter-spacing: 0.06em;
 }
 
 .erp-vc-video-sep {
-  color: var(--erp-text-faint);
+  color: rgba(255, 255, 255, 0.5);
 }
 
 .erp-vc-video-sector {
-  color: var(--erp-text);
+  color: rgba(255, 255, 255, 0.9);
   font-size: var(--text-xs);
   font-weight: 600;
 }
 
-.erp-vc-video-right {
+.erp-vc-video-right,
+.erp-vc-showcase-eyebrow {
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
+  gap: var(--space-2);
+}
+
+.erp-vc-video-right {
+  justify-content: flex-end;
   gap: var(--space-3);
 }
 
-.erp-vc-video-dur,
-.erp-vc-video-count {
-  color: var(--erp-text-faint);
+.erp-vc-video-dur {
+  color: rgba(255, 255, 255, 0.86);
   font-size: var(--text-xs);
   font-variant-numeric: tabular-nums;
 }
 
-.erp-vc-ext-link {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
-  color: var(--erp-text-soft);
-  font-size: var(--text-xs);
-  font-weight: 500;
-  text-decoration: none;
+.erp-vc-showcase-copy {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-5);
+  min-inline-size: 0;
+  max-inline-size: 34rem;
 }
 
-.erp-vc-ext-link:hover {
-  color: var(--erp-accent-2);
+.erp-vc-showcase-eyebrow {
+  color: #83f5c5;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.09em;
+}
+
+.erp-vc-live-dot {
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  border-radius: 50%;
+  background: #00e5a0;
+  box-shadow: 0 0 0 4px rgba(0, 229, 160, 0.14);
+}
+
+.erp-vc-showcase-title {
+  margin: 0;
+  color: #ffffff;
+  font-family: var(--erp-font-display);
+  font-size: clamp(var(--text-xl), 2.4vw, 2rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: var(--leading-tight);
+}
+
+.erp-vc-showcase-desc {
+  max-inline-size: 42ch;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+}
+
+.erp-vc-showcase-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  padding-top: var(--space-1);
+}
+
+.erp-vc-preview-shell {
+  min-inline-size: 0;
+  padding: clamp(0.5rem, 1.25vw, 0.875rem);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: calc(var(--erp-radius-lg) + 2px);
+  background: rgba(255, 255, 255, 0.09);
+  box-shadow:
+    0 22px 50px rgba(0, 12, 2, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(12px);
+}
+
+.erp-vc-preview-topline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: 0 var(--space-2) var(--space-3);
 }
 
 .erp-vc-player-frame {
   position: relative;
   inline-size: 100%;
   aspect-ratio: 16 / 9;
-  max-block-size: 32rem;
+  max-block-size: 34rem;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--erp-radius-md);
   background: #070b09;
 }
 
@@ -385,21 +386,21 @@ onBeforeUnmount(() => {
   inline-size: 100%;
   block-size: 100%;
   border: 0;
-  object-fit: contain;
+  object-fit: cover;
+  background: #070b09;
 }
 
 .erp-vc-poster {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  inline-size: 100%;
-  block-size: 100%;
-  padding: var(--space-6);
+  padding: clamp(var(--space-4), 5vw, var(--space-10));
   background:
-    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    #003d06;
-  background-size: 48px 48px, 48px 48px, 100% 100%;
+    radial-gradient(ellipse at 50% 40%, rgba(0, 229, 160, 0.16), transparent 52%),
+    linear-gradient(rgba(1, 13, 4, 0.12), rgba(1, 13, 4, 0.5));
 }
 
 .erp-vc-play-btn {
@@ -408,21 +409,23 @@ onBeforeUnmount(() => {
   gap: var(--space-4);
   min-block-size: 3.5rem;
   padding: var(--space-3) var(--space-6) var(--space-3) var(--space-3);
-  border: 1px solid rgba(0, 229, 160, 0.36);
-  border-radius: var(--erp-radius-pill);
-  background: rgba(7, 11, 9, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  border-radius: var(--erp-radius-lg);
+  background: rgba(3, 18, 7, 0.7);
   color: #ffffff;
   text-align: start;
   cursor: pointer;
   transition:
     border-color var(--erp-dur-fast) var(--erp-ease-out),
-    background-color var(--erp-dur-fast) var(--erp-ease-out);
+    background-color var(--erp-dur-fast) var(--erp-ease-out),
+    transform var(--erp-dur-fast) var(--erp-ease-out);
 }
 
 .erp-vc-play-btn:hover,
 .erp-vc-play-btn:focus-visible {
-  border-color: #00e5a0;
-  background: rgba(7, 11, 9, 0.78);
+  border-color: #83f5c5;
+  background: rgba(3, 18, 7, 0.9);
+  transform: translateY(-2px);
 }
 
 .erp-vc-play-circle {
@@ -433,8 +436,9 @@ onBeforeUnmount(() => {
   block-size: 2.75rem;
   flex-shrink: 0;
   border-radius: 50%;
-  background: #00e5a0;
+  background: linear-gradient(135deg, #9cf7d5, #00d996);
   color: #003d06;
+  box-shadow: 0 6px 18px rgba(0, 229, 160, 0.24);
 }
 
 .erp-vc-play-copy {
@@ -453,148 +457,91 @@ onBeforeUnmount(() => {
   color: rgba(255, 255, 255, 0.76);
 }
 
-.erp-vc-standby {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-6);
-  min-block-size: clamp(11rem, 20vw, 14.5rem);
-  padding: clamp(1.5rem, 3vw, 2.5rem);
-  background:
-    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    #003d06;
-  background-size: 48px 48px, 48px 48px, 100% 100%;
+.erp-vc-frame-duration {
+  position: absolute;
+  z-index: 2;
+  inset-block-start: var(--space-3);
+  inset-inline-end: var(--space-3);
+  padding: 0.25rem 0.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: var(--erp-radius-sm);
+  background: rgba(0, 0, 0, 0.62);
   color: #ffffff;
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
 }
 
-.erp-vc-standby-main {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-4);
-  min-inline-size: 0;
-  max-inline-size: 42rem;
-}
-
-.erp-vc-standby-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  inline-size: 2.75rem;
-  block-size: 2.75rem;
-  flex-shrink: 0;
-  border: 1px solid rgba(0, 229, 160, 0.32);
-  border-radius: var(--erp-radius-md);
-  background: rgba(0, 229, 160, 0.12);
-  color: #00e5a0;
-}
-
-.erp-vc-standby-copy {
-  min-inline-size: 0;
-}
-
-.erp-vc-standby-title {
-  margin: 0 0 var(--space-1);
-  color: #ffffff;
-  font-family: var(--erp-font-display);
-  font-size: var(--text-lg);
-  font-weight: 600;
-  line-height: var(--leading-snug);
-}
-
-.erp-vc-standby-desc {
+.erp-vc-playback-error {
+  position: absolute;
+  z-index: 3;
+  inset-inline: var(--space-3);
+  inset-block-end: var(--space-3);
   margin: 0;
-  max-inline-size: 56ch;
-  color: rgba(255, 255, 255, 0.84);
-  font-size: var(--text-sm);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: var(--erp-radius-sm);
+  background: rgba(0, 0, 0, 0.78);
+  color: #ffffff;
+  font-size: var(--text-xs);
   line-height: var(--leading-normal);
 }
 
-.erp-vc-standby-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+.erp-vc-narrative {
+  display: grid;
+  grid-template-columns: minmax(12rem, 0.62fr) minmax(0, 1.38fr);
+  gap: clamp(var(--space-6), 6vw, var(--space-12));
+  padding-block: clamp(var(--space-6), 4vw, var(--space-10));
+  border-block: 1px solid var(--erp-border);
+}
+
+.erp-vc-narrative-lead {
+  display: grid;
+  align-content: start;
   gap: var(--space-3);
 }
 
-/* Line-by-Line Stages List */
-.erp-vc-list {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  margin: 0;
-  padding: 0;
-  border: 1px solid var(--erp-border);
-  border-radius: var(--erp-radius-md);
-  overflow: hidden;
-  background: var(--erp-surface);
-  box-shadow: var(--erp-shadow-sm);
-  list-style: none;
-}
-
-.erp-vc-row {
-  display: grid;
-  grid-template-columns: 3.5rem minmax(12.5rem, 0.32fr) minmax(0, 1fr);
-  align-items: baseline;
-  column-gap: var(--space-6);
-  row-gap: var(--space-2);
-  padding: var(--space-5) var(--space-6);
-  border-block-end: 1px solid var(--erp-border);
-  transition: background-color var(--erp-dur-fast) var(--erp-ease-out);
-}
-
-.erp-vc-row:last-child {
-  border-block-end: 0;
-}
-
-.erp-vc-row:nth-child(even) {
-  background: color-mix(in srgb, var(--ind-group-tone) 2.5%, var(--erp-bg-alt));
-}
-
-.erp-vc-row:hover {
-  background: color-mix(in srgb, var(--ind-group-tone) 6%, var(--erp-surface));
-}
-
-.erp-vc--compact .erp-vc-row {
-  padding: var(--space-4) var(--space-5);
-}
-
-.erp-vc-row-num {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2rem;
-  height: 1.5rem;
-  border: 1px solid color-mix(in srgb, var(--ind-group-tone) 32%, var(--erp-border));
-  border-radius: var(--erp-radius-sm);
-  background: color-mix(in srgb, var(--ind-group-tone) 10%, var(--erp-surface));
+.erp-vc-narrative-kicker {
   color: var(--ind-group-tone);
   font-size: var(--text-xs);
   font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.08em;
 }
 
-.erp-vc-row-title {
+.erp-vc-narrative-lead p {
+  max-inline-size: 18ch;
   margin: 0;
   color: var(--erp-text);
   font-family: var(--erp-font-display);
-  font-size: var(--text-base);
+  font-size: clamp(var(--text-lg), 2vw, var(--text-xl));
   font-weight: 600;
+  letter-spacing: -0.02em;
   line-height: var(--leading-snug);
 }
 
-.erp-vc-row-desc {
+.erp-vc-narrative-copy {
+  max-inline-size: 74ch;
+}
+
+.erp-vc-narrative-copy p {
   margin: 0;
-  max-inline-size: 66ch;
   color: var(--erp-text-soft);
-  font-size: var(--text-sm);
-  line-height: var(--leading-normal);
+  font-size: var(--text-base);
+  line-height: 1.8;
+}
+
+.erp-vc-narrative-copy p + p {
+  margin-block-start: var(--space-4);
+}
+
+.erp-vc-narrative-copy strong {
+  color: var(--erp-text);
+  font-weight: 600;
 }
 
 @media (forced-colors: active) {
-  .erp-vc-poster,
-  .erp-vc-standby {
+  .erp-vc-showcase,
+  .erp-vc-poster {
     border-block-start: 1px solid CanvasText;
     background: Canvas;
     color: CanvasText;
@@ -608,19 +555,47 @@ onBeforeUnmount(() => {
 }
 
 @media (max-width: 720px) {
-  .erp-vc-video-head {
-    padding-inline: var(--space-4);
+  .erp-vc-showcase {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+    padding: clamp(var(--space-5), 6vw, var(--space-8));
   }
 
-  .erp-vc-row {
-    grid-template-columns: 2.5rem minmax(0, 1fr);
-    column-gap: var(--space-3);
-    row-gap: var(--space-1);
-    padding-block: var(--space-4);
+  .erp-vc-showcase-copy {
+    max-inline-size: none;
   }
 
-  .erp-vc-row-desc {
-    grid-column: 2;
+  .erp-vc-showcase-actions {
+    inline-size: 100%;
+  }
+
+  .erp-vc-preview-shell {
+    inline-size: 100%;
+  }
+
+  .erp-vc-narrative {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+
+  .erp-vc-narrative-lead p {
+    max-inline-size: 36ch;
+  }
+}
+
+@media (max-width: 480px) {
+  .erp-vc-showcase-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .erp-vc-showcase-actions :deep(.erp-ui-btn) {
+    inline-size: 100%;
+    justify-content: center;
+  }
+
+  .erp-vc-preview-topline {
+    align-items: flex-start;
   }
 }
 

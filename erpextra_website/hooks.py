@@ -156,6 +156,9 @@ doc_events = {
 	"Website Settings": {
 		"on_update": "erpextra_website.erpextra_website.website_api.clear_website_shell_cache",
 	},
+	"ERPEXTRA Site Setting": {
+		"on_update": "erpextra_website.erpextra_website.website_api.clear_website_shell_cache",
+	},
 }
 
 # Scheduled Tasks
